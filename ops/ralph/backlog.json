@@ -64,11 +64,13 @@
     "id": "R5",
     "priority": 6,
     "estPts": 4,
-    "status": "open",
+    "status": "done",
     "owner": "claude",
     "title": "Evidence density pass: add dated statistics and outbound sources to /work/, /about/, home",
     "ripplixGap": "GEO statistics/citations lever; brand recognition",
-    "topics": []
+    "topics": [],
+    "commit": "5064ed2",
+    "doneOn": "2026-11-16"
   },
   {
     "id": "R6",

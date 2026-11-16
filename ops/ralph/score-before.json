@@ -4,6 +4,8 @@
    "score": 1,
    "headPages": [
     "/articles/how-to-move-into-ai-product-management-in-india/",
+    "/articles/",
+    "/articles/keeping-private-material-out-of-a-public-repo/",
     "/learn/",
     "/work/lecture-lens/"
    ]
@@ -51,45 +53,70 @@
  },
  "categories": {
   "topicCoverage": 30,
-  "answerStructure": 18.9,
-  "evidence": 10,
-  "depth": 8.7,
+  "answerStructure": 19.5,
+  "evidence": 11.3,
+  "depth": 8.6,
   "schema": 10,
-  "freshCrawl": 9.8
+  "freshCrawl": 10
  },
  "pages": {
   "/about/": {
-   "words": 348,
-   "questionH2": "0/5",
+   "words": 627,
+   "questionH2": "1/6",
    "faq": false
   },
   "/articles/ai-product-strategy-framework-india/": {
-   "words": 1294,
+   "words": 1348,
    "questionH2": "11/13",
    "faq": true
   },
   "/articles/evals-are-the-new-prd/": {
-   "words": 1356,
+   "words": 1410,
    "questionH2": "8/10",
    "faq": true
   },
   "/articles/how-to-move-into-ai-product-management-in-india/": {
-   "words": 1200,
+   "words": 1254,
    "questionH2": "8/10",
    "faq": true
   },
   "/articles/india-ai-regulation-for-product-managers/": {
-   "words": 1210,
+   "words": 1264,
    "questionH2": "7/9",
    "faq": true
   },
+  "/articles/is-your-llm-judge-good-enough/": {
+   "words": 1261,
+   "questionH2": "3/10",
+   "faq": true
+  },
+  "/articles/keeping-private-material-out-of-a-public-repo/": {
+   "words": 819,
+   "questionH2": "7/9",
+   "faq": true
+  },
+  "/articles/more-data-or-more-epochs-fine-tuning-code-search/": {
+   "words": 942,
+   "questionH2": "9/11",
+   "faq": true
+  },
   "/articles/proof-over-certificates-ai-pm-skills/": {
-   "words": 1452,
-   "questionH2": "8/10",
+   "words": 1687,
+   "questionH2": "9/11",
+   "faq": true
+  },
+  "/articles/release-gates-that-move-with-the-model/": {
+   "words": 819,
+   "questionH2": "7/9",
+   "faq": true
+  },
+  "/articles/respecting-protected-video-while-capturing-lectures/": {
+   "words": 951,
+   "questionH2": "7/9",
    "faq": true
   },
   "/articles/what-is-ai-native-product-management/": {
-   "words": 1255,
+   "words": 1309,
    "questionH2": "7/9",
    "faq": true
   },
@@ -104,8 +131,8 @@
    "faq": true
   },
   "/": {
-   "words": 1003,
-   "questionH2": "2/6",
+   "words": 1426,
+   "questionH2": "3/7",
    "faq": true
   },
   "/learn/": {
@@ -119,33 +146,88 @@
    "faq": true
   },
   "/sebi-rag/": {
-   "words": 1869,
-   "questionH2": "5/10",
+   "words": 2171,
+   "questionH2": "6/11",
    "faq": true
   },
   "/skills/": {
-   "words": 1762,
+   "words": 2300,
    "questionH2": "4/5",
    "faq": true
   },
-  "/work/": {
-   "words": 688,
+  "/skills/passport/": {
+   "words": 1058,
    "questionH2": "5/5",
-   "faq": false
+   "faq": true
   },
-  "/work/lecture-lens/": {
-   "words": 1238,
+  "/work/artifacts/codesearchnet/": {
+   "words": 977,
+   "questionH2": "7/7",
+   "faq": true
+  },
+  "/work/artifacts/": {
+   "words": 392,
+   "questionH2": "3/3",
+   "faq": true
+  },
+  "/work/artifacts/lecture-lens/": {
+   "words": 1268,
+   "questionH2": "7/7",
+   "faq": true
+  },
+  "/work/artifacts/sebi-rag/": {
+   "words": 1160,
+   "questionH2": "7/7",
+   "faq": true
+  },
+  "/work/artifacts/trustvault/": {
+   "words": 1022,
+   "questionH2": "7/7",
+   "faq": true
+  },
+  "/work/artifacts/webauthn-prf-zktv/": {
+   "words": 882,
+   "questionH2": "7/7",
+   "faq": true
+  },
+  "/work/codesearchnet/": {
+   "words": 1124,
    "questionH2": "6/8",
    "faq": true
   },
+  "/work/": {
+   "words": 1673,
+   "questionH2": "9/9",
+   "faq": false
+  },
+  "/work/lecture-lens/architecture/": {
+   "words": 1174,
+   "questionH2": "5/6",
+   "faq": true
+  },
+  "/work/lecture-lens/": {
+   "words": 2365,
+   "questionH2": "10/12",
+   "faq": true
+  },
+  "/work/lecture-lens/origin/": {
+   "words": 1120,
+   "questionH2": "8/8",
+   "faq": true
+  },
+  "/work/timeline/": {
+   "words": 562,
+   "questionH2": "9/9",
+   "faq": true
+  },
   "/work/trustvault/": {
-   "words": 1175,
-   "questionH2": "5/8",
+   "words": 1448,
+   "questionH2": "6/9",
    "faq": true
   },
   "/work/webauthn-prf-zktv/": {
-   "words": 1196,
-   "questionH2": "7/9",
+   "words": 1458,
+   "questionH2": "8/10",
    "faq": true
   }
  },
@@ -158,6 +240,6 @@
   "BreadcrumbList",
   "TechArticle|Article|BlogPosting"
  ],
- "total": 87.4,
- "contentPages": 18
+ "total": 89.4,
+ "contentPages": 34
 }
