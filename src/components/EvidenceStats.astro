@@ -1,0 +1,21 @@
+---
+import { pick } from '../data/evidence';
+interface Props { id?: string; heading: string; answer: string; ids: string[]; note?: string }
+const { id, heading, answer, ids, note } = Astro.props;
+const stats = pick(ids);
+---
+<div class="evidence-stats" id={id}>
+  <h2>{heading}</h2>
+  <p class="answer"><strong>{answer}</strong></p>
+  <ul class="ev-list">
+    {stats.map((s) => (
+      <li>{s.text} <span class="muted">(<a href={s.href} rel="noopener" target="_blank">{s.source}, {s.date} ↗</a>)</span></li>
+    ))}
+  </ul>
+  {note && <p class="note">{note}</p>}
+</div>
+<style>
+  .ev-list { margin: 14px 0 0; padding-left: 1.2em; display: grid; gap: 8px; }
+  .ev-list li { overflow-wrap: anywhere; }
+  .evidence-stats .note { margin-top: 12px; }
+</style>

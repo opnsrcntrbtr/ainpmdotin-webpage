@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import { faqSchema } from '../data/site';
 import ProjectCards from '../components/ProjectCards.astro';
 import BookCTA from '../components/BookCTA.astro';
+import EvidenceStats from '../components/EvidenceStats.astro';
 import { SKILLS, CREDENTIALS } from '../data/skills';
 import { CONTRIBUTIONS } from '../data/contributions';
 const verified = CREDENTIALS.filter((c) => c.verification === 'issuer').length;
@@ -13,7 +14,7 @@ import { PROJECTS } from '../data/projects';
 const articles = (await getCollection('articles')).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
-const updated = new Date('2026-11-05');
+const updated = new Date('2026-11-16');
 const evidence = SKILLS.reduce((n, s) => n + s.evidence.length, 0);
 const latest = articles.slice(0, 3);
 
@@ -116,6 +117,17 @@ const schema = [
           <a class="more-link" href="/guide/">Learn more in the field guide</a>
         </article>
       </div>
+    </div>
+  </section>
+
+  <section id="why-now">
+    <div class="wrap md">
+      <EvidenceStats
+        heading="Why does AI-native product management matter in India now?"
+        answer="Demand for AI skills in India has risen sharply, but most AI projects still fail to show a return. Product managers who can specify, measure and ship trustworthy AI close that gap."
+        ids={['naukri-jd', 'naukri-use', 'linkedin-hiring', 'mckinsey-ebit', 'mit-nanda']}
+        note="Figures are quoted from the linked sources and were last checked on 16 November 2026."
+      />
     </div>
   </section>
 

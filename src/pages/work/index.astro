@@ -4,6 +4,7 @@ import ProjectCards from '../../components/ProjectCards.astro';
 import SkillProjectMap from '../../components/SkillProjectMap.astro';
 import Scorecard from '../../components/Scorecard.astro';
 import BookCTA from '../../components/BookCTA.astro';
+import EvidenceStats from '../../components/EvidenceStats.astro';
 import { PROJECTS, LABS } from '../../data/projects';
 import { SKILLS } from '../../data/skills';
 import { LINKS } from '../../data/graph';
@@ -13,7 +14,7 @@ const prs = CONTRIBUTIONS.filter((c) => c.kind === 'merged-pr');
 const pkgs = CONTRIBUTIONS.filter((c) => c.kind === 'package');
 const fmtD = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
-const updated = new Date('2026-11-05');
+const updated = new Date('2026-11-16');
 const evidence = SKILLS.reduce((n, s) => n + s.evidence.length, 0);
 const schema = [
   {
@@ -40,7 +41,7 @@ const schema = [
 >
   <div class="wrap crumb"><a href="/">AINPM.in</a> / Work</div>
   <div class="wrap page-head">
-    <span class="eyebrow">Portfolio · Updated 5 Nov 2026</span>
+    <span class="eyebrow">Portfolio · Updated 16 Nov 2026</span>
     <h1>Products I've built and shipped</h1>
     <p class="answer"><strong>Five open-source products by Ian Pinto: an AI assistant for SEBI regulation, a zero-knowledge password manager, a passkey cryptography library with a research preprint, a local-AI study app for macOS, and fine-tuned code search.</strong> Each card shows dated numbers. Open a case study to see the trust design and trade-offs.</p>
   </div>
@@ -61,6 +62,16 @@ const schema = [
         <p class="muted">Bars show measured rates; orange marks a known weak spot. Numbers are as of the dates on each case study.</p>
       </div>
       <ProjectCards heading="h3" />
+    </div>
+  </section>
+
+  <section id="why-numbers">
+    <div class="wrap md">
+      <EvidenceStats
+        heading="Why does every product publish its numbers?"
+        answer="Because claims about AI are cheap and verified results are rare. Each product here ships with a dated evaluation, so a hiring manager or client can check the work instead of trusting a badge."
+        ids={['mit-nanda', 'mckinsey-ebit', 'accredible-hr', 'naukri-jd']}
+      />
     </div>
   </section>
 

@@ -2,8 +2,9 @@
 import Base from '../../layouts/Base.astro';
 import { AUTHOR, breadcrumb } from '../../data/site';
 import { CREDENTIALS } from '../../data/skills';
+import EvidenceStats from '../../components/EvidenceStats.astro';
 
-const updated = new Date('2026-11-05');
+const updated = new Date('2026-11-16');
 const schema = [
   {
     '@type': 'ProfilePage',
@@ -33,6 +34,13 @@ const schema = [
         <h2>Why I started AINPM.in</h2>
         <p>I started AINPM.in to share what I'm learning about building AI-native products in India, openly and iteratively. Most writing on AI product management assumes a US context. Indian product teams deal with different languages, different digital rails and a different regulatory map, so I wanted a guide that starts from here.</p>
         <p><a class="more-link" href="/guide/">Read the field guide</a></p>
+      </div>
+      <EvidenceStats
+        heading="Why does Ian focus on evaluation and trust?"
+        answer="Because adoption is high but measurable value is rare. Evaluation sets, cost per task and trust controls are how a product team turns an AI pilot into a product people rely on."
+        ids={['naukri-use', 'naukri-jd', 'mckinsey-ebit', 'mit-nanda']}
+      />
+      <div class="md">
         <h2>What I work on</h2>
         <ul>
           <li><strong>Mutual fund AMC products and platforms</strong> — the domain behind the SEBI Circular RAG case study.</li>
