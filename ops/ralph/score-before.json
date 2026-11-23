@@ -54,8 +54,8 @@
  "categories": {
   "topicCoverage": 30,
   "answerStructure": 19.5,
-  "evidence": 11.3,
-  "depth": 8.6,
+  "evidence": 11.4,
+  "depth": 8.7,
   "schema": 10,
   "freshCrawl": 10
  },
@@ -81,7 +81,7 @@
    "faq": true
   },
   "/articles/india-ai-regulation-for-product-managers/": {
-   "words": 1264,
+   "words": 1493,
    "questionH2": "7/9",
    "faq": true
   },
@@ -126,8 +126,8 @@
    "faq": true
   },
   "/guide/": {
-   "words": 1084,
-   "questionH2": "5/6",
+   "words": 1233,
+   "questionH2": "6/6",
    "faq": true
   },
   "/": {
@@ -240,6 +240,6 @@
   "BreadcrumbList",
   "TechArticle|Article|BlogPosting"
  ],
- "total": 89.4,
+ "total": 89.6,
  "contentPages": 34
 }
