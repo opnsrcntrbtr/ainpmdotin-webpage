@@ -3,10 +3,11 @@ import Base from '../../layouts/Base.astro';
 import BookCTA from '../../components/BookCTA.astro';
 import { breadcrumb, faqSchema } from '../../data/site';
 
-const updated = new Date('2026-11-03');
+const updated = new Date('2026-11-23');
 const faq = [
   { q: 'What changes for a product manager in AI-native products?', a: 'Six things: evaluation sets replace static PRDs, workflows and agents replace screens, every task has an inference cost, roadmaps become short learning loops, trust controls move to the first sprint, and design becomes voice-, vernacular- and low-bandwidth-first in India.' },
-  { q: 'Which AI rules must product teams in India track?', a: 'India has no single AI Act. Teams track MeitY\'s India AI Governance Guidelines, the DPDP Act and Rules (consent managers from 13 November 2026, full compliance by 13 May 2027), IT Rules on labelling AI-generated content, RBI\'s FREE-AI framework and SEBI\'s forthcoming AI/ML guidelines.' },
+  { q: 'Which AI rules must product teams in India track?', a: 'India has no single AI Act. Teams track MeitY\'s India AI Governance Guidelines, the DPDP Act and Rules (consent manager rules in force since 13 November 2026, full compliance by 13 May 2027), IT Rules on labelling AI-generated content, RBI\'s FREE-AI framework and SEBI\'s forthcoming AI/ML guidelines.' },
+  { q: 'What goes on an AI compliance checklist for an Indian product team?', a: 'Six checks: map where personal data enters prompts, logs and vector stores; match each use to the consented purpose; make consent flows work with registered consent managers; put a human approval step where money or rights move; build and test a kill-switch; and label AI-generated media with a documented takedown path. Name one owner across DPDP, RBI, SEBI and MeitY duties.' },
   { q: 'How do you take an AI product from problem to production?', a: 'Frame the user job, write evaluations before prompts, choose models by cost per task, ground answers in your own data, design agents with guardrails, build consent and privacy in, ship small while observing everything, and scale only when outcomes improve.' },
 ];
 const sources = [
@@ -18,6 +19,8 @@ const sources = [
   { href: 'https://www.sansalegal.com/post/dpdp-act-2023-and-rules-2025-phased-implementation-timeline-and-business-compliance-deadlines', label: 'DPDP Act & Rules 2025 phased timeline' },
   { href: 'https://www.khaitanco.com/thought-leadership/MeitY-notifies-the-IT-Amendment-Rules-2026', label: 'MeitY IT Amendment Rules 2026 (synthetic content)' },
   { href: 'https://www.indiasnews.net/news/279251495/sebi-to-soon-issue-aiml-guidelines-for-capital-markets-mandate-human-oversight-kill-switch-controls-chairman-pandey', label: 'SEBI chairman on forthcoming AI/ML guidelines (Aug 2026)' },
+  { href: 'https://www.medianama.com/2026/11/223-sebi-ai-disclosure-human-oversight-rules/', label: 'MediaNama: SEBI to set AI disclosure and human-oversight rules (16 Nov 2026)' },
+  { href: 'https://cyberaube.com/blog/dpdp-consent-manager-deadline-november-2026-data-fiduciary-playbook', label: 'DPDP Rule 4 in force from 13 Nov 2026 — registration status (updated 19 Nov 2026)' },
 ];
 const schema = [
   { '@type': 'TechArticle', '@id': 'https://ainpm.in/guide/#article', headline: 'A field guide to AI-native product management in India', url: 'https://ainpm.in/guide/', datePublished: '2026-09-23', dateModified: updated.toISOString(), author: { '@id': 'https://ainpm.in/about/#ian-pinto' }, isPartOf: { '@id': 'https://ainpm.in/#website' }, inLanguage: 'en-IN' },
@@ -52,7 +55,7 @@ const schema = [
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">01 · What changes</span>
-        <h2>What changes for a PM? Six shifts</h2>
+        <h2>What changes for a PM in AI-native products?</h2>
         <p class="muted">AI-native product management isn't adding a chatbot to a roadmap. It changes what a spec is, how quality is proven, and what a unit of work costs.</p>
       </div>
       <div class="grid g3">
@@ -94,11 +97,23 @@ const schema = [
         <li><time>NOV 2025</time><h3>MeitY India AI Governance Guidelines</h3><p>Principles-based, techno-legal approach relying on existing law and sector regulators rather than a standalone AI statute.</p></li>
         <li><time>14 NOV 2025</time><h3>DPDP Rules notified</h3><p>Data Protection Board provisions active; the rest of the Digital Personal Data Protection regime phases in.</p></li>
         <li><time>20 FEB 2026</time><h3>IT Rules amendment on synthetic content</h3><p>AI-generated media must be prominently labelled; takedown windows cut to 3 hours (2 hours for deepfake intimate imagery).</p></li>
-        <li class="next"><time>SOON · ANNOUNCED AUG 2026</time><h3>SEBI AI/ML guidelines <span class="tag">Pending</span></h3><p>Still pending on 2 October 2026. SEBI's chairman has said guidelines will mandate human-in-the-loop, kill-switches and data governance for AI in securities markets.</p></li>
-        <li class="next"><time>13 NOV 2026</time><h3>DPDP consent managers go live <span class="tag">6 weeks</span></h3><p>Registered consent managers become operational — design your consent UX to interoperate.</p></li>
+        <li><time>13 NOV 2026</time><h3>DPDP consent manager rules in force</h3><p>Rule 4 commenced. Consent managers must be Indian companies with net worth of at least ₹2 crore and register with the Data Protection Board. No registrations had been announced by 19 November 2026, so design consent UX to interoperate once they are.</p></li>
+        <li class="next"><time>SOON · RESTATED 14 NOV 2026</time><h3>SEBI AI/ML guidelines <span class="tag">Pending</span></h3><p>Still not issued on 23 November 2026. At IITF on 14 November SEBI's chairman said they would come "soon" and cover disclosures, accountability of regulated entities and human-in-the-loop, with no timeline given.</p></li>
         <li class="next"><time>13 MAY 2027</time><h3>DPDP full compliance <span class="tag">Deadline</span></h3><p>Consent, itemised notices, security safeguards, breach reporting and Significant Data Fiduciary duties apply; penalties up to ₹250 crore per instance.</p></li>
       </ol>
-      <p class="muted" style="font-size:.85rem;margin-top:8px">This summary is for orientation only and is not legal advice. <a href="/articles/india-ai-regulation-for-product-managers/" class="more-link">Read the full regulation guide</a></p>
+      <div class="card" style="margin-top:20px">
+        <h3>What goes on an AI compliance checklist?</h3>
+        <p><strong>Six checks cover most of what DPDP, RBI and SEBI have already signalled.</strong> Run them before launch and again on every model change.</p>
+        <ul>
+          <li><strong>Data map:</strong> every place personal data enters prompts, logs, embeddings and training sets.</li>
+          <li><strong>Purpose match:</strong> each use checked against the purpose the user consented to.</li>
+          <li><strong>Consent manager ready:</strong> consent flows that can accept a registered consent manager.</li>
+          <li><strong>Human approval:</strong> a person signs off wherever money or legal rights move.</li>
+          <li><strong>Kill-switch:</strong> built, owned and tested, with an audit log.</li>
+          <li><strong>Labels and takedown:</strong> AI-generated media labelled; a takedown path that meets the 3-hour window.</li>
+        </ul>
+      </div>
+      <p class="muted" style="font-size:.85rem;margin-top:8px">Checked against sources on 23 November 2026. This summary is for orientation only and is not legal advice. <a href="/articles/india-ai-regulation-for-product-managers/" class="more-link">Read the full regulation guide</a></p>
     </div>
   </section>
 
