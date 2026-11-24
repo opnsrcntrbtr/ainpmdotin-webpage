@@ -382,10 +382,12 @@
   {
     "id": "P40",
     "priority": 7,
-    "status": "open",
+    "status": "done",
     "owner": "claude",
     "title": "Add ADR-0003 in docs/adr/ for dual autonomous Ralph loops backing ainpm.in ARTIFACTS",
-    "accredible": "Applied skills shown through decisions and trade-offs"
+    "accredible": "Applied skills shown through decisions and trade-offs",
+    "commit": "f8b23f6",
+    "doneOn": "2026-11-24"
   },
   {
     "id": "P41",
