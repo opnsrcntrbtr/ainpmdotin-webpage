@@ -246,15 +246,14 @@ export interface Credential {
   skills: string[]; // Skill ids this credential supports
 }
 
-// Checked against each verification page on 5 Nov 2026. Credly profile: https://www.credly.com/users/ian-pinto/badges
-const CREDLY = 'https://www.credly.com/users/ian-pinto/badges';
+// Checked against each verification page on 24 Nov 2026. Credly profile: https://www.credly.com/users/ian-pinto/badges
 export const CREDENTIALS: Credential[] = [
   { name: 'Project Management Professional (PMP)', issuer: 'Project Management Institute', category: 'certification', verifyUrl: 'https://www.credly.com/badges/af25e5e0-fabb-42a7-8083-4e4f1b9d9d51/public_url', verification: 'issuer', platform: 'Credly', issued: '2015-08-21', expires: '2027-08-21', skills: ['program-delivery', 'communicating-quality'] },
-  { name: 'Generative AI Overview for Project Managers', issuer: 'Project Management Institute', category: 'badge', verifyUrl: CREDLY, verification: 'issuer', platform: 'Credly', issued: '2023-09-28', skills: ['program-delivery', 'product-strategy'] },
+  { name: 'Generative AI Overview for Project Managers', issuer: 'Project Management Institute', category: 'badge', verifyUrl: 'https://www.credly.com/badges/e1cf47a2-9dd7-4f1d-98b1-85bdcea787a6/public_url', verification: 'issuer', platform: 'Credly', issued: '2023-09-28', skills: ['program-delivery', 'product-strategy'] },
   { name: 'Product Management (Online Executive Certificate Programme)', issuer: 'Indian School of Business (ISB) Executive Education', category: 'certificate', verifyUrl: 'https://www.credential.net/cc9d4612-76c4-47b7-8c95-d6b81ebe53fe', verification: 'issuer', platform: 'Accredible', issued: '2022-04-01', note: 'Programme 29 Nov 2021 to 14 Mar 2022, delivered with Emeritus', skills: ['product-strategy'] },
   { name: 'Academy Accreditation: Generative AI Fundamentals', issuer: 'Databricks Academy', category: 'badge', verifyUrl: 'https://www.credential.net/46362a83-a223-47bb-a783-1c522b65a1fd', verification: 'issuer', platform: 'Accredible', issued: '2023-09-30', skills: ['rag-product', 'ai-evaluation'] },
-  { name: 'Build a Data Warehouse with BigQuery (skill badge)', issuer: 'Google Cloud', category: 'badge', verifyUrl: CREDLY, verification: 'issuer', platform: 'Credly', issued: '2024-11-19', skills: ['rag-product'] },
-  { name: 'Streaming Analytics into BigQuery (skill badge)', issuer: 'Google Cloud', category: 'badge', verifyUrl: CREDLY, verification: 'issuer', platform: 'Credly', issued: '2024-12-01', skills: ['rag-product'] },
+  { name: 'Build a Data Warehouse with BigQuery (skill badge)', issuer: 'Google Cloud', category: 'badge', verifyUrl: 'https://www.credly.com/badges/1304e004-ceae-429d-b485-f8f5050c2999/public_url', verification: 'issuer', platform: 'Credly', issued: '2024-11-19', skills: ['rag-product'] },
+  { name: 'Streaming Analytics into BigQuery (skill badge)', issuer: 'Google Cloud', category: 'badge', verifyUrl: 'https://www.credly.com/badges/3d47b965-5be7-4c01-861b-4d251b376932/public_url', verification: 'issuer', platform: 'Credly', issued: '2024-12-01', skills: ['rag-product'] },
   { name: 'Data Science programme, Course 1', issuer: 'upGrad', category: 'certificate', verifyUrl: 'https://www.credential.net/e9075bc5-d4fb-4546-8933-d0247e45e1b6', verification: 'issuer', platform: 'Accredible', issued: '2020-08-18', note: 'Issued as "DS C18 Course 1 LOA"', skills: ['ai-evaluation'] },
   { name: 'AI Product Management', issuer: 'IIT Kharagpur with upGrad', category: 'certificate', note: 'Certificate available on request', skills: ['product-strategy', 'ai-evaluation'] },
   { name: 'Certified ScrumMaster (CSM)', issuer: 'Scrum Alliance', category: 'certification', note: 'Certificate available on request', skills: ['program-delivery'] },

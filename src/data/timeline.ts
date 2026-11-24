@@ -26,6 +26,7 @@ const MANUAL: Milestone[] = [
   { date: '2026-09-29', kind: 'Project', title: 'Screenpipe Study: private lecture-capture prototype on a local Mac', href: '/work/lecture-lens/origin/' },
   { date: '2026-10-04', kind: 'Release', title: 'Lecture Lens released as open source', href: '/work/lecture-lens/' },
   { date: '2026-11-05', kind: 'Release', title: 'Lecture Lens Studio: the model runs inside Chrome', href: '/work/lecture-lens/#studio' },
+  { date: '2026-11-19', kind: 'Release', title: 'Lecture Lens: Notes v2, FSRS-6 weekly budget, Scene classes CT-5, Citation linter, and Capstone panel defence simulator (PRs #35-#49)', href: '/work/lecture-lens/' },
 ];
 
 export const TIMELINE: Milestone[] = [

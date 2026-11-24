@@ -352,5 +352,45 @@
     "accredible": "Clearer skill descriptions (44%)",
     "commit": "03304f4",
     "doneOn": "2026-11-12"
+  },
+  {
+    "id": "P37",
+    "priority": 10,
+    "status": "open",
+    "owner": "claude",
+    "title": "Refresh credentials, contributions, project activity, LABS status, and timeline with 2026-11-24 verified data",
+    "accredible": "Verify claims frequently (53%), recent skill use (47%)"
+  },
+  {
+    "id": "P38",
+    "priority": 9,
+    "status": "open",
+    "owner": "claude",
+    "title": "Add ainpm.in (ainpmdotin-webpage) as the 6th project across PROJECTS, SCORECARDS, ARTIFACTS, graph, timeline, and case-study/artifact pages",
+    "accredible": "Applied skills in real-world context (58%)"
+  },
+  {
+    "id": "P39",
+    "priority": 8,
+    "status": "open",
+    "owner": "claude",
+    "title": "Update /work/lecture-lens/ case study and /work/artifacts/lecture-lens/ with Nov 16-19 shipped features",
+    "accredible": "Applied skills in real-world context (58%), recent skill use (47%)"
+  },
+  {
+    "id": "P40",
+    "priority": 7,
+    "status": "open",
+    "owner": "claude",
+    "title": "Add ADR-0003 in docs/adr/ for dual autonomous Ralph loops backing ainpm.in ARTIFACTS",
+    "accredible": "Applied skills shown through decisions and trade-offs"
+  },
+  {
+    "id": "P41",
+    "priority": 4,
+    "status": "open",
+    "owner": "ian",
+    "title": "Optional: deploy HF Space for mlx-autoresearch-agent and/or supply LinkedIn export for post-2024 roles/certs",
+    "accredible": "Relevant experience (76%)"
   }
 ]
