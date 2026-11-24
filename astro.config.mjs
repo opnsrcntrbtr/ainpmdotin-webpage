@@ -16,7 +16,7 @@ const lastmod = {
   '/work/artifacts/sebi-rag/': '2026-11-08',
   '/work/artifacts/codesearchnet/': '2026-11-08',
   '/work/artifacts/ainpm-in/': '2026-11-24',
-  '/work/artifacts/lecture-lens/': '2026-11-11',
+  '/work/artifacts/lecture-lens/': '2026-11-24',
   '/work/artifacts/trustvault/': '2026-11-08',
   '/work/artifacts/webauthn-prf-zktv/': '2026-11-08',
   '/work/': '2026-11-24',

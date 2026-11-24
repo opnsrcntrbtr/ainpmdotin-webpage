@@ -171,7 +171,7 @@ export const ARTIFACTS: Record<string, ArtifactSet> = {
     slug: 'lecture-lens',
     name: 'Lecture Lens',
     caseStudy: '/work/lecture-lens/',
-    updated: '2026-11-11',
+    updated: '2026-11-24',
     brief: {
       problem: 'Working professionals in part-time online courses attend recorded lectures and live classes with little time to re-watch either, and cloud note-takers upload course material.',
       users: 'A working professional in a part-time online course, on an Apple silicon Mac.',
@@ -230,10 +230,16 @@ export const ARTIFACTS: Record<string, ArtifactSet> = {
     ],
     launch: {
       status: 'Early, open source; Lecture Lens Studio in MVP',
-      shipped: ['SwiftUI menu-bar app over a zsh and Python toolkit', 'Local evaluation harness with a calibrated judge', 'Six-layer content guard for a public repo', 'Studio: notes, cards, answers, live Q&A and in-browser transcription inside Chrome (5 Nov 2026)'],
+      shipped: [
+        'SwiftUI menu-bar app over a zsh and Python toolkit',
+        'Local evaluation harness with a calibrated judge',
+        'Six-layer content guard for a public repo (expanded with Name guard v2.1)',
+        'Studio: notes, cards, answers, live Q&A and in-browser transcription inside Chrome (5 Nov 2026)',
+        'Nov 16–19 release (PRs #35–#49): Notes v2, FSRS-6 weekly budget, Scene classes CT-5, Citation linter, Capstone panel defence simulator, and Incident drill',
+      ],
       limits: ['macOS on Apple silicon only', 'About a quarter of spoken words missing in one measured class', 'A full evaluation takes over an hour', 'Depends on screenpipe, which it does not control'],
       next: ['Capture guard that alerts within 60 seconds when nothing is saved', 'Cancellable evaluations that show the change against the last run', 'Eval checks drawn from real failures'],
-      source: { label: 'Roadmap', href: `${LL}/project/roadmap` },
+      source: { label: 'Merged PRs #35–#49', href: 'https://github.com/opnsrcntrbtr/lecture-lens/pulls?q=is%3Apr+is%3Amerged' },
     },
   },
   trustvault: {

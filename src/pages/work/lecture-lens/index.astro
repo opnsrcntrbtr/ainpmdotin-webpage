@@ -7,7 +7,8 @@ import BookCTA from '../../../components/BookCTA.astro';
 import ProjectCards from '../../../components/ProjectCards.astro';
 import { breadcrumb, faqSchema } from '../../../data/site';
 
-const updated = new Date('2026-11-12');
+const updated = new Date('2026-11-24');
+const published = new Date('2026-11-12');
 const repo = 'https://github.com/opnsrcntrbtr/lecture-lens';
 const docs = 'https://opnsrcntrbtr.github.io/lecture-lens/';
 
@@ -38,7 +39,7 @@ const schema = [
     '@type': 'TechArticle',
     headline: 'Lecture Lens: a local-AI study app case study',
     url: 'https://ainpm.in/work/lecture-lens/',
-    datePublished: updated.toISOString(),
+    datePublished: published.toISOString(),
     dateModified: updated.toISOString(),
     author: { '@id': 'https://ainpm.in/about/#ian-pinto' },
     about: { '@id': 'https://ainpm.in/work/lecture-lens/#software' },
@@ -61,7 +62,7 @@ const sources = [
   ogType="article"
   schema={schema}
   updated={updated}
-  published={updated}
+  published={published}
   sources={sources}
   footnote="Independent open-source project, unaffiliated with any university, course provider or the makers of screenpipe. Views are my own."
 >
@@ -303,6 +304,15 @@ const sources = [
             <li>In one measured live class, about a quarter of spoken words were missing compared with the meeting app's own transcript</li>
             <li>Local models are slow: a full evaluation takes over an hour</li>
             <li>Depends on screenpipe, a separate product it does not control</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Shipped Nov 16–19 (PRs #35–#49)</h3>
+          <ul class="md" style="padding-left:1.1em;margin:10px 0 0">
+            <li><strong>Notes v2 &amp; Citation linter:</strong> structured recall notes with automated citation checks</li>
+            <li><strong>FSRS-6 weekly budget:</strong> spaced-repetition scheduling tuned to a weekly review cap</li>
+            <li><strong>Scene classes CT-5 &amp; Name guard v2.1:</strong> sharper slide-scene classification and tighter commit-time privacy checks</li>
+            <li><strong>Capstone panel defence simulator &amp; Incident drill:</strong> practice modes built on local captures (<a href={repo + '/pulls?q=is%3Apr+is%3Amerged'} target="_blank" rel="noopener">merged PRs #35–#49</a>)</li>
           </ul>
         </div>
         <div class="card">
