@@ -1,10 +1,10 @@
 {
- "total": 93.1,
+ "total": 94.6,
  "rubric": "v2",
  "categories": {
   "verifiedCredentials": 13,
   "skillsEvidence": 20,
-  "appliedProjects": 18,
+  "appliedProjects": 20,
   "testResults": 15,
   "recency": 10,
   "contributions": 10,
@@ -16,7 +16,7 @@
  "counts": {
   "credentials": 12,
   "verified": 9,
-  "projects": 5,
+  "projects": 6,
   "skills": 8,
   "mergedPRs": 2,
   "packages": 7
