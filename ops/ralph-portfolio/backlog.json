@@ -356,10 +356,12 @@
   {
     "id": "P37",
     "priority": 10,
-    "status": "open",
+    "status": "done",
     "owner": "claude",
     "title": "Refresh credentials, contributions, project activity, LABS status, and timeline with 2026-11-24 verified data",
-    "accredible": "Verify claims frequently (53%), recent skill use (47%)"
+    "accredible": "Verify claims frequently (53%), recent skill use (47%)",
+    "commit": "1e7a91a",
+    "doneOn": "2026-11-24"
   },
   {
     "id": "P38",
