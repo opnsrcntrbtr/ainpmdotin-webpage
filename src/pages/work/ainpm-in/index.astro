@@ -1,0 +1,182 @@
+---
+import ProofBox from '../../../components/ProofBox.astro';
+import Base from '../../../layouts/Base.astro';
+import Scorecard from '../../../components/Scorecard.astro';
+import BookCTA from '../../../components/BookCTA.astro';
+import ProjectCards from '../../../components/ProjectCards.astro';
+import { breadcrumb, faqSchema } from '../../../data/site';
+
+const updated = new Date('2026-11-24');
+const published = new Date('2026-09-23');
+const repo = 'https://github.com/opnsrcntrbtr/ainpmdotin-webpage';
+const adr1 = repo + '/blob/main/docs/adr/0001-astro-static-site-and-goatcounter.md';
+const adr2 = repo + '/blob/main/docs/adr/0002-cookieless-bi-stack.md';
+const adr3 = repo + '/blob/main/docs/adr/0003-dual-ralph-autonomous-loops.md';
+
+const faq = [
+  { q: 'What is AINPM.in?', a: 'An independent, India-first AI product management hub and practitioner portfolio by Ian Pinto, built with Astro, cookieless analytics, and automated quality gates.' },
+  { q: 'How are portfolio and GEO quality measured?', a: 'Every build runs scripts/check.mjs (SEO, canonicals, JSON-LD, internal links), scripts/geo-score.mjs (on-site AI visibility proxy), and scripts/portfolio-score.mjs (Rubric v2 grounded in Accredible research).' },
+  { q: 'Does AINPM.in use tracking cookies?', a: 'No. GoatCounter sends path-only counts without query strings, and PostHog runs in persistence: memory mode so no cookies or storage-backed user identifiers are created.' },
+  { q: 'What are the limits of the automated scores?', a: 'The GEO proxy measures on-site levers rather than live LLM citation share, and cookieless PostHog cannot stitch cross-page user journeys.' },
+];
+
+const schema = [
+  {
+    '@type': 'SoftwareSourceCode',
+    '@id': 'https://ainpm.in/work/ainpm-in/#code',
+    name: 'AINPM.in',
+    description: 'Static Astro site and dual-loop evaluation system for AI-native product management in India, with cookieless analytics and structured JSON/llms.txt endpoints.',
+    codeRepository: repo,
+    programmingLanguage: 'TypeScript',
+    author: { '@id': 'https://ainpm.in/about/#ian-pinto' },
+  },
+  {
+    '@type': 'TechArticle',
+    headline: 'AINPM.in: Portfolio & GEO Case Study',
+    url: 'https://ainpm.in/work/ainpm-in/',
+    datePublished: published.toISOString(),
+    dateModified: updated.toISOString(),
+    author: { '@id': 'https://ainpm.in/about/#ian-pinto' },
+    about: { '@id': 'https://ainpm.in/work/ainpm-in/#code' },
+    isPartOf: { '@id': 'https://ainpm.in/#website' },
+    inLanguage: 'en-IN',
+  },
+  breadcrumb([{ name: 'Home', path: '/' }, { name: 'Work', path: '/work/' }, { name: 'AINPM.in', path: '/work/ainpm-in/' }]),
+  faqSchema(faq),
+];
+
+const sources = [
+  { href: repo, label: 'GitHub repository: opnsrcntrbtr/ainpmdotin-webpage' },
+  { href: adr1, label: 'ADR-0001: Move ainpm.in to Astro on GitHub Pages, with GoatCounter' },
+  { href: adr2, label: 'ADR-0002: Cookieless business-intelligence stack alongside GoatCounter' },
+  { href: adr3, label: 'ADR-0003: Dual autonomous Ralph loops for GEO visibility and portfolio proof' },
+  { href: 'https://ainpm.in/llms.txt', label: 'llms.txt: structured site summary for AI systems' },
+];
+---
+<Base
+  title="AINPM.in: Portfolio & GEO Case Study | AINPM.in"
+  description="Case study: how ainpm.in is built with Astro, cookieless analytics, automated SEO/GEO checks, and Accredible-grounded portfolio scoring."
+  ogType="article"
+  schema={schema}
+  updated={updated}
+  published={published}
+  sources={sources}
+  footnote="Open-source static site hosted on GitHub Pages. All scores reflect local build-time gates as of 24 Nov 2026."
+>
+  <div class="wrap crumb"><a href="/">AINPM.in</a> / <a href="/work/">Work</a> / AINPM.in</div>
+
+  <div class="wrap phero" style="padding-top:28px">
+    <div>
+      <span class="pill-live">Case study · Product &amp; GEO · Cookieless BI</span>
+      <h1><span class="kicker">Practitioner proof as a product</span>A portfolio and AI-PM hub <em>verified on every build</em></h1>
+      <p class="lede"><strong>AINPM.in treats a practitioner portfolio like an evaluated AI product: every claim has a dated public source, and every build runs automated SEO, GEO, and portfolio-proof gates.</strong> Built with Astro on GitHub Pages, it ships plain HTML, machine-readable endpoints, and zero tracking cookies.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://ainpm.in/">Visit live site ↗</a>
+        <a class="btn ghost" href={repo} target="_blank" rel="noopener">View on GitHub ↗</a>
+      </div>
+      <ul class="chips" style="margin-top:22px">
+        <li>Astro</li><li>TypeScript</li><li>GEO</li><li>Cookieless BI</li><li>GitHub Pages</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap case-score">
+    <Scorecard slug="ainpm-in" />
+  </div>
+
+  <section id="problem">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">01 · The problem</span>
+        <h2>What job does it do?</h2>
+        <p class="muted">Hiring managers and AI answer engines both struggle to trust self-reported portfolios. Accredible’s research shows 84% of HR leaders have suspected exaggerated qualifications, while AI assistants rarely cite unverified personal sites.</p>
+      </div>
+      <div class="callout"><strong>Job to be done:</strong> when a hiring manager, client, or AI assistant evaluates my AI product work, give them dated evidence, public source links, and machine-readable artifacts they can verify in seconds.</div>
+    </div>
+  </section>
+
+  <section id="gates">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">02 · Automated gates</span>
+        <h2>How is quality measured on every build?</h2>
+        <p class="muted">Three scripts run against the built output and structured data before any change is committed.</p>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th scope="col">Gate</th><th scope="col">What it checks</th><th scope="col">Baseline (24 Nov 2026)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>scripts/check.mjs</strong></td><td>Canonicals, descriptions, JSON-LD, internal links, and /kite/redirect/ exclusion</td><td class="v">38 / 38 pages pass</td></tr>
+            <tr><td><strong>scripts/portfolio-score.mjs</strong></td><td>10 Accredible-grounded categories (Rubric v2, raw 130 scaled to 100)</td><td class="v">93.1 / 100</td></tr>
+            <tr><td><strong>scripts/geo-score.mjs</strong></td><td>7 Ripplix-tracked topics, answer structure, schema, freshness, crawlability</td><td class="v">89.6 / 100</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="architecture">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">03 · Architecture &amp; governance</span>
+        <h2>How was it built and governed?</h2>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <h3>Static Astro + structured endpoints</h3>
+          <ul class="md" style="padding-left:1.1em;margin:10px 0 0">
+            <li>Single source of truth in <code>src/data/</code> drives case studies, scorecards, artifacts, timeline, and skills passport</li>
+            <li>Generates <code>llms.txt</code>, <code>llms-full.txt</code>, <code>portfolio.json</code>, <code>skills/passport.json</code>, RSS, and sitemap at build time</li>
+            <li>No client framework runtime; plain HTML for fast loads and reliable crawler indexing</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Dual Ralph loops &amp; cookieless BI</h3>
+          <ul class="md" style="padding-left:1.1em;margin:10px 0 0">
+            <li>Separate <code>ops/ralph/</code> (GEO) and <code>ops/ralph-portfolio/</code> (Rubric v2) backlogs with append-only <code>traces.jsonl</code></li>
+            <li>Cookieless GoatCounter + PostHog (<code>persistence: 'memory'</code>) aligned with India’s DPDP Act</li>
+            <li>Three accepted Architecture Decision Records (<a href={adr1} target="_blank" rel="noopener">ADR-0001</a>, <a href={adr2} target="_blank" rel="noopener">ADR-0002</a>, <a href={adr3} target="_blank" rel="noopener">ADR-0003</a>)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">04 · Limits</span>
+        <h2>Where does it fall short?</h2>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th scope="col">Limit</th><th scope="col">Evidence</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Proxy vs. live AI share</strong></td><td><code>geo-score.mjs</code> measures on-site levers; live AI answer share requires external Ripplix audits.</td></tr>
+            <tr><td><strong>Single-page replays</strong></td><td>Cookieless PostHog (<code>persistence: 'memory'</code>) cannot stitch cross-page user journeys.</td></tr>
+            <tr><td><strong>Self-assessed frameworks</strong></td><td>SFIA 9 levels and O*NET/ESCO/NACE mappings are self-assessed and labelled as such.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <ProofBox slug="ainpm-in" />
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">05 · FAQ</span><h2>Frequently asked questions</h2></div>
+      <div class="faq">
+        {faq.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+      </div>
+      <BookCTA id="ainpm-in" heading="Building an AI product or evaluation loop?" text="Book a consultation on evaluation gates, AI product strategy, or India-first compliance." />
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">More work</span><h2>Other case studies</h2></div>
+      <ProjectCards exclude="ainpm-in" />
+    </div>
+  </section>
+</Base>

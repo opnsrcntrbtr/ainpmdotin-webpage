@@ -22,7 +22,7 @@ const MANUAL: Milestone[] = [
   { date: '2026-08-15', kind: 'Release', title: 'SEBI RAG full evaluation on 260 adjudicated questions: abstention accuracy 0.981', href: '/work/artifacts/sebi-rag/#eval' },
   { date: '2026-08-24', kind: 'Decision', title: 'SEBI RAG adopts a new reranker below its own 10% bar, with the override documented', href: '/work/artifacts/sebi-rag/#decisions' },
   { date: '2026-09-16', kind: 'Release', title: 'SEBI RAG live demo over 1,490 circulars', href: 'https://huggingface.co/spaces/opnsrcntrbtrian/sebi-circular-rag-demo' },
-  { date: '2026-09-23', kind: 'Project', title: 'AINPM.in launched', href: '/about/' },
+  { date: '2026-09-23', kind: 'Project', title: 'AINPM.in launched', href: '/work/ainpm-in/' },
   { date: '2026-09-29', kind: 'Project', title: 'Screenpipe Study: private lecture-capture prototype on a local Mac', href: '/work/lecture-lens/origin/' },
   { date: '2026-10-04', kind: 'Release', title: 'Lecture Lens released as open source', href: '/work/lecture-lens/' },
   { date: '2026-11-05', kind: 'Release', title: 'Lecture Lens Studio: the model runs inside Chrome', href: '/work/lecture-lens/#studio' },

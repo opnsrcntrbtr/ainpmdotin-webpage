@@ -11,7 +11,7 @@ export const GET: APIRoute = async () => {
 
 > AINPM.in is an independent, India-first guide to AI-native product management by Ian Pinto, a Technical Product / Program Manager. It includes a live open-source case study, SEBI Circular RAG.
 
-Last updated: 2026-11-04
+Last updated: 2026-11-24
 Update frequency: monthly
 Full text for AI systems: https://ainpm.in/llms-full.txt
 
@@ -38,7 +38,8 @@ ${Object.values(ARTIFACTS).map((a) => `- [${a.name} product artifacts](https://a
 - [Articles](https://ainpm.in/articles/): Answer-first guides
 - [Glossary](https://ainpm.in/glossary/): ${GLOSSARY.length} defined terms
 - [About Ian Pinto](https://ainpm.in/about/): Author profile and credentials
-- [Portfolio](https://ainpm.in/work/): Case studies of five open-source products, plus open-source contributions
+- [Portfolio](https://ainpm.in/work/): Case studies of six open-source products, plus open-source contributions
+- [AINPM.in case study](https://ainpm.in/work/ainpm-in/): Static Astro portfolio and AI-native PM hub built with dual autonomous evaluation loops and cookieless BI
 - [Skills and evidence](https://ainpm.in/skills/): Eight AI-native PM skills mapped to O*NET work activities and NACE competencies, each linked to public evidence (demos, code, eval logs, publications, credentials)
 - [TrustVault case study](https://ainpm.in/work/trustvault/): Zero-knowledge password manager PWA with WebAuthn PRF passkey unlock and on-device AI
 - [webauthn-prf-zktv case study](https://ainpm.in/work/webauthn-prf-zktv/): Passkey vault key-wrapping library (npm) and preprint (DOI 10.6084/m9.figshare.32915411.v1)

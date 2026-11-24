@@ -20,6 +20,7 @@ const CSN = 'https://github.com/opnsrcntrbtr/codesearchnet-find-and-explain/blob
 const LL = 'https://opnsrcntrbtr.github.io/lecture-lens';
 const TV = 'https://github.com/opnsrcntrbtr/TrustVault-PWA/blob/main/docs';
 const WA = 'https://github.com/opnsrcntrbtr/webauthn-prf-zktv/blob/main';
+const AINPM = 'https://github.com/opnsrcntrbtr/ainpmdotin-webpage/blob/main';
 
 export const ARTIFACTS: Record<string, ArtifactSet> = {
   'sebi-rag': {
@@ -358,6 +359,68 @@ export const ARTIFACTS: Record<string, ArtifactSet> = {
       limits: ['Zeroisation is best-effort in JavaScript', 'PRF output passes through JS memory briefly, by spec', 'No PRF in Android WebView; password scheme only there'],
       next: ['A combined-factor scheme', 'Independent review of the implementation'],
       source: { label: 'SECURITY.md residuals', href: `${WA}/SECURITY.md` },
+    },
+  },
+  'ainpm-in': {
+    slug: 'ainpm-in',
+    name: 'AINPM.in',
+    caseStudy: '/work/ainpm-in/',
+    updated: '2026-11-24',
+    brief: {
+      problem: 'Hiring managers and AI answer engines struggle to verify practitioner claims: 84% of HR leaders have suspected exaggerated qualifications, while AI assistants rarely cite unverified personal sites.',
+      users: 'Hiring managers, consulting clients, aspiring AI PMs in India, and AI answer engines.',
+      job: 'Present verifiable proof of AI product skills, India-first regulatory guidance, and structured machine-readable evidence without cookies or hype.',
+      constraints: [
+        'Static hosting on GitHub Pages with no server runtime and zero tracking cookies (DPDP-aligned)',
+        'Every metric in src/data/ requires an asOf or checkedOn date and a public source link',
+        'Automated SEO/link/JSON-LD gate (scripts/check.mjs) must pass on every build; /kite/redirect/ stays unindexed',
+      ],
+      nonGoals: [
+        'Placement-bootcamp claims or unverified alumni or testimonial counts',
+        'Cookie-backed analytics or cross-session user profiling',
+      ],
+      source: { label: 'AGENTS.md', href: `${AINPM}/AGENTS.md` },
+    },
+    evalSpec: {
+      summary: 'Three automated gates run on every build: SEO/link/JSON-LD validation (check.mjs), GEO proxy scoring (geo-score.mjs), and Accredible-grounded Portfolio Proof Rubric v2 (portfolio-score.mjs).',
+      dataset: [
+        'All built HTML routes in dist/ (excluding /kite/redirect/ and 404)',
+        '7 Ripplix-tracked GEO topics and 10 Portfolio Rubric v2 categories (raw 130 scaled to 100)',
+      ],
+      metrics: [
+        { name: 'SEO & JSON-LD gate', value: '38/38 pages pass', floor: '100%' },
+        { name: 'Portfolio proof (Rubric v2)', value: '93.1 / 100', note: 'Baseline before 6th project' },
+        { name: 'GEO proxy score', value: '89.6 / 100', note: 'Tolerance -0.3 on portfolio edits' },
+        { name: 'Tracking cookies', value: '0', note: 'GoatCounter + PostHog memory mode' },
+      ],
+      rule: 'No portfolio iteration ships if npm run build, npm run check, or portfolio-score.mjs regresses, or if geo-score.mjs drops by more than 0.3.',
+      source: { label: 'scripts/portfolio-score.mjs', href: `${AINPM}/scripts/portfolio-score.mjs` },
+    },
+    metricsTree: {
+      northStar: 'Verifiable practitioner proof for humans and AI answer engines',
+      why: 'Every claim on the site is backed by a dated source, public repository, or automated build check.',
+      drivers: [
+        { name: 'Applied portfolio proof', metric: 'Portfolio Rubric v2 (93.1 / 100 baseline)' },
+        { name: 'AI answer citation readiness', metric: 'GEO proxy score (89.6 / 100)' },
+        { name: 'Machine-readable discovery', metric: 'llms.txt, portfolio.json, skills/passport.json' },
+      ],
+      guardrails: [
+        { name: 'Zero SEO/link regressions', metric: 'scripts/check.mjs (100% pass)' },
+        { name: 'Zero tracking cookies', metric: 'PostHog memory mode + GoatCounter path-only' },
+        { name: 'No unverified claims', metric: 'Self-uploaded Accredible labels; merged-only PRs' },
+      ],
+    },
+    decisions: [
+      { id: 'ADR-0001', date: '2026-10-02', title: 'Astro static site on GitHub Pages with GoatCounter', decision: 'Migrate from hand-written HTML to Astro static output with build-time sitemap, RSS, llms.txt, and cookieless GoatCounter.', why: 'Plain HTML output is reliable for crawlers and AI bots without shipping a client framework runtime.', status: 'Accepted', source: { label: 'ADR-0001', href: `${AINPM}/docs/adr/0001-astro-static-site-and-goatcounter.md` } },
+      { id: 'ADR-0002', date: '2026-11-02', title: 'Cookieless BI stack alongside GoatCounter', decision: 'Add PostHog Cloud in persistence: memory mode and daily Apps Script sync to Google Sheets and Looker Studio.', why: 'Measures consultation funnels and Core Web Vitals without cookies or consent banners under India’s DPDP Act.', status: 'Accepted', source: { label: 'ADR-0002', href: `${AINPM}/docs/adr/0002-cookieless-bi-stack.md` } },
+      { id: 'ADR-0003', date: '2026-11-24', title: 'Dual autonomous Ralph loops for GEO and portfolio proof', decision: 'Run separate GEO (ops/ralph/) and Portfolio Rubric v2 (ops/ralph-portfolio/) loops with shared build/SEO gates and append-only traces.', why: 'Prevents editorial GEO changes and structured portfolio proof edits from obscuring each other’s metric attribution.', status: 'Accepted', source: { label: 'ADR-0003', href: `${AINPM}/docs/adr/0003-dual-ralph-autonomous-loops.md` } },
+    ],
+    launch: {
+      status: 'Live at ainpm.in (launched 23 Sep 2026; Astro v2.0.0)',
+      shipped: ['Static Astro build with automated SEO/JSON-LD gate', 'Machine-readable endpoints (llms.txt, portfolio.json, skills/passport.json)', 'Cookieless GoatCounter + PostHog analytics and 3 ADRs'],
+      limits: ['GEO proxy measures on-site levers, not live LLM answer share', 'Cookieless PostHog cannot stitch cross-page user sessions'],
+      next: ['Quarterly refresh of dated regulation and credential checks', 'Expand case-study and artifact coverage as new projects ship'],
+      source: { label: 'AGENTS.md', href: `${AINPM}/AGENTS.md` },
     },
   },
 };

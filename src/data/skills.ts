@@ -224,6 +224,7 @@ const BASE_SKILLS: Skill[] = [
       { label: 'Glossary', href: '/glossary/', kind: 'Publication' },
       { label: 'SEBI RAG results, including weak ones', href: '/sebi-rag/', kind: 'Eval results' },
       { label: 'CodeSearchNet case study: limits stated up front', href: '/work/codesearchnet/', kind: 'Case study' },
+      { label: 'AINPM.in case study: dual evaluation loops and ADRs', href: '/work/ainpm-in/', kind: 'Case study' },
       { label: 'graphify #576: a fix explained for beginners and experts', href: 'https://github.com/Graphify-Labs/graphify/pull/576', kind: 'Contribution' },
     ],
   },

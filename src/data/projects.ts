@@ -99,6 +99,22 @@ export const PROJECTS: Project[] = [
       { label: 'Model', href: 'https://huggingface.co/opnsrcntrbtrian/csne-minilm-retrieval-full-1ep' },
     ],
   },
+  {
+    slug: 'ainpm-in',
+    href: '/work/ainpm-in/',
+    name: 'AINPM.in',
+    tagline: 'Evidence-backed AI product management hub and dual-loop portfolio system.',
+    summary: 'Static Astro site built with automated GEO and Portfolio Rubric v2 verification gates, cookieless analytics (GoatCounter + PostHog), and structured JSON/llms.txt endpoints.',
+    kind: 'AI · Product & GEO',
+    status: 'Live',
+    tags: ['Astro', 'GEO', 'Cookieless BI'],
+    skills: ['product-strategy', 'ai-evaluation', 'trust-compliance', 'communicating-quality'],
+    lastActivity: '2026-11-23',
+    links: [
+      { label: 'Live site', href: 'https://ainpm.in/' },
+      { label: 'GitHub', href: 'https://github.com/opnsrcntrbtr/ainpmdotin-webpage' },
+    ],
+  },
 ];
 
 /** Experiments: public, early, and labelled honestly. No results are claimed unless published. */
