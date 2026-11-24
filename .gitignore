@@ -4,3 +4,4 @@ dist/
 public/og/
 public/apple-touch-icon.png
 .DS_Store
+graphify-out/
