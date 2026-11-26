@@ -434,10 +434,12 @@
   {
     "id": "P45",
     "priority": 6,
-    "status": "open",
+    "status": "done",
     "owner": "claude",
     "title": "SEBI Circular RAG status note: no model changes since 16 Sep, demo running, open dependency updates",
-    "accredible": "Recency honesty; verification"
+    "accredible": "Recency honesty; verification",
+    "commit": "5df924a",
+    "doneOn": "2026-11-26"
   },
   {
     "id": "P46",
