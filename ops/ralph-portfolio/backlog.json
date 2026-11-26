@@ -414,10 +414,12 @@
   {
     "id": "P43",
     "priority": 6,
-    "status": "open",
+    "status": "done",
     "owner": "claude",
     "title": "Builder's note: routing AI requests across free tiers (error policy, retry-after, no spliced streams, cost of free)",
-    "accredible": "Test or assessment results; demonstrated competency"
+    "accredible": "Test or assessment results; demonstrated competency",
+    "commit": "39104f4",
+    "doneOn": "2026-11-26"
   },
   {
     "id": "P44",
