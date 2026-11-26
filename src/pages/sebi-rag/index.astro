@@ -6,7 +6,7 @@ import { breadcrumb, faqSchema } from '../../data/site';
 import ProjectCards from '../../components/ProjectCards.astro';
 
 const published = new Date('2026-09-24');
-const updated = new Date('2026-11-05');
+const updated = new Date('2026-11-26');
 
 const faq = [
   { q: 'What is SEBI Circular RAG?', a: 'SEBI Circular RAG is an open-source retrieval-augmented generation system built by Ian Pinto that answers questions over 1,490 SEBI circulars. It combines FAISS and BM25 hybrid retrieval, cross-encoder reranking, supersession-aware citations, an abstention gate and a faithfulness check.' },
@@ -191,6 +191,7 @@ const schema = [
         </table>
       </div>
       <p class="note">Source: project status log, full evaluation 15 Aug 2026 (728-circular corpus). Faithfulness is checked per answer but not yet reported as an aggregate metric. The test suite had 1,131 passing tests on 16 Sep 2026.</p>
+      <div class="callout" style="margin-top:16px"><strong>Status, 26 Nov 2026:</strong> the code, corpus and demo have not changed since 16 Sep 2026, so circulars issued after September are not covered. The demo Space is running. Twelve automated dependency updates are open and not yet merged.</div>
     </div>
   </section>
 
@@ -228,7 +229,7 @@ const schema = [
         <p class="muted">Example questions: "How many nominees can an investor add to a demat account or mutual fund folio?" · "Which circular governs mutual fund nominations, and is it still in force?" · Try an out-of-scope question like GST e-invoicing to see it abstain.</p>
       </div>
       <div class="embed">
-        <div class="embed-head"><span>Hugging Face Space · free CPU hardware. The first question can take a few minutes while models load.</span><a href="https://huggingface.co/spaces/opnsrcntrbtrian/sebi-circular-rag-demo" target="_blank" rel="noopener">Open full screen ↗</a></div>
+        <div class="embed-head"><span>Hugging Face Space on shared ZeroGPU hardware. The first question can take a few minutes while models load.</span><a href="https://huggingface.co/spaces/opnsrcntrbtrian/sebi-circular-rag-demo" target="_blank" rel="noopener">Open full screen ↗</a></div>
         <div id="embedSlot" class="embed-load">
           <p class="muted" style="margin:0;max-width:52ch">The demo loads on request to keep this page fast.</p>
           <button class="btn primary" id="loadDemo" type="button">Load the live demo</button>
