@@ -484,9 +484,11 @@
   {
     "id": "P50",
     "priority": 6,
-    "status": "open",
+    "status": "done",
     "owner": "claude",
     "title": "Refresh the AINPM.in scorecard and artifacts to 26 Nov (94.6 proof score, GEO 90.2, 45 pages)",
-    "accredible": "Recency and verification"
+    "accredible": "Recency and verification",
+    "commit": "8b8310c",
+    "doneOn": "2026-11-26"
   }
 ]
