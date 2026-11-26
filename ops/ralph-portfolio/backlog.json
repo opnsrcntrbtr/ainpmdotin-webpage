@@ -398,7 +398,7 @@
     "priority": 4,
     "status": "open",
     "owner": "ian",
-    "title": "Optional: deploy HF Space for mlx-autoresearch-agent and/or supply LinkedIn export for post-2024 roles/certs",
+    "title": "Optional: deploy HF Space for mlx-autoresearch-agent and/or supply LinkedIn export for post-2024 roles/certs — 26 Nov: before any case study, re-run with per-run logs and real commit IDs (only 2 of 13 results.tsv rows match public commits)",
     "accredible": "Relevant experience (76%)"
   },
   {
