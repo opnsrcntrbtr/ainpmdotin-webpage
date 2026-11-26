@@ -1,0 +1,98 @@
+---
+import Base from '../../../layouts/Base.astro';
+import BookCTA from '../../../components/BookCTA.astro';
+import { breadcrumb, faqSchema } from '../../../data/site';
+
+const updated = new Date('2026-11-26');
+const GH = 'https://github.com/opnsrcntrbtr/';
+// Each row: a measured outcome, the comparison it is measured against, when, the public evidence, and the decision it changed.
+const rows = [
+  { project: 'SEBI Circular RAG', href: '/sebi-rag/', date: '15 Aug 2026', outcome: 'Abstention accuracy 0.981 on 260 adjudicated questions', against: 'Release floor 0.937, from bootstrap bounds', evidence: { label: 'Evaluation log', href: GH + 'sebi-circular-rag/blob/main/docs/status.md' }, changed: 'Every metric must clear its floor before a release. Citation precision (0.194) is the open weak spot.' },
+  { project: 'CodeSearchNet Find & Explain', href: '/work/codesearchnet/', date: 'Aug 2026', outcome: 'Mean reciprocal rank 0.815 on 1,000 test queries', against: 'BM25 baseline 0.527; zero-shot encoder 0.687', evidence: { label: 'REPORT.md', href: GH + 'codesearchnet-find-and-explain/blob/main/REPORT.md' }, changed: '7.9 times more data added only 0.022 MRR, so the next experiment is more epochs, not more data.' },
+  { project: 'Lecture Lens', href: '/work/lecture-lens/#bets', date: '3 Oct → 14 Oct 2026', outcome: 'Answer relevancy 41 of 43 questions (95%)', against: '31 of 43 (72%) before the judge fix, same model and prompts', evidence: { label: 'Product bets', href: '/work/lecture-lens/#bets' }, changed: 'The judge scores the answer body only, and errored judge calls are counted apart from failures.' },
+  { project: 'Lecture Lens Studio', href: '/work/lecture-lens/#studio', date: '5 Nov 2026', outcome: 'Gemini Nano in Chrome: 32 of 36 answers correct (89%)', against: 'Local model: 39 of 43 (91%); flashcards 3 of 12 vs 10 of 15', evidence: { label: 'ADR-006', href: 'https://opnsrcntrbtr.github.io/lecture-lens/decisions/ADR-006-in-browser-llm' }, changed: 'Studio ships for answers and notes; flashcards stay on the local model.' },
+  { project: 'OpenFOC AI Router', href: '/work/openfocairouter/', date: '26 Nov 2026', outcome: '120 of 120 requests served in a simulated burst; 0 calls to a rate-limited provider', against: 'Mock Groq capped at 30 per minute; mock Gemini failing 5%', evidence: { label: 'Router tests', href: GH + 'openfocairouter/tree/feat/v0.2-gateway/router/test' }, changed: 'One transient 503 sent most of the minute to the local model, so a shorter first backoff is the next test.' },
+  { project: 'TrustVault', href: '/work/trustvault/', date: '6 Jul 2026', outcome: '4,139 of 4,142 automated tests passing; Lighthouse PWA 100', against: 'Targets: >85% coverage, PWA >90; 801 lint errors open', evidence: { label: 'Project status', href: GH + 'TrustVault-PWA/blob/main/docs/status/PROJECT_STATUS.md' }, changed: 'A full lint sweep comes before the next feature. Self-reported; no independent audit yet.' },
+  { project: 'webauthn-prf-zktv', href: '/work/webauthn-prf-zktv/', date: '5 Jul 2026', outcome: 'Passkey-derived encryption on 5 of 6 platforms, one runtime dependency', against: 'Android WebView has no PRF', evidence: { label: 'README', href: GH + 'webauthn-prf-zktv' }, changed: 'A password wrap is always kept, so deleting a passkey can never destroy the data.' },
+  { project: 'graphify (merged PR #576)', href: 'https://github.com/Graphify-Labs/graphify/pull/576', date: '2 May 2026', outcome: 'Phantom edges in the bug repro fell from 7 to 0', against: 'Before the fix; 441 → 446 tests passing', evidence: { label: 'Pull request', href: 'https://github.com/Graphify-Labs/graphify/pull/576' }, changed: 'Merged upstream with 5 new regression tests in someone else’s project.' },
+  { project: 'AINPM.in', href: '/work/ainpm-in/', date: '5 Nov → 24 Nov 2026', outcome: 'Portfolio proof score 94.6 / 100 (rubric v2)', against: '43.8 on the 5 Nov baseline (rubric v1); 70.0 when rubric v2 first ran on 8 Nov', evidence: { label: 'Loop traces', href: GH + 'ainpmdotin-webpage/blob/main/ops/ralph-portfolio/traces.jsonl' }, changed: 'No iteration ships if the score drops, the build or SEO check fails, or the GEO score falls by more than 0.3.' },
+];
+
+const faq = [
+  { q: 'What is an outcomes ledger?', a: 'A single list of measured results across projects: what was measured, against what baseline, when, the public evidence, and the decision that changed because of it. It shows applied skill through results rather than course completions.' },
+  { q: 'Why show weak results too?', a: 'Because a result without its weak spots is hard to trust. Employers increasingly verify claims, so each row names its limit: citation precision on SEBI RAG, flashcards on Lecture Lens Studio, a simulated rather than real burst on the router, and self-reported tests on TrustVault.' },
+  { q: 'How is this different from a CV?', a: 'A CV lists roles and credentials. This ledger lists measured outcomes from shipped work, each with a date and a link to the source, so anyone can check it.' },
+];
+const schema = [
+  { '@type': 'ItemList', name: 'Outcomes ledger: measured results from Ian Pinto’s projects', url: 'https://ainpm.in/work/outcomes/', numberOfItems: rows.length, itemListElement: rows.map((r, i) => ({ '@type': 'ListItem', position: i + 1, name: `${r.project}: ${r.outcome}`, url: r.href.startsWith('http') ? r.href : 'https://ainpm.in' + r.href })) },
+  breadcrumb([{ name: 'Home', path: '/' }, { name: 'Work', path: '/work/' }, { name: 'Outcomes', path: '/work/outcomes/' }]),
+  faqSchema(faq),
+];
+const sources = [
+  { href: 'https://www.accredible.com/reports/2026-state-of-credentialing-report', label: 'Accredible, 2026 State of Credentialing Report (spring 2026 surveys of 1,000 learners and 194 issuers)' },
+  { href: 'https://www.accredible.com/newsletter/certified-insights-newsletter-issue-24', label: 'Accredible Certified Insights #24 (Nov 2026), citing Strada’s survey of 2,500 employers' },
+  { href: 'https://www.accredible.com/newsletter/certified-insights-newsletter-issue-19', label: 'Accredible Certified Insights #19, citing Strada’s Entry-Level Hiring in the AI Era' },
+];
+---
+<Base
+  title="Outcomes Ledger: Measured Results From Shipped Work | AINPM.in"
+  description="Nine measured outcomes from Ian Pinto's AI projects, each with its baseline, date, public evidence and the decision it changed, weak spots included."
+  schema={schema}
+  updated={updated}
+  published={updated}
+  sources={sources}
+>
+  <div class="wrap crumb"><a href="/">AINPM.in</a> / <a href="/work/">Work</a> / Outcomes</div>
+  <div class="wrap page-head">
+    <span class="eyebrow">Work · Outcomes ledger · Updated 26 Nov 2026</span>
+    <h1>Outcomes ledger: what my work measurably changed</h1>
+    <p class="answer"><strong>This page lists nine measured outcomes from shipped work, each with the baseline it beats or misses, the date, a public source and the decision it changed.</strong> It exists because employers ask for demonstrated, applied competency, and a result is easier to check than a claim.</p>
+  </div>
+
+  <section id="why">
+    <div class="wrap">
+      <div class="grid g3">
+        <div class="card"><h3>85%</h3><p>of 2,500 employers surveyed by Strada call work experience important for entry-level hires, ahead of every academic credential tested.</p></div>
+        <div class="card"><h3>79%</h3><p>of learners say issuers could make it easier to communicate a credential's value (Accredible 2026 State of Credentialing).</p></div>
+        <div class="card"><h3>13%</h3><p>of credential issuers know whether a learner got a job or promotion. Outcomes are rarely shown, so I show mine.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ledger">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">01 · Ledger</span>
+        <h2>What was measured, and what changed because of it?</h2>
+        <p class="muted">Each project links to its case study and each source link to the evidence.</p>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th scope="col">Project</th><th scope="col">Outcome</th><th scope="col">Compared with</th><th scope="col">When</th><th scope="col">What changed</th></tr></thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr>
+                <td><a href={r.href}><strong>{r.project}</strong></a><br><a class="muted" href={r.evidence.href}>{r.evidence.label}</a></td>
+                <td>{r.outcome}</td>
+                <td>{r.against}</td>
+                <td class="v">{r.date}</td>
+                <td>{r.changed}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="callout" style="margin-top:20px"><strong>How to read it:</strong> a row is only here if the number has a dated, public source. Simulations, self-reported results and small samples are labelled as such. The <a href="/work/artifacts/">product artifacts</a> hold the full evaluation specs and decision logs behind each row.</div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">02 · FAQ</span><h2>Frequently asked questions</h2></div>
+      <div class="faq">
+        {faq.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+      </div>
+      <BookCTA id="outcomes" heading="Want outcomes like these on your AI product?" text="Book a consultation on evaluation design, release gates and measuring what changed." />
+    </div>
+  </section>
+</Base>
