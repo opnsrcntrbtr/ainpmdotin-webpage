@@ -7,7 +7,7 @@ import BookCTA from '../../../components/BookCTA.astro';
 import ProjectCards from '../../../components/ProjectCards.astro';
 import { breadcrumb, faqSchema } from '../../../data/site';
 
-const updated = new Date('2026-11-24');
+const updated = new Date('2026-11-26');
 const published = new Date('2026-11-12');
 const repo = 'https://github.com/opnsrcntrbtr/lecture-lens';
 const docs = 'https://opnsrcntrbtr.github.io/lecture-lens/';
@@ -313,6 +313,15 @@ const sources = [
             <li><strong>FSRS-6 weekly budget:</strong> spaced-repetition scheduling tuned to a weekly review cap</li>
             <li><strong>Scene classes CT-5 &amp; Name guard v2.1:</strong> sharper slide-scene classification and tighter commit-time privacy checks</li>
             <li><strong>Capstone panel defence simulator &amp; Incident drill:</strong> practice modes built on local captures (<a href={repo + '/pulls?q=is%3Apr+is%3Amerged'} target="_blank" rel="noopener">merged PRs #35–#49</a>)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Shipped Nov 20–26 (PRs #47–#63)</h3>
+          <ul class="md" style="padding-left:1.1em;margin:10px 0 0">
+            <li><strong>Mastery check with relearning:</strong> interleaved questions from every lecture, a 90% pass mark, and missed items relearned until right, then again 2 days later</li>
+            <li><strong>A guided tutor that never holds the answer:</strong> the answer is fixed in the session file, outside the tutor's context, and it gives hints instead. An unguarded tutor cut exam scores by 17% in a 2025 study (Bastani et al., PNAS)</li>
+            <li><strong>Courses side by side:</strong> a course registry with per-course folders, calendars and review queues, so a self-paced path no longer mixes into a live programme</li>
+            <li><strong>Next step:</strong> one recommendation worked out in code (relearn, due cards, mastery check, then a tutor pass on the weakest lecture). Tests at merge: 429 unit and 64 Swift, all passing (<a href={repo + '/pull/63'} target="_blank" rel="noopener">PR #63</a>)</li>
           </ul>
         </div>
         <div class="card">

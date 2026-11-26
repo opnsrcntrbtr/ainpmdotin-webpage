@@ -76,7 +76,7 @@ export const PROJECTS: Project[] = [
     status: 'Early, open source',
     tags: ['Local AI', 'SwiftUI', 'Evals'],
     skills: ['local-ai', 'ai-evaluation', 'product-strategy'],
-    lastActivity: '2026-11-19',
+    lastActivity: '2026-11-26',
     links: [
       { label: 'Docs', href: 'https://opnsrcntrbtr.github.io/lecture-lens/' },
       { label: 'GitHub', href: 'https://github.com/opnsrcntrbtr/lecture-lens' },

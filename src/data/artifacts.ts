@@ -172,7 +172,7 @@ export const ARTIFACTS: Record<string, ArtifactSet> = {
     slug: 'lecture-lens',
     name: 'Lecture Lens',
     caseStudy: '/work/lecture-lens/',
-    updated: '2026-11-24',
+    updated: '2026-11-26',
     brief: {
       problem: 'Working professionals in part-time online courses attend recorded lectures and live classes with little time to re-watch either, and cloud note-takers upload course material.',
       users: 'A working professional in a part-time online course, on an Apple silicon Mac.',
@@ -228,6 +228,7 @@ export const ARTIFACTS: Record<string, ArtifactSet> = {
       { id: 'ADR-004', date: '2026-09-30', title: 'Pause screen capture on protected video, keep audio', decision: 'Pause capture on listed DRM player pages and build sessions from page markers and the transcript.', why: 'Protected video went black while capture ran; the protection is respected and the transcript is what matters.', status: 'Accepted', source: { label: 'ADR-004', href: `${LL}/decisions/ADR-004-drm-video-black-screen` } },
       { id: 'ADR-005', date: '2026-11-04', title: 'Confirm repeated slides with structural similarity', decision: 'Keep the cheap hash test, then confirm a repeat only if at most 5 of 36 grid cells changed.', why: 'Slides from one template look alike to the hash, so the old test missed most of them (recall 0.17 to 0.58 on synthetic decks); counting changed cells reached recall 1.00. Accepted on synthetic evidence, to confirm on a real build.', status: 'Accepted', source: { label: 'ADR-005', href: `${LL}/decisions/ADR-005-keyframe-ssim` } },
       { id: 'ADR-006', date: '2026-11-05', title: 'Run the language model inside Chrome', decision: 'Add a browser provider: Gemini Nano first, a WebGPU model as fallback; the local model server stays the default.', why: 'The local server costs 20 to 40 GB of weights and a capable Mac; the browser needs neither.', status: 'Accepted', source: { label: 'ADR-006', href: `${LL}/decisions/ADR-006-in-browser-llm` } },
+      { id: 'PR #62', date: '2026-11-25', title: 'A tutor that cannot hand over the answer', decision: 'Fix each question\'s answer once in the session file, keep it out of the tutor\'s context, and let the tutor give only hints; pair it with a mastery check that relearns misses.', why: 'An unguarded chat tutor raised practice scores but cut exam scores by 17% (Bastani et al., PNAS 2025); successive relearning is one of the best-replicated learning effects.', status: 'Adopted', source: { label: 'PR #62', href: 'https://github.com/opnsrcntrbtr/lecture-lens/pull/62' } },
     ],
     launch: {
       status: 'Early, open source; Lecture Lens Studio in MVP',
