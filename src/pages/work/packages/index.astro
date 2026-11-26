@@ -1,0 +1,107 @@
+---
+import Base from '../../../layouts/Base.astro';
+import BookCTA from '../../../components/BookCTA.astro';
+import { breadcrumb, faqSchema } from '../../../data/site';
+
+const updated = new Date('2026-11-26');
+const GH = 'https://github.com/opnsrcntrbtr/';
+const window = '27 Oct to 25 Nov 2026';
+// Registry data checked 26 Nov 2026 (npm registry and npm downloads API; pypistats.org for PyPI).
+// Test files = files named *.test.*, *.spec.* or test_*.py on the default branch. CI = latest GitHub Actions run.
+const pkgs = [
+  { name: 'webauthn-prf-zktv', reg: 'npm', what: 'Passkey-derived encryption keys (WebAuthn PRF) for zero-knowledge vaults', version: '0.2.0', released: '5 Jul 2026', downloads: 123, tests: null, ci: 'See case study', deps: 1, href: 'https://www.npmjs.com/package/webauthn-prf-zktv', repo: GH + 'webauthn-prf-zktv', page: '/work/webauthn-prf-zktv/' },
+  { name: 'pandera-unified-validator', reg: 'PyPI', what: 'One validation layer for Pydantic records and Pandera DataFrame checks, pandas and Polars', version: '0.1.0', released: 'Nov 2025', downloads: 63, tests: 9, ci: 'Last run failed (20 Jul 2026)', deps: null, href: 'https://pypi.org/project/pandera-unified-validator/', repo: GH + 'pandera-unified-validator' },
+  { name: 'chroncraft', reg: 'npm', what: 'Tree-shakeable date and time library with time-zone handling', version: '0.3.0', released: '30 Nov 2025', downloads: 47, tests: 6, ci: 'No CI', deps: 0, href: 'https://www.npmjs.com/package/chroncraft', repo: GH + 'chroncraft' },
+  { name: 'express-swagger-auto', reg: 'npm', what: 'OpenAPI 3.x specs and Swagger UI generated from Express apps', version: '0.3.2', released: '27 Nov 2025', downloads: 43, tests: 63, ci: 'Last run failed (12 Apr 2026)', deps: 12, href: 'https://www.npmjs.com/package/express-swagger-auto', repo: GH + 'express-swagger-auto' },
+  { name: 'password-suite', reg: 'npm', what: 'Secure password and passphrase generation with strength analysis, on the Web Crypto API', version: '2.0.1', released: '27 Nov 2025', downloads: 25, tests: 11, ci: 'Last run failed (10 Apr 2026)', deps: 3, href: 'https://www.npmjs.com/package/password-suite', repo: GH + 'password-suite' },
+  { name: 'express-middleware-chain', reg: 'npm', what: 'Typed, fluent middleware composition for Express', version: '0.1.0', released: '7 Dec 2025', downloads: 17, tests: 5, ci: 'No CI', deps: 0, href: 'https://www.npmjs.com/package/express-middleware-chain', repo: GH + 'express-middleware-chain' },
+  { name: 'express-type-safe-routes', reg: 'npm', what: 'Express routes with Zod-inferred types for params, query, body and responses', version: '0.1.0', released: '7 Dec 2025', downloads: 14, tests: 2, ci: 'No CI', deps: 1, href: 'https://www.npmjs.com/package/express-type-safe-routes', repo: GH + 'express-type-safe-routes' },
+  { name: 'express-env-validator', reg: 'npm', what: 'Fail-fast, typed environment configuration checks for Express apps', version: '0.1.0', released: '8 Dec 2025', downloads: 12, tests: 6, ci: 'Workflow present, no runs', deps: 1, href: 'https://www.npmjs.com/package/express-env-validator', repo: GH + 'express-env-validator' },
+];
+const total = pkgs.reduce((a, p) => a + p.downloads, 0);
+const testFiles = pkgs.reduce((a, p) => a + (p.tests ?? 0), 0);
+
+const faq = [
+  { q: 'Which open-source packages has Ian Pinto published?', a: `Eight: seven on npm (webauthn-prf-zktv, chroncraft, express-swagger-auto, password-suite, express-middleware-chain, express-type-safe-routes and express-env-validator) and one on PyPI (pandera-unified-validator). Together they had ${total} downloads from ${window}.` },
+  { q: 'Are the download numbers real users?', a: 'They are registry download counts, which include automated mirrors, CI systems and bots as well as people. They show that the packages are installable and found, not how many people use them.' },
+  { q: 'Are the packages maintained?', a: 'Most were last released in November or December 2025. Three have GitHub Actions workflows whose latest runs failed between April and July 2026, and three have no CI. Fixing CI comes before new features.' },
+];
+const schema = [
+  { '@type': 'CollectionPage', name: 'Open-source packages by Ian Pinto', url: 'https://ainpm.in/work/packages/', dateModified: updated.toISOString(), author: { '@id': 'https://ainpm.in/about/#ian-pinto' }, isPartOf: { '@id': 'https://ainpm.in/#website' }, inLanguage: 'en-IN',
+    hasPart: pkgs.map((p) => ({ '@type': 'SoftwareSourceCode', name: p.name, codeRepository: p.repo, url: p.href, description: p.what, version: p.version })) },
+  breadcrumb([{ name: 'Home', path: '/' }, { name: 'Work', path: '/work/' }, { name: 'Packages', path: '/work/packages/' }]),
+  faqSchema(faq),
+];
+const sources = [
+  { href: "https://www.npmjs.com/package/express-swagger-auto", label: "npm registry (example listing: express-swagger-auto)" },
+  { href: 'https://github.com/npm/registry/blob/main/docs/download-counts.md', label: 'npm download counts API' },
+  { href: 'https://pypistats.org/packages/pandera-unified-validator', label: 'PyPI download statistics (pypistats.org)' },
+];
+---
+<Base
+  title="Open-Source Packages: npm and PyPI Libraries | AINPM.in"
+  description={`Eight open-source packages by Ian Pinto on npm and PyPI, with versions, downloads (${window}), test files and honest CI and maintenance status.`}
+  schema={schema}
+  updated={updated}
+  published={updated}
+  sources={sources}
+>
+  <div class="wrap crumb"><a href="/">AINPM.in</a> / <a href="/work/">Work</a> / Packages</div>
+  <div class="wrap page-head">
+    <span class="eyebrow">Work · Open-source packages · Checked 26 Nov 2026</span>
+    <h1>Open-source packages: small libraries, shipped and measured</h1>
+    <p class="answer"><strong>I have published eight open-source packages: seven on npm and one on PyPI, from passkey-derived encryption to typed Express tooling and DataFrame validation.</strong> They had {total} registry downloads from {window} and carry {testFiles} test files between them. The maintenance column is honest: some CI is failing and most releases are a year old.</p>
+  </div>
+
+  <section id="packages">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">01 · Packages</span>
+        <h2>What is published, and in what state?</h2>
+        <p class="muted">Downloads are registry counts for {window}; they include mirrors, CI and bots. Test files are files named <code>*.test.*</code>, <code>*.spec.*</code> or <code>test_*.py</code>.</p>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th scope="col">Package</th><th scope="col">What it does</th><th scope="col">Version</th><th scope="col">Downloads</th><th scope="col">Test files</th><th scope="col">CI</th></tr></thead>
+          <tbody>
+            {pkgs.map((p) => (
+              <tr>
+                <td><a href={p.href} target="_blank" rel="noopener"><strong>{p.name}</strong></a><br><span class="muted">{p.reg} · <a href={p.repo} target="_blank" rel="noopener">source</a>{p.page && <Fragment> · <a href={p.page}>case study</a></Fragment>}</span></td>
+                <td>{p.what}</td>
+                <td class="v">{p.version}<br><span class="muted">{p.released}</span></td>
+                <td class="v">{p.downloads}</td>
+                <td class="v">{p.tests ?? '—'}</td>
+                <td>{p.ci}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="lessons">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">02 · Lessons</span>
+        <h2>What did shipping small libraries teach?</h2>
+      </div>
+      <div class="grid g3">
+        <div class="card"><h3>Small surface, few dependencies</h3><p>Five of the seven npm packages have one runtime dependency or none. Express is a peer dependency, so the app keeps control of its version.</p></div>
+        <div class="card"><h3>Shipping is the easy half</h3><p>Releases happened in a few weeks; keeping CI green for a year did not. A failing pipeline nobody watches is worse than none, because it looks like coverage.</p></div>
+        <div class="card"><h3>Downloads are not users</h3><p>Registry counts include mirrors and bots. Issues, stars and dependents say more about real use, and here they are still small.</p></div>
+      </div>
+      <div class="callout" style="margin-top:20px"><strong>Next:</strong> make CI pass on the three packages where it fails, add CI to the three without it, then cut patch releases. The larger work lives in the <a href="/work/">case studies</a>.</div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">03 · FAQ</span><h2>Frequently asked questions</h2></div>
+      <div class="faq">
+        {faq.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+      </div>
+      <BookCTA id="packages" heading="Need a developer tool or SDK scoped and shipped?" text="Book a consultation on scope, API design and release quality." />
+    </div>
+  </section>
+</Base>
