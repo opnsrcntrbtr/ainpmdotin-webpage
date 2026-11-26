@@ -46,6 +46,9 @@ ${Object.values(ARTIFACTS).map((a) => `- [${a.name} product artifacts](https://a
 - [Lecture Lens case study](https://ainpm.in/work/lecture-lens/): Local-AI macOS app turning lectures into transcripts, notes and flashcards
 - [Lecture Lens origin story](https://ainpm.in/work/lecture-lens/origin/): How the private Screenpipe Study prototype became Lecture Lens: evidence before release, three screenpipe engine changes, and the move to open source
 - [Lecture Lens architecture](https://ainpm.in/work/lecture-lens/architecture/): Local-first pipeline from capture to notes and flashcards, eight design decisions with records, the tool JSON contract and trade-offs
+- [OpenFOC AI Router case study](https://ainpm.in/work/openfocairouter/): Free-of-cost AI model router for macOS with fallback across free provider tiers and local models; 55 router tests and a simulated burst
+- [Outcomes ledger](https://ainpm.in/work/outcomes/): Nine measured outcomes across projects, each with baseline, date, public evidence and the decision it changed
+- [Open-source packages](https://ainpm.in/work/packages/): Eight npm and PyPI packages with versions, downloads, test files and CI status
 - [CodeSearchNet Find & Explain case study](https://ainpm.in/work/codesearchnet/): Fine-tuned code retrieval (MRR 0.815 vs BM25 0.527 on 1,000 CodeSearchNet test queries) and a fine-tuned summariser, with significance tests and a live demo
 - [Book a consultation](https://ainpm.in/consult/): Paid 30-minute consultations with Ian Pinto (price on request, ianpinto@ainpm.in)
 

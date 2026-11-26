@@ -27,6 +27,8 @@ const MANUAL: Milestone[] = [
   { date: '2026-10-04', kind: 'Release', title: 'Lecture Lens released as open source', href: '/work/lecture-lens/' },
   { date: '2026-11-05', kind: 'Release', title: 'Lecture Lens Studio: the model runs inside Chrome', href: '/work/lecture-lens/#studio' },
   { date: '2026-11-19', kind: 'Release', title: 'Lecture Lens: Notes v2, FSRS-6 weekly budget, Scene classes CT-5, Citation linter, and Capstone panel defence simulator (PRs #35-#49)', href: '/work/lecture-lens/' },
+  { date: '2026-11-25', kind: 'Release', title: 'OpenFOC AI Router v0.1: one local endpoint with fallback across free AI tiers; v0.2 gateway in review', href: '/work/openfocairouter/' },
+  { date: '2026-11-25', kind: 'Release', title: 'Lecture Lens: mastery check with relearning and a guided tutor that never holds the answer', href: '/work/lecture-lens/#next' },
 ];
 
 export const TIMELINE: Milestone[] = [

@@ -179,6 +179,7 @@ const BASE_SKILLS: Skill[] = [
       { label: 'Free learning path, module 3: models and cost per task', href: '/learn/#m3', kind: 'Publication' },
       { label: 'Lecture Lens Studio: the model runs inside Chrome', href: 'https://opnsrcntrbtr.github.io/lecture-lens/studio/', kind: 'Live demo' },
       { label: 'Lecture Lens architecture: local-first pipeline and decisions', href: '/work/lecture-lens/architecture/', kind: 'Case study' },
+      { label: 'OpenFOC AI Router: free-tier and local model routing', href: '/work/openfocairouter/', kind: 'Case study' },
     ],
   },
   {
@@ -195,6 +196,7 @@ const BASE_SKILLS: Skill[] = [
       { label: 'ISB Product Management certificate', href: 'https://www.credential.net/cc9d4612-76c4-47b7-8c95-d6b81ebe53fe', kind: 'Credential' },
       { label: 'AI product strategy framework for Indian teams', href: '/articles/ai-product-strategy-framework-india/', kind: 'Publication' },
       { label: 'Lecture Lens product bets: measures, results and decisions', href: '/work/lecture-lens/#bets', kind: 'Case study' },
+      { label: 'Builder\'s note: routing AI requests across free tiers (cost and reliability)', href: '/articles/free-tier-ai-fallback-routing/', kind: 'Publication' },
     ],
   },
   {
@@ -225,6 +227,7 @@ const BASE_SKILLS: Skill[] = [
       { label: 'SEBI RAG results, including weak ones', href: '/sebi-rag/', kind: 'Eval results' },
       { label: 'CodeSearchNet case study: limits stated up front', href: '/work/codesearchnet/', kind: 'Case study' },
       { label: 'AINPM.in case study: dual evaluation loops and ADRs', href: '/work/ainpm-in/', kind: 'Case study' },
+      { label: 'Outcomes ledger: nine measured results with baselines and weak spots', href: '/work/outcomes/', kind: 'Eval results' },
       { label: 'graphify #576: a fix explained for beginners and experts', href: 'https://github.com/Graphify-Labs/graphify/pull/576', kind: 'Contribution' },
     ],
   },
