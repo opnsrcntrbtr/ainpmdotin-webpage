@@ -21,6 +21,7 @@ const LL = 'https://opnsrcntrbtr.github.io/lecture-lens';
 const TV = 'https://github.com/opnsrcntrbtr/TrustVault-PWA/blob/main/docs';
 const WA = 'https://github.com/opnsrcntrbtr/webauthn-prf-zktv/blob/main';
 const AINPM = 'https://github.com/opnsrcntrbtr/ainpmdotin-webpage/blob/main';
+const OFR = 'https://github.com/opnsrcntrbtr/openfocairouter';
 
 export const ARTIFACTS: Record<string, ArtifactSet> = {
   'sebi-rag': {
@@ -365,6 +366,80 @@ export const ARTIFACTS: Record<string, ArtifactSet> = {
       limits: ['Zeroisation is best-effort in JavaScript', 'PRF output passes through JS memory briefly, by spec', 'No PRF in Android WebView; password scheme only there'],
       next: ['A combined-factor scheme', 'Independent review of the implementation'],
       source: { label: 'SECURITY.md residuals', href: `${WA}/SECURITY.md` },
+    },
+  },
+  openfocairouter: {
+    slug: 'openfocairouter',
+    name: 'OpenFOC AI Router',
+    caseStudy: '/work/openfocairouter/',
+    updated: '2026-11-26',
+    brief: {
+      problem: 'Developers and learners who use AI tools daily hit free-tier rate limits, outages and retired models several times a day, and each tool needs its own provider settings.',
+      users: 'Individual developers, students and small teams on a Mac who want coding assistants and scripts to keep working without a paid plan.',
+      job: 'When one provider rate-limits me or goes down, I want my tools to keep getting answers from the next free option, then my own Mac, without changing their settings.',
+      constraints: [
+        'One OpenAI-compatible endpoint on 127.0.0.1:4141; every tool points at it once',
+        'Free tiers only, plus local models (Ollama, LM Studio, oMLX) as the last resort',
+        'Keys stay on the Mac: owner-only config in v0.1, macOS Keychain in v0.2; admin API locked to a per-launch token; browser pages blocked',
+      ],
+      nonGoals: [
+        'Reselling or pooling other people\u2019s keys, or evading provider terms of service',
+        'Hosted or multi-user deployment',
+      ],
+      source: { label: 'README', href: OFR },
+    },
+    evalSpec: {
+      summary: 'Unit tests drive the full router stack against a scripted mock provider, so every fallback rule is checked without keys or network. A simulated burst checks behaviour under quota pressure.',
+      dataset: [
+        '55 router tests across config, quota, fallback, streaming, timeouts, security, client keys, cache, task routing, load balancing, embeddings and the Anthropic API',
+        'Simulated burst: 120 requests in one minute, mock Groq allows 30 per minute (then 429, retry-after 60 s), mock Gemini fails 5% of calls',
+        'Task-classifier set: 100 labelled prompts, target 85% (npm run eval:tasks, needs a local embedding model)',
+      ],
+      metrics: [
+        { name: 'Router tests (v0.2 branch, 26 Nov 2026)', value: '55 of 55 pass', floor: 'All pass' },
+        { name: 'Simulated burst served', value: '120 of 120', note: 'Groq 30, Gemini 10, local 80' },
+        { name: 'Calls to a rate-limited provider before its retry-after', value: '0' },
+        { name: 'Mean attempts per request in the burst', value: '2.42', note: 'One Gemini 503 starts a 30 s backoff, so most of the minute goes local' },
+        { name: 'Task classifier (100 prompts)', value: 'Not measured', note: 'A 26 Nov run picked a reranker as embedder; to re-run' },
+      ],
+      rule: 'Fall back on rate limits, outages, bad keys, retired models and context limits; return a request\u2019s own 4xx to the client without trying others; never splice two providers into one streamed answer.',
+      source: { label: 'Router tests', href: `${OFR}/tree/feat/v0.2-gateway/router/test` },
+    },
+    metricsTree: {
+      northStar: 'Requests answered without the user changing tools or paying',
+      why: 'The router is only worth running if tools keep working through limits and outages at no cost.',
+      drivers: [
+        { name: 'Fallback success', metric: 'Share of requests served (503 with attempts trail otherwise)' },
+        { name: 'Quota headroom', metric: 'Requests per minute and per day left per provider; cooldowns from retry-after and rate-limit headers' },
+        { name: 'Latency', metric: 'Per-target latency; latency strategy reorders only within a tier' },
+      ],
+      guardrails: [
+        { name: 'No wasted calls', metric: 'Zero calls to a provider inside its cooldown' },
+        { name: 'Privacy', metric: 'Loopback only; local-only clients never reach cloud providers; request bodies not logged by default' },
+        { name: 'Answer integrity', metric: 'Streams fall back before the first byte' },
+      ],
+    },
+    decisions: [
+      { id: 'D1', date: '2026-11-25', title: 'Fall back only before the first streamed byte', decision: 'Try the next target only until a provider starts streaming; after that, the answer comes from that provider alone.', why: 'A client must never see half an answer from one model spliced onto another.', status: 'Adopted', source: { label: 'README: how routing works', href: OFR } },
+      { id: 'D2', date: '2026-11-25', title: 'Cool down by the provider\u2019s own signals', decision: 'On 429, cool down for the time in retry-after or x-ratelimit reset headers; on 5xx or timeouts, back off exponentially from 30 s to 10 min; on 401/403, pause the provider for 10 min.', why: 'Re-hitting a rate-limited provider burns quota and adds latency for nothing.', status: 'Adopted', source: { label: 'README: how routing works', href: OFR } },
+      { id: 'D3', date: '2026-11-25', title: 'Cloud first, local last, even when balancing', decision: 'Latency and balanced strategies reorder targets only within a tier, never across tiers.', why: 'Free cloud capacity gets used first and the Mac stays the safety net; balancing must not quietly change that order.', status: 'Adopted', source: { label: 'v0.2 pull request', href: `${OFR}/pull/1` } },
+      { id: 'D4', date: '2026-11-25', title: 'Ship providers by today\u2019s terms, not last year\u2019s', decision: 'Cerebras ships disabled (no standing free tier as of Nov 2026); GitHub Models is removed from stored configs after its retirement on 30 Jul 2026.', why: 'Free tiers change often; a stale provider list turns into silent failures.', status: 'Adopted', source: { label: 'README', href: OFR } },
+      { id: 'D5', date: '2026-11-25', title: 'Keys in the macOS Keychain', decision: 'v0.2 moves keys from an owner-only file to the Keychain, passed to the router over stdin and held only in memory.', why: 'A config file is easy to copy or commit by mistake.', status: 'Adopted', source: { label: 'v0.2 pull request', href: `${OFR}/pull/1` } },
+    ],
+    launch: {
+      status: 'v0.1.0 on main (25 Nov 2026); v0.2 local AI gateway in review as PR #1',
+      shipped: [
+        'Automatic fallback across Groq, Google Gemini, OpenRouter, Mistral and NVIDIA NIM free tiers, then local models',
+        'Quota dashboard, built-in chat and named routes (auto, fast, long-context, local)',
+        'v0.2: client keys and stats, SQLite request log, exact and semantic cache, embeddings, task routing, Anthropic /v1/messages for Claude Code, latency load balancing',
+      ],
+      limits: [
+        'Builds are unsigned and not notarized',
+        'Free tiers change and may log prompts or train on them (Gemini\u2019s free tier does)',
+        'Task routing is opt-in and depends on a local embedding model',
+      ],
+      next: ['Signed and notarized releases', 'Responses API and a rerank endpoint', 'Tray pause and resume', 'MCP gateway'],
+      source: { label: 'README roadmap', href: OFR },
     },
   },
   'ainpm-in': {

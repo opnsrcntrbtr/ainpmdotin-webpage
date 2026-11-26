@@ -66,6 +66,18 @@ export const SCORECARDS: Record<string, Scorecard> = {
       { kind: 'stat', label: 'Build time, 90-min class', value: '~10 min' },
     ],
   },
+  openfocairouter: {
+    title: 'Router tests and a simulated burst',
+    asOf: 'v0.2 branch (PR #1), run on 26 Nov 2026 with the project\u2019s own mock providers; no keys, no network',
+    note: 'The burst is a simulation: 120 requests in one simulated minute, the mock Groq allows 30 per minute and the mock Gemini fails 5% of calls.',
+    source: { label: 'Router tests', href: 'https://github.com/opnsrcntrbtr/openfocairouter/tree/feat/v0.2-gateway/router/test' },
+    metrics: [
+      { kind: 'ratio', label: 'Router tests passing', num: 55, den: 55 },
+      { kind: 'ratio', label: 'Simulated burst requests served', num: 120, den: 120 },
+      { kind: 'stat', label: 'Calls to a rate-limited provider before its retry-after', value: '0' },
+      { kind: 'stat', label: 'Cost per request on free tiers', value: '\u20b90' },
+    ],
+  },
   codesearchnet: {
     title: 'Retrieval on 1,000 test queries (1 gold + 999 distractors)',
     asOf: 'Project report, Aug 2026 · official CodeSearchNet Python test split',

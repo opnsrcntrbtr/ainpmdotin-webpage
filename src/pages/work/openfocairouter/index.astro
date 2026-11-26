@@ -1,0 +1,202 @@
+---
+import ProofBox from '../../../components/ProofBox.astro';
+import Base from '../../../layouts/Base.astro';
+import Scorecard from '../../../components/Scorecard.astro';
+import BookCTA from '../../../components/BookCTA.astro';
+import ProjectCards from '../../../components/ProjectCards.astro';
+import { breadcrumb, faqSchema } from '../../../data/site';
+
+const updated = new Date('2026-11-26');
+const repo = 'https://github.com/opnsrcntrbtr/openfocairouter';
+const pr = repo + '/pull/1';
+const tests = repo + '/tree/feat/v0.2-gateway/router/test';
+
+const faq = [
+  { q: 'What is OpenFOC AI Router?', a: 'An open-source macOS menu-bar app by Ian Pinto that gives every AI tool one OpenAI-compatible endpoint on 127.0.0.1:4141. It spreads requests across the free tiers of Groq, Google Gemini, OpenRouter, Mistral and NVIDIA NIM, with local models through Ollama, LM Studio or oMLX as the last resort. When a provider rate-limits, fails or retires a model, the request moves to the next one.' },
+  { q: 'Does it cost anything?', a: 'No. It routes only to free tiers and local models, so the cost per request is zero within each provider’s free quota. The trade-off is that free tiers change often and some may log prompts or use them for training; Gemini’s free tier does.' },
+  { q: 'Can a client get half an answer from two models?', a: 'No. The router falls back only before the first byte of a streamed answer. Once a provider starts streaming, the answer comes from that provider alone.' },
+  { q: 'Can I use it with Claude Code or Cursor?', a: 'Yes. Any tool that takes an OpenAI-compatible base URL can point at http://127.0.0.1:4141/v1. The v0.2 release in review adds an Anthropic-compatible /v1/messages endpoint so Claude Code can run on free and local models.' },
+  { q: 'How was it tested?', a: 'On 26 Nov 2026, 55 of 55 router tests passed on the v0.2 branch. They drive the full router stack against a scripted mock provider, so no keys or network are needed. A simulated burst of 120 requests in one minute was served in full, and the router made no calls to a rate-limited provider before its retry-after time.' },
+];
+
+const schema = [
+  {
+    '@type': 'SoftwareApplication',
+    '@id': 'https://ainpm.in/work/openfocairouter/#software',
+    name: 'OpenFOC AI Router',
+    description: 'Free-of-cost AI model router for macOS: one local OpenAI-compatible endpoint with automatic fallback across free provider tiers and local models.',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'macOS',
+    codeRepository: repo,
+    license: 'https://opensource.org/licenses/MIT',
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+    author: { '@id': 'https://ainpm.in/about/#ian-pinto' },
+  },
+  {
+    '@type': 'TechArticle',
+    headline: 'OpenFOC AI Router: a free-tier AI routing case study',
+    url: 'https://ainpm.in/work/openfocairouter/',
+    datePublished: updated.toISOString(),
+    dateModified: updated.toISOString(),
+    author: { '@id': 'https://ainpm.in/about/#ian-pinto' },
+    about: { '@id': 'https://ainpm.in/work/openfocairouter/#software' },
+    isPartOf: { '@id': 'https://ainpm.in/#website' },
+    inLanguage: 'en-IN',
+  },
+  breadcrumb([{ name: 'Home', path: '/' }, { name: 'Work', path: '/work/' }, { name: 'OpenFOC AI Router', path: '/work/openfocairouter/' }]),
+  faqSchema(faq),
+];
+const sources = [
+  { href: repo, label: 'OpenFOC AI Router repository and README' },
+  { href: pr, label: 'Pull request #1: v0.2 local AI gateway' },
+  { href: tests, label: 'Router test suite (v0.2 branch)' },
+];
+---
+<Base
+  title="OpenFOC AI Router: Free-Tier AI Routing Case Study | AINPM.in"
+  description="Case study of OpenFOC AI Router: one local endpoint that falls back across free AI provider tiers, then your Mac. 55 router tests pass; ₹0 per request."
+  ogType="article"
+  schema={schema}
+  updated={updated}
+  published={updated}
+  sources={sources}
+  footnote="Independent open-source project, not affiliated with any model provider. Respect each provider's terms; free tiers may log prompts."
+>
+  <div class="wrap crumb"><a href="/">AINPM.in</a> / <a href="/work/">Work</a> / OpenFOC AI Router</div>
+
+  <div class="wrap phero" style="padding-top:28px">
+    <div>
+      <span class="pill-live">Case study · Developer tool · Cost and reliability</span>
+      <h1><span class="kicker">Free AI that keeps answering</span>OpenFOC AI Router: one endpoint, <em>every free tier</em></h1>
+      <p class="lede"><strong>OpenFOC AI Router gives every AI tool on a Mac one local, OpenAI-compatible endpoint and spreads the requests across the free tiers of five providers, with your own models as the last resort.</strong> When a provider rate-limits, fails or retires a model, the request moves on by itself, so coding assistants and scripts keep working at ₹0 per request.</p>
+      <div class="cta">
+        <a class="btn primary" href={repo} target="_blank" rel="noopener">View on GitHub ↗</a>
+        <a class="btn ghost" href={pr} target="_blank" rel="noopener">See v0.2 in review ↗</a>
+      </div>
+      <ul class="chips" style="margin-top:22px">
+        <li>TypeScript router (Bun)</li><li>Tauri v2 menu-bar app</li><li>OpenAI + Anthropic APIs</li><li>Loopback only</li><li>MIT</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap case-score">
+    <Scorecard slug="openfocairouter" />
+  </div>
+
+  <section id="problem">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">01 · The problem</span>
+        <h2>Who is it for, and what job does it do?</h2>
+        <p class="muted">Free AI tiers are generous in total but small one by one: a provider might allow 30 requests a minute or 50 a day. A developer using an assistant all day hits those limits, an outage or a retired model several times a day, and every tool has its own provider settings to change.</p>
+      </div>
+      <div class="callout"><strong>Job to be done:</strong> when one provider rate-limits me or goes down, I want my tools to keep getting answers from the next free option, then my own Mac, without changing their settings.</div>
+    </div>
+  </section>
+
+  <section id="routing">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">02 · How it works</span>
+        <h2>What happens when a provider says no?</h2>
+        <p class="muted">Each request walks an ordered route, for example <code>auto</code>: Groq, then Gemini, then local. Targets are skipped if disabled, missing a key, cooling down or out of local quota. Every response says which provider answered and after how many attempts.</p>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th scope="col">Provider response</th><th scope="col">What the router does</th><th scope="col">Why</th></tr></thead>
+          <tbody>
+            <tr><td><strong>429 rate limit</strong></td><td>Cools the provider down for the time in its <code>retry-after</code> or rate-limit reset headers, then tries the next target</td><td>Re-hitting a limited provider wastes quota and time</td></tr>
+            <tr><td><strong>5xx, timeout, network error</strong></td><td>Backs off exponentially, 30 s up to 10 min, then next target</td><td>Outages usually last longer than one retry</td></tr>
+            <tr><td><strong>401 or 403</strong></td><td>Pauses the provider for 10 min, then next target</td><td>A bad key won't fix itself mid-request</td></tr>
+            <tr><td><strong>404 retired model, 413 context too long</strong></td><td>Next target; context errors cause no cooldown</td><td>Another model may accept the same request</td></tr>
+            <tr><td><strong>Other 4xx</strong></td><td>Returns the error to the client without trying others</td><td>The request itself is invalid, so every provider would refuse it</td></tr>
+            <tr><td><strong>Everything exhausted</strong></td><td>503 with an attempts trail naming each target and why it failed</td><td>A clear failure beats a silent one</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout" style="margin-top:20px"><strong>Answer integrity:</strong> fallback happens only before the first streamed byte. A client never sees half an answer from one model spliced onto another.</div>
+    </div>
+  </section>
+
+  <section id="evidence">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">03 · Evidence</span>
+        <h2>How do you know the fallback works?</h2>
+        <p class="muted">Run on 26 Nov 2026 against the v0.2 branch with the project's own mock providers: no API keys, no prompts sent anywhere.</p>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th scope="col">Scenario (mock providers)</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><td>All healthy</td><td>Served by the first target (Groq), 1 attempt</td></tr>
+            <tr><td>Groq returns 429 with retry-after 20 s</td><td>Served by Gemini on attempt 2; the next request skips Groq</td></tr>
+            <tr><td>Groq network error, Gemini bad key</td><td>Served by the local model on attempt 3</td></tr>
+            <tr><td>Invalid request (400)</td><td>Returned to the client after 1 upstream call</td></tr>
+            <tr><td>Everything down</td><td>503 with the trail: Groq down, Gemini down, local down</td></tr>
+            <tr><td><strong>Burst: 120 requests in one simulated minute</strong> (Groq allows 30, Gemini fails 5%)</td><td><strong>120 of 120 served</strong>: Groq 30, Gemini 10, local 80; 2.42 attempts on average; 0 calls to Groq after its limit</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout" style="margin-top:20px"><strong>What the burst taught:</strong> one transient Gemini 503 started a 30-second backoff, so most of the minute went to the local model. That keeps answers flowing but leans on the Mac. A shorter first backoff for a single 5xx is worth testing against real traffic.</div>
+      <p style="margin-top:16px">The 55 unit tests cover config migration, quota rules, every fallback case, streaming, header-only timeouts, server security (foreign browser origins blocked, admin token required, keys never returned), client keys and limits, the cache, task routing, load balancing, embeddings and Anthropic translation. <a href={tests}>Read the tests</a>.</p>
+    </div>
+  </section>
+
+  <section id="decisions">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">04 · Decisions</span>
+        <h2>What was decided, and what was dropped?</h2>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th scope="col">Decision</th><th scope="col">Why</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Free tiers and local models only</strong></td><td>The job is "keep working at no cost". A paid fallback would hide the moment you run out.</td></tr>
+            <tr><td><strong>Cloud first, local last, even when balancing</strong></td><td>Latency and balanced strategies reorder only within a tier, so free cloud capacity is used before the Mac.</td></tr>
+            <tr><td><strong>Ship providers by today's terms</strong></td><td>Cerebras ships disabled (no standing free tier as of Nov 2026). GitHub Models is removed from stored configs after its retirement on 30 Jul 2026.</td></tr>
+            <tr><td><strong>Local-only by design</strong></td><td>Bound to loopback, browser pages blocked, admin API locked to a per-launch token, keys in the macOS Keychain in v0.2, request bodies not logged by default.</td></tr>
+            <tr><td><strong>Opt-in task routing</strong></td><td>Classifying prompts as coding, reasoning or long-context needs a local embedding model. It never blocks: without one, requests go to <code>auto</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">05 · Limits</span>
+        <h2>Where does it fall short?</h2>
+      </div>
+      <ul class="md" style="padding-left:1.1em">
+        <li><strong>Unsigned builds.</strong> macOS asks you to approve the app on first launch; signed and notarized releases are on the roadmap.</li>
+        <li><strong>Free tiers move.</strong> Limits and model IDs change often; the app's model discovery shows what is live today.</li>
+        <li><strong>Privacy depends on the provider.</strong> Some free tiers log prompts or train on them. Use a local-only client key for anything sensitive.</li>
+        <li><strong>Task classifier not yet measured.</strong> Its 100-prompt check needs a local embedding model; a 26 Nov run picked a reranker instead, so it will be re-run before any accuracy is claimed.</li>
+      </ul>
+      <p style="margin-top:12px">More on the design is in the repository README.</p>
+    </div>
+  </section>
+
+  <ProofBox slug="openfocairouter" />
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">06 · FAQ</span><h2>Frequently asked questions</h2></div>
+      <div class="faq">
+        {faq.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
+      </div>
+      <BookCTA id="openfocairouter" heading="Working out the cost and reliability of an AI feature?" text="Book a consultation on model choice, fallbacks and cost per task before you scale." />
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">More work</span><h2>Other case studies</h2></div>
+      <ProjectCards exclude="openfocairouter" />
+    </div>
+  </section>
+</Base>

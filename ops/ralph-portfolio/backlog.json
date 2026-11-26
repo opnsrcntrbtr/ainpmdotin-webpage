@@ -400,5 +400,69 @@
     "owner": "ian",
     "title": "Optional: deploy HF Space for mlx-autoresearch-agent and/or supply LinkedIn export for post-2024 roles/certs",
     "accredible": "Relevant experience (76%)"
+  },
+  {
+    "id": "P42",
+    "priority": 6,
+    "status": "open",
+    "owner": "claude",
+    "title": "OpenFOC AI Router case study /work/openfocairouter/ with project, scorecard, artifacts (tests 55/55, simulated burst)",
+    "accredible": "Applied skills and test results (58%, 51%); Strada: employers want demonstrated applied competency"
+  },
+  {
+    "id": "P43",
+    "priority": 6,
+    "status": "open",
+    "owner": "claude",
+    "title": "Builder's note: routing AI requests across free tiers (error policy, retry-after, no spliced streams, cost of free)",
+    "accredible": "Test or assessment results; demonstrated competency"
+  },
+  {
+    "id": "P44",
+    "priority": 6,
+    "status": "open",
+    "owner": "claude",
+    "title": "Lecture Lens refresh: PRs #47-#63 (20-26 Nov) — mastery check with relearning, guided tutor, course registry; tests 429 unit + 64 Swift",
+    "accredible": "Recent skill use (47%)"
+  },
+  {
+    "id": "P45",
+    "priority": 6,
+    "status": "open",
+    "owner": "claude",
+    "title": "SEBI Circular RAG status note: no model changes since 16 Sep, demo running, open dependency updates",
+    "accredible": "Recency honesty; verification"
+  },
+  {
+    "id": "P46",
+    "priority": 6,
+    "status": "open",
+    "owner": "claude",
+    "title": "Correct the MLX AutoResearch lab entry: only 2 of 13 logged run commits are verifiable; synthetic data",
+    "accredible": "84% suspect exaggeration: no unverifiable claims"
+  },
+  {
+    "id": "P47",
+    "priority": 6,
+    "status": "open",
+    "owner": "claude",
+    "title": "Developer packages page /work/packages/ with registry stats, tests and CI status",
+    "accredible": "Applied skills; verification"
+  },
+  {
+    "id": "P48",
+    "priority": 6,
+    "status": "open",
+    "owner": "claude",
+    "title": "Outcomes ledger /work/outcomes/: measured outcome, date, evidence and decision per project",
+    "accredible": "2026 report: 79% want value communicated; Strada 85% value experience; outcomes over completion"
+  },
+  {
+    "id": "P49",
+    "priority": 6,
+    "status": "open",
+    "owner": "claude",
+    "title": "Skills matrix, timeline and llms.txt for this run's pages",
+    "accredible": "Clearer skill descriptions (44%)"
   }
 ]

@@ -14,7 +14,7 @@ export interface Project {
   lastActivity?: string;
 }
 
-export const activityCheckedOn = '2026-11-24';
+export const activityCheckedOn = '2026-11-26';
 
 export const PROJECTS: Project[] = [
   {
@@ -97,6 +97,22 @@ export const PROJECTS: Project[] = [
       { label: 'Live demo', href: 'https://huggingface.co/spaces/opnsrcntrbtrian/csne-find-and-explain' },
       { label: 'GitHub', href: 'https://github.com/opnsrcntrbtr/codesearchnet-find-and-explain' },
       { label: 'Model', href: 'https://huggingface.co/opnsrcntrbtrian/csne-minilm-retrieval-full-1ep' },
+    ],
+  },
+  {
+    slug: 'openfocairouter',
+    href: '/work/openfocairouter/',
+    name: 'OpenFOC AI Router',
+    tagline: 'One local endpoint that spreads AI requests across free provider tiers, then your own Mac.',
+    summary: 'macOS menu-bar app and TypeScript router: an OpenAI-compatible endpoint on 127.0.0.1 that falls back across Groq, Gemini, OpenRouter, Mistral and NVIDIA NIM free tiers, with local models as the last resort. 55 router tests pass.',
+    kind: 'AI · Developer tool',
+    status: 'v0.1 released · v0.2 in review',
+    tags: ['TypeScript', 'Bun', 'Tauri', 'MIT'],
+    skills: ['local-ai', 'product-strategy', 'privacy-security', 'program-delivery'],
+    lastActivity: '2026-11-25',
+    links: [
+      { label: 'GitHub', href: 'https://github.com/opnsrcntrbtr/openfocairouter' },
+      { label: 'v0.2 pull request', href: 'https://github.com/opnsrcntrbtr/openfocairouter/pull/1' },
     ],
   },
   {
