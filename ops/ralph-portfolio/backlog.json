@@ -444,10 +444,12 @@
   {
     "id": "P46",
     "priority": 6,
-    "status": "open",
+    "status": "done",
     "owner": "claude",
     "title": "Correct the MLX AutoResearch lab entry: only 2 of 13 logged run commits are verifiable; synthetic data",
-    "accredible": "84% suspect exaggeration: no unverifiable claims"
+    "accredible": "84% suspect exaggeration: no unverifiable claims",
+    "commit": "5c7add5",
+    "doneOn": "2026-11-26"
   },
   {
     "id": "P47",
