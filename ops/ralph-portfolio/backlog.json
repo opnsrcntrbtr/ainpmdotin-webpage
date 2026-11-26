@@ -404,10 +404,12 @@
   {
     "id": "P42",
     "priority": 6,
-    "status": "open",
+    "status": "done",
     "owner": "claude",
     "title": "OpenFOC AI Router case study /work/openfocairouter/ with project, scorecard, artifacts (tests 55/55, simulated burst)",
-    "accredible": "Applied skills and test results (58%, 51%); Strada: employers want demonstrated applied competency"
+    "accredible": "Applied skills and test results (58%, 51%); Strada: employers want demonstrated applied competency",
+    "commit": "2ee3aa9",
+    "doneOn": "2026-11-26"
   },
   {
     "id": "P43",
