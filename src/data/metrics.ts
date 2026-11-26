@@ -92,13 +92,13 @@ export const SCORECARDS: Record<string, Scorecard> = {
   },
   'ainpm-in': {
     title: 'Site quality and verification gates',
-    asOf: '24 Nov 2026 · automated build and scoring scripts',
+    asOf: '26 Nov 2026 · automated build and scoring scripts',
     note: 'Measured by scripts/check.mjs, scripts/geo-score.mjs, and scripts/portfolio-score.mjs (Rubric v2).',
     source: { label: 'portfolio-score.mjs', href: 'https://github.com/opnsrcntrbtr/ainpmdotin-webpage/blob/main/scripts/portfolio-score.mjs' },
     metrics: [
-      { kind: 'stat', label: 'Portfolio proof (Rubric v2)', value: '93.1 / 100' },
-      { kind: 'stat', label: 'GEO proxy score', value: '89.6 / 100' },
-      { kind: 'stat', label: 'SEO-checked pages', value: '38' },
+      { kind: 'stat', label: 'Portfolio proof (Rubric v2)', value: '94.6 / 100' },
+      { kind: 'stat', label: 'GEO proxy score', value: '90.2 / 100' },
+      { kind: 'stat', label: 'SEO-checked pages', value: '45' },
       { kind: 'stat', label: 'Tracking cookies', value: '0' },
     ],
   },

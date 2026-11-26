@@ -470,9 +470,9 @@ export const ARTIFACTS: Record<string, ArtifactSet> = {
         '7 Ripplix-tracked GEO topics and 10 Portfolio Rubric v2 categories (raw 130 scaled to 100)',
       ],
       metrics: [
-        { name: 'SEO & JSON-LD gate', value: '38/38 pages pass', floor: '100%' },
-        { name: 'Portfolio proof (Rubric v2)', value: '93.1 / 100', note: 'Baseline before 6th project' },
-        { name: 'GEO proxy score', value: '89.6 / 100', note: 'Tolerance -0.3 on portfolio edits' },
+        { name: 'SEO & JSON-LD gate', value: '45/45 pages pass (26 Nov 2026)', floor: '100%' },
+        { name: 'Portfolio proof (Rubric v2)', value: '94.6 / 100', note: '93.1 before the 6th project (24 Nov)' },
+        { name: 'GEO proxy score', value: '90.2 / 100', note: 'Tolerance -0.3 on portfolio edits' },
         { name: 'Tracking cookies', value: '0', note: 'GoatCounter + PostHog memory mode' },
       ],
       rule: 'No portfolio iteration ships if npm run build, npm run check, or portfolio-score.mjs regresses, or if geo-score.mjs drops by more than 0.3.',
