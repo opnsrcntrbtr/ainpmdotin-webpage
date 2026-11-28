@@ -120,10 +120,10 @@ export const PROJECTS: Project[] = [
     href: '/work/compliance-detective/',
     name: 'Compliance Detective',
     tagline: 'A noir investigation game: AI features breaking real Indian rules, witnesses voiced by on-device Gemini Nano.',
-    summary: 'Installable PWA for aspiring AI PMs. Five cases cite real SEBI, RBI, CERT-In and DPDP rules; Chrome\u2019s built-in Gemini Nano voices the witnesses, while hand-written case files decide every outcome. 84 of 86 witness-eval turns passed on a Mac.',
+    summary: 'Installable PWA for aspiring AI PMs. Seven cases cite real SEBI, RBI, CERT-In and DPDP rules; Chrome\u2019s built-in Gemini Nano voices the witnesses, while hand-written case files decide every outcome. v0.2 adds an illustrated case map, witness portraits, codenames and a server-verified leaderboard. 84 of 86 witness-eval turns passed on a Mac.',
     kind: 'AI · Learning game',
-    status: 'v0.1 live',
-    tags: ['Gemini Nano', 'Prompt API', 'PWA', 'MIT'],
+    status: 'v0.2 live',
+    tags: ['Gemini Nano', 'Prompt API', 'PWA', 'Vercel', 'MIT'],
     skills: ['local-ai', 'ai-evaluation', 'trust-compliance', 'product-strategy'],
     lastActivity: '2026-11-28',
     links: [
