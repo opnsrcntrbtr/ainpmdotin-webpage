@@ -494,10 +494,12 @@
   {
     "id": "P51",
     "priority": 6,
-    "status": "open",
+    "status": "done",
     "owner": "claude",
     "title": "Compliance Detective case study /work/compliance-detective/ with project, scorecard and artifacts (witness eval 84/86 on a Mac)",
-    "accredible": "Demonstrated, applied competency; test results"
+    "accredible": "Demonstrated, applied competency; test results",
+    "commit": "3b2dcda",
+    "doneOn": "2026-11-28"
   },
   {
     "id": "P52",
