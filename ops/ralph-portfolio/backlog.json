@@ -514,9 +514,11 @@
   {
     "id": "P53",
     "priority": 6,
-    "status": "open",
+    "status": "done",
     "owner": "claude",
     "title": "Point Compliance Detective links at play.ainpm.in (DNS live, HTTPS enforced)",
-    "accredible": "Verifiable, working evidence links"
+    "accredible": "Verifiable, working evidence links",
+    "commit": "02c9200",
+    "doneOn": "2026-11-28"
   }
 ]
