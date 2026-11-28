@@ -510,5 +510,13 @@
     "accredible": "Clearer skill descriptions; outcomes",
     "commit": "017d5ca",
     "doneOn": "2026-11-28"
+  },
+  {
+    "id": "P53",
+    "priority": 6,
+    "status": "open",
+    "owner": "claude",
+    "title": "Point Compliance Detective links at play.ainpm.in (DNS live, HTTPS enforced)",
+    "accredible": "Verifiable, working evidence links"
   }
 ]

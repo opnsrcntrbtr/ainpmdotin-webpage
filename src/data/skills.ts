@@ -174,7 +174,7 @@ const BASE_SKILLS: Skill[] = [
     onet: ['Working with Computers', 'Updating and Using Relevant Knowledge'],
     nace: 'Technology',
     evidence: [
-      { label: 'Compliance Detective: witnesses voiced by on-device Gemini Nano (play it)', href: 'https://opnsrcntrbtr.github.io/compliance-detective/', kind: 'Live demo' },
+      { label: 'Compliance Detective: witnesses voiced by on-device Gemini Nano (play it)', href: 'https://play.ainpm.in/', kind: 'Live demo' },
       { label: 'Lecture Lens docs', href: 'https://opnsrcntrbtr.github.io/lecture-lens/', kind: 'Open code' },
       { label: 'Lecture Lens case study', href: '/work/lecture-lens/', kind: 'Case study' },
       { label: 'Lecture Lens repository', href: 'https://github.com/opnsrcntrbtr/lecture-lens', kind: 'Open code' },

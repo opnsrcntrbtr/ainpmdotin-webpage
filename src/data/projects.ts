@@ -127,7 +127,7 @@ export const PROJECTS: Project[] = [
     skills: ['local-ai', 'ai-evaluation', 'trust-compliance', 'product-strategy'],
     lastActivity: '2026-11-28',
     links: [
-      { label: 'Play', href: 'https://opnsrcntrbtr.github.io/compliance-detective/' },
+      { label: 'Play', href: 'https://play.ainpm.in/' },
       { label: 'GitHub', href: 'https://github.com/opnsrcntrbtr/compliance-detective' },
     ],
   },

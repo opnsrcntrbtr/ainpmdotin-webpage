@@ -499,7 +499,7 @@ export const ARTIFACTS: Record<string, ArtifactSet> = {
       { id: 'D4', date: '2026-11-28', title: 'Cite only what an official text confirmed', decision: 'Rules carry an official link and checked-on date; regulation numbers appear only where seen in the source; DPDP duties are dated to 13 May 2027.', why: 'A confident wrong statement about the law is the biggest risk for a learning game.', status: 'Adopted', source: { label: 'rules/rules.json', href: `${CD}/blob/main/rules/rules.json` } },
     ],
     launch: {
-      status: 'v0.1 live on GitHub Pages (28 Nov 2026); custom domain play.ainpm.in pending a DNS record',
+      status: 'v0.1 live at play.ainpm.in (28 Nov 2026), HTTPS enforced, served by GitHub Pages',
       shipped: ['Five cases on SEBI, RBI, CERT-In and DPDP rules', 'Gemini Nano witnesses with a written-answer fallback', 'Installable and offline after first load'],
       limits: ['Live witnesses need desktop Chrome 148+, 16 GB RAM and 22 GB free disk', 'English only', 'Rules can change; each entry shows its checked-on date'],
       next: ['More cases, including RBI FREE-AI good practice', 'Classroom pack for the learning path', 'Hindi once Gemini Nano supports it'],
