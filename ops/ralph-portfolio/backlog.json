@@ -544,9 +544,11 @@
   {
     "id": "P56",
     "priority": 6,
-    "status": "open",
+    "status": "done",
     "owner": "claude",
     "title": "Compliance Detective v0.3-v0.4 on the case study, plus a game-specific link preview image",
-    "accredible": "Shareable, verifiable evidence of applied work"
+    "accredible": "Shareable, verifiable evidence of applied work",
+    "commit": "9ec9461",
+    "doneOn": "2026-11-28"
   }
 ]
