@@ -534,9 +534,11 @@
   {
     "id": "P55",
     "priority": 6,
-    "status": "open",
+    "status": "done",
     "owner": "claude",
     "title": "Compliance Detective v0.2 on the case study: 7 cases, leaderboard decisions, new screenshot",
-    "accredible": "Evidence that matches the shipped product"
+    "accredible": "Evidence that matches the shipped product",
+    "commit": "2333c54",
+    "doneOn": "2026-11-28"
   }
 ]
