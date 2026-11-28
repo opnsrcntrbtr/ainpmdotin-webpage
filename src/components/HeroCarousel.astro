@@ -1,0 +1,132 @@
+---
+// Homepage hero carousel: one slide per product with a real screenshot.
+// Accessibility (WAI-ARIA APG carousel pattern, WCAG 2.2.2 Pause, Stop, Hide):
+// auto-advances every 8 s only with JS and without prefers-reduced-motion; a visible
+// Pause/Play button; pauses while hovered, focused or the tab is hidden; arrows, named
+// dots, keyboard arrows and touch swipe. Without JS the slides are a scrollable strip.
+interface Slide { key: string; name: string; img: string; alt: string; caption: string; href: string; w: number; h: number }
+const slides: Slide[] = [
+  { key: 'sebi-rag', name: 'SEBI Circular RAG', img: 'https://raw.githubusercontent.com/opnsrcntrbtr/sebi-circular-rag/main/docs/assets/demo.webp', w: 1512, h: 806,
+    alt: 'SEBI Circular RAG interface showing numbered citations, in-force and superseded status for each circular, and the regulations each circular relies on',
+    caption: 'Cited answers over 1,490 SEBI circulars, with superseded circulars flagged.', href: '/sebi-rag/' },
+  { key: 'compliance-detective', name: 'Compliance Detective', img: '/work/compliance-detective-board.webp', w: 1280, h: 800,
+    alt: 'Compliance Detective case board: evidence cards on different paper styles pinned with saffron string, a rule book on the left, and a witness interview with a noir portrait on the right',
+    caption: 'A noir game on real SEBI, RBI, CERT-In and DPDP rules, with witnesses voiced by on-device AI.', href: '/work/compliance-detective/' },
+  { key: 'trustvault', name: 'TrustVault PWA', img: '/work/trustvault-dashboard.webp', w: 1280, h: 800,
+    alt: 'TrustVault dashboard showing credential categories, password strength summary, a security score and a test credential flagged as breached',
+    caption: 'A zero-knowledge, offline-first password manager with passkey unlock and on-device AI.', href: '/work/trustvault/' },
+  { key: 'lecture-lens', name: 'Lecture Lens', img: '/work/lecture-lens-demo-notes.webp', w: 1180, h: 760,
+    alt: 'Lecture Lens Notes tab for a demo lecture: recall questions, key ideas with timestamps linking to the transcript, and self-check questions',
+    caption: 'Online lectures into transcripts, slide-linked notes and flashcards, entirely on your Mac.', href: '/work/lecture-lens/' },
+  { key: 'ainpm-in', name: 'AINPM.in', img: '/work/ainpm-guide.webp', w: 1512, h: 806,
+    alt: 'AINPM.in field guide page: a guide to AI-native product management in India with sections for six shifts, India lens, regulation radar, playbook and where to start',
+    caption: 'This site: a field guide, articles and a portfolio checked by automated quality gates.', href: '/work/ainpm-in/' },
+];
+const DELAY = 8000;
+---
+<div class="hc" role="region" aria-roledescription="carousel" aria-label="Featured products" data-delay={DELAY}>
+  <div class="hc-viewport" aria-live="off">
+    <ul class="hc-track">
+      {slides.map((s, i) => (
+        <li class="hc-slide" id={`hc-${s.key}`} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}: ${s.name}`}>
+          <figure class="shot">
+            <div class="bar"><i></i><i></i><i></i><span>Featured · {s.name}</span></div>
+            <img src={s.img} alt={s.alt} width={s.w} height={s.h} decoding="async" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} />
+            <figcaption>{s.caption}</figcaption>
+          </figure>
+          <a class="more-link" href={s.href} tabindex={i === 0 ? undefined : '-1'} data-goatcounter-click={`cta-home-carousel-${s.key}`}>Learn more about {s.name}</a>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="hc-controls" hidden>
+    <button type="button" class="hc-btn hc-play" aria-label="Pause automatic slide show" data-state="playing">
+      <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1"/><rect x="9.5" y="2" width="3.5" height="12" rx="1"/></svg>
+      <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11a.6.6 0 0 0 .9.5l9-5.5a.6.6 0 0 0 0-1l-9-5.5a.6.6 0 0 0-.9.5z"/></svg>
+    </button>
+    <button type="button" class="hc-btn hc-prev" aria-label="Previous product">‹</button>
+    <div class="hc-dots" role="group" aria-label="Choose a product">
+      {slides.map((s, i) => (
+        <button type="button" class="hc-dot" aria-label={`Show ${s.name}`} aria-current={i === 0 ? 'true' : undefined} data-i={i}><span></span></button>
+      ))}
+    </div>
+    <button type="button" class="hc-btn hc-next" aria-label="Next product">›</button>
+  </div>
+</div>
+
+<script is:inline>
+(function () {
+  var root = document.querySelector('.hc');
+  if (!root) return;
+  var track = root.querySelector('.hc-track');
+  var slides = [].slice.call(root.querySelectorAll('.hc-slide'));
+  var dots = [].slice.call(root.querySelectorAll('.hc-dot'));
+  var playBtn = root.querySelector('.hc-play');
+  var viewport = root.querySelector('.hc-viewport');
+  var delay = +root.dataset.delay || 8000;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cur = 0, timer = null, userPaused = reduce, hover = false, focus = false;
+  root.classList.add('js');
+  root.querySelector('.hc-controls').hidden = false;
+
+  function show(i, fromUser) {
+    cur = (i + slides.length) % slides.length;
+    track.style.transform = 'translateX(' + (-100 * cur) + '%)';
+    slides.forEach(function (s, k) {
+      var on = k === cur;
+      s.setAttribute('aria-hidden', on ? 'false' : 'true');
+      s.inert = !on;
+      var a = s.querySelector('a'); if (a) { if (on) a.removeAttribute('tabindex'); else a.setAttribute('tabindex', '-1'); }
+    });
+    dots.forEach(function (d, k) { if (k === cur) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    // Announce slide changes only when the visitor caused them.
+    viewport.setAttribute('aria-live', fromUser ? 'polite' : 'off');
+    restartProgress();
+  }
+  function restartProgress() {
+    root.style.setProperty('--hc-delay', delay + 'ms');
+    root.classList.remove('tick'); void root.offsetWidth; root.classList.add('tick');
+  }
+  function running() { return !userPaused && !hover && !focus && !document.hidden; }
+  function schedule() {
+    clearTimeout(timer);
+    root.classList.toggle('paused', !running());
+    if (running()) timer = setTimeout(function () { show(cur + 1, false); schedule(); }, delay);
+  }
+  function setPlaying(p) {
+    userPaused = !p;
+    playBtn.dataset.state = p ? 'playing' : 'paused';
+    playBtn.setAttribute('aria-label', p ? 'Pause automatic slide show' : 'Start automatic slide show');
+    schedule();
+  }
+
+  playBtn.addEventListener('click', function () { setPlaying(userPaused); });
+  root.querySelector('.hc-prev').addEventListener('click', function () { show(cur - 1, true); schedule(); });
+  root.querySelector('.hc-next').addEventListener('click', function () { show(cur + 1, true); schedule(); });
+  dots.forEach(function (d) { d.addEventListener('click', function () { show(+d.dataset.i, true); schedule(); }); });
+  root.addEventListener('keydown', function (e) {
+    if (e.target.closest('.hc-play')) return;
+    if (e.key === 'ArrowRight') { show(cur + 1, true); schedule(); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { show(cur - 1, true); schedule(); e.preventDefault(); }
+  });
+  root.addEventListener('mouseenter', function () { hover = true; schedule(); });
+  root.addEventListener('mouseleave', function () { hover = false; schedule(); });
+  root.addEventListener('focusin', function () { focus = true; schedule(); });
+  root.addEventListener('focusout', function (e) { if (!root.contains(e.relatedTarget)) { focus = false; schedule(); } });
+  document.addEventListener('visibilitychange', schedule);
+
+  // Touch swipe: horizontal drags over 40 px change slide.
+  var x0 = null, y0 = null;
+  viewport.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; hover = true; schedule(); }, { passive: true });
+  viewport.addEventListener('touchend', function (e) {
+    if (x0 !== null) {
+      var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) show(cur + (dx < 0 ? 1 : -1), true);
+    }
+    x0 = null; hover = false; schedule();
+  }, { passive: true });
+
+  setPlaying(!reduce);
+  show(0, false);
+})();
+</script>

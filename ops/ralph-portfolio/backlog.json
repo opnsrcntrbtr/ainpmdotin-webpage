@@ -560,5 +560,13 @@
     "accredible": "Evidence matches the shipped product",
     "commit": "c24858a",
     "doneOn": "2026-11-28"
+  },
+  {
+    "id": "P58",
+    "priority": 6,
+    "status": "open",
+    "owner": "claude",
+    "title": "Homepage hero: auto-sliding carousel of every product with a real screenshot (replaces SEBI-only feature)",
+    "accredible": "Show the breadth of shipped work above the fold"
   }
 ]

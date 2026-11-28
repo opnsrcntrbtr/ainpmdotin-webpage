@@ -5,6 +5,7 @@ import { faqSchema } from '../data/site';
 import ProjectCards from '../components/ProjectCards.astro';
 import BookCTA from '../components/BookCTA.astro';
 import EvidenceStats from '../components/EvidenceStats.astro';
+import HeroCarousel from '../components/HeroCarousel.astro';
 import { SKILLS, CREDENTIALS } from '../data/skills';
 import { CONTRIBUTIONS } from '../data/contributions';
 const verified = CREDENTIALS.filter((c) => c.verification === 'issuer').length;
@@ -71,14 +72,7 @@ const schema = [
         <a class="btn ghost" href="/consult/" data-goatcounter-click="cta-home-hero-book">Book a consultation</a>
       </div>
     </div>
-    <div class="feature-card">
-      <figure class="shot">
-        <div class="bar"><i></i><i></i><i></i><span>Featured · SEBI Circular RAG</span></div>
-        <img src="https://raw.githubusercontent.com/opnsrcntrbtr/sebi-circular-rag/main/docs/assets/demo.webp" alt="SEBI Circular RAG interface showing numbered citations, in-force and superseded status for each circular, and the regulations each circular relies on" width="1512" height="806" decoding="async" fetchpriority="high">
-        <figcaption>Cited answers over 1,490 SEBI circulars, with superseded circulars flagged.</figcaption>
-      </figure>
-      <a class="more-link" href="/sebi-rag/" style="margin-top:0">Learn more about SEBI Circular RAG</a>
-    </div>
+    <HeroCarousel />
   </div>
   <div class="wrap">
     <div class="proofbar" aria-label="Proof points">
