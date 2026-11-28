@@ -490,5 +490,21 @@
     "accredible": "Recency and verification",
     "commit": "8b8310c",
     "doneOn": "2026-11-26"
+  },
+  {
+    "id": "P51",
+    "priority": 6,
+    "status": "open",
+    "owner": "claude",
+    "title": "Compliance Detective case study /work/compliance-detective/ with project, scorecard and artifacts (witness eval 84/86 on a Mac)",
+    "accredible": "Demonstrated, applied competency; test results"
+  },
+  {
+    "id": "P52",
+    "priority": 6,
+    "status": "open",
+    "owner": "claude",
+    "title": "Wire Compliance Detective into skills, timeline, llms.txt and the outcomes ledger",
+    "accredible": "Clearer skill descriptions; outcomes"
   }
 ]
