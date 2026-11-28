@@ -550,5 +550,13 @@
     "accredible": "Shareable, verifiable evidence of applied work",
     "commit": "9ec9461",
     "doneOn": "2026-11-28"
+  },
+  {
+    "id": "P57",
+    "priority": 6,
+    "status": "open",
+    "owner": "claude",
+    "title": "Compliance Detective v0.5-v0.6 on the case study (LinkedIn sign-in, leagues, Indian-inspired names) and a fresh screenshot",
+    "accredible": "Evidence matches the shipped product"
   }
 ]
