@@ -570,5 +570,13 @@
     "accredible": "Show the breadth of shipped work above the fold",
     "commit": "9d5f48d",
     "doneOn": "2026-11-29"
+  },
+  {
+    "id": "P59",
+    "priority": 6,
+    "status": "open",
+    "owner": "claude",
+    "title": "Top-bar 'Play Games' menu item next to Work, linking to the Compliance Jasoos case study",
+    "accredible": "Make the playable product one click away"
   }
 ]

@@ -50,6 +50,7 @@ export const AUTHOR = {
 
 export const NAV = [
   { href: '/work/', label: 'Work' },
+  { href: '/work/compliance-jasoos/', label: 'Play Games' },
   { href: '/skills/', label: 'Skills' },
   { href: '/guide/', label: 'Guide' },
   { href: '/learn/', label: 'Learn' },
