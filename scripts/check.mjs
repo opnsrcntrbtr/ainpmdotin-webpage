@@ -23,6 +23,13 @@ for (const file of pages) {
   if (SKIP.some((s) => rel.startsWith(s))) continue;
   const html = await readFile(file, 'utf8');
   const fail = (m) => errors.push(`${rel}: ${m}`);
+  // A forwarding page for a moved address (Astro `redirects`): it must be noindex and point at a page that exists.
+  const moved = html.match(/^<!doctype html><title>Redirecting to: [^<]*<\/title><meta http-equiv="refresh" content="\d+;url=(\/[^"]*\/)">/);
+  if (moved) {
+    if (!/<meta name="robots" content="noindex">/.test(html)) fail('redirect page must be noindex');
+    if (!(await exists(join(DIST, moved[1], 'index.html')))) fail(`redirect target missing ${moved[1]}`);
+    continue;
+  }
   const is404 = rel === '404.html';
 
   const title = html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '';

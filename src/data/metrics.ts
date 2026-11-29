@@ -78,11 +78,11 @@ export const SCORECARDS: Record<string, Scorecard> = {
       { kind: 'stat', label: 'Cost per request on free tiers', value: '\u20b90' },
     ],
   },
-  'compliance-detective': {
+  'compliance-jasoos': {
     title: 'Witness eval with Gemini Nano on a Mac',
     asOf: 'Run 2, 28 Nov 2026 · Apple M4 Pro, 48 GB, Chrome 157 · 12 witnesses, 86 turns',
     note: 'Checks: valid schema, at most 80 words, no invented numbers, fact ids from the witness card, no legal terms outside the card, no AI self-reference. Run 1 scored 75 of 86 under a stricter first checker, revised after reading every failure. This is not a hallucination or leakage rate.',
-    source: { label: 'evals/RESULTS.md', href: 'https://github.com/opnsrcntrbtr/compliance-detective/blob/main/evals/RESULTS.md' },
+    source: { label: 'evals/RESULTS.md', href: 'https://github.com/opnsrcntrbtr/compliance-jasoos/blob/main/evals/RESULTS.md' },
     metrics: [
       { kind: 'ratio', label: 'Witness turns passing every check', num: 84, den: 86 },
       { kind: 'stat', label: 'Replies inventing a law or number', value: '0 of 86' },

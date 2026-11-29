@@ -22,7 +22,7 @@ const TV = 'https://github.com/opnsrcntrbtr/TrustVault-PWA/blob/main/docs';
 const WA = 'https://github.com/opnsrcntrbtr/webauthn-prf-zktv/blob/main';
 const AINPM = 'https://github.com/opnsrcntrbtr/ainpmdotin-webpage/blob/main';
 const OFR = 'https://github.com/opnsrcntrbtr/openfocairouter';
-const CD = 'https://github.com/opnsrcntrbtr/compliance-detective';
+const CD = 'https://github.com/opnsrcntrbtr/compliance-jasoos';
 
 export const ARTIFACTS: Record<string, ArtifactSet> = {
   'sebi-rag': {
@@ -444,10 +444,10 @@ export const ARTIFACTS: Record<string, ArtifactSet> = {
       source: { label: 'README roadmap', href: OFR },
     },
   },
-  'compliance-detective': {
-    slug: 'compliance-detective',
-    name: 'Compliance Detective',
-    caseStudy: '/work/compliance-detective/',
+  'compliance-jasoos': {
+    slug: 'compliance-jasoos',
+    name: 'Compliance Jasoos',
+    caseStudy: '/work/compliance-jasoos/',
     updated: '2026-11-29',
     brief: {
       problem: 'People moving into AI product management in India rarely practise spotting how AI features break regulation; real rules arrive as long documents, not decisions.',

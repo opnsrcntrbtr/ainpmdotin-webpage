@@ -5,7 +5,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 // Real "last modified" dates for the sitemap, so crawlers can trust them.
 // Articles: read from frontmatter. Other pages: set here when their content changes.
 const lastmod = {
-  '/work/compliance-detective/': '2026-11-29',
+  '/work/compliance-jasoos/': '2026-11-29',
   '/': '2026-11-05',
   '/guide/': '2026-11-03',
   '/learn/': '2026-11-04',
@@ -42,6 +42,11 @@ for (const f of readdirSync(dir).filter((f) => f.endsWith('.md'))) {
 
 // https://astro.build/config
 export default defineConfig({
+  // Pages that moved. Static builds write a forwarding page at each old address.
+  redirects: {
+    '/work/compliance-detective/': '/work/compliance-jasoos/',
+    '/work/artifacts/compliance-detective/': '/work/artifacts/compliance-jasoos/',
+  },
   site: 'https://ainpm.in',
   trailingSlash: 'always',
   build: { format: 'directory' },

@@ -8,16 +8,16 @@ import { breadcrumb, faqSchema } from '../../../data/site';
 
 const published = new Date('2026-11-28');
 const updated = new Date('2026-11-29');
-const repo = 'https://github.com/opnsrcntrbtr/compliance-detective';
+const repo = 'https://github.com/opnsrcntrbtr/compliance-jasoos';
 const play = 'https://play.ainpm.in/';
 const results = repo + '/blob/main/evals/RESULTS.md';
 const caseStudyDoc = repo + '/blob/main/docs/case-study.md';
-const report = repo + '/blob/main/reports/Compliance%20Detective%20enhancement%20research.md';
+const report = repo + '/blob/main/reports/Compliance%20Jasoos%20enhancement%20research.md';
 const audit = repo + '/blob/main/docs/audit-baseline.md';
 const voicesReport = repo + '/blob/main/reports/Chrome%20network%20voices%20for%20game%20narration.md';
 
 const faq = [
-  { q: 'What is Compliance Detective?', a: 'A free, open-source investigation game by Ian Pinto for aspiring AI product managers. In seven cases, AI features at fictional Indian financial firms break real rules; the player questions witnesses, pins evidence, and names who is accountable, which rule was broken and the proof. Each debrief links to its SEBI, RBI, CERT-In or DPDP source. Best scores post to a shared leaderboard under a generated codename by default; this can be switched off in Settings.' },
+  { q: 'What is Compliance Jasoos?', a: 'A free, open-source investigation game by Ian Pinto for aspiring AI product managers. In seven cases, AI features at fictional Indian financial firms break real rules; the player questions witnesses, pins evidence, and names who is accountable, which rule was broken and the proof. Each debrief links to its SEBI, RBI, CERT-In or DPDP source. Best scores post to a shared leaderboard under a generated codename by default; this can be switched off in Settings.' },
   { q: 'How does it use Gemini Nano?', a: 'Chrome’s built-in Prompt API runs Gemini Nano on the player’s own computer. Each witness is a session whose system prompt is a hand-written witness card; replies are constrained to JSON with a line of dialogue and the ids of facts it states. The witnesses need no server or API key, and nothing the player types to them leaves the device. The leaderboard and optional LinkedIn sign-in do use a server, and optional Google online voices send the game text being read to Google.' },
   { q: 'Can the model get the case wrong?', a: 'No. Guilt, evidence and rules are fixed in hand-written case files. The engine accepts a fact only if the witness knows it and the question is about it, and a reply that is empty or too long, breaks the schema, or contains a number or legal term not on the witness card falls back to the written answer. These checks cannot catch every invented detail, so a witness can still say something untrue; the outcome does not change.' },
   { q: 'What do I need to play?', a: 'Any modern browser plays every case with written answers. For live witnesses, Chrome’s documentation (read 29 Nov 2026) asks for desktop Chrome 148 or later on Windows 10 or 11, macOS 13+, Linux or Chromebook Plus; a GPU with more than 4 GB of video memory, or 16 GB of RAM and 4 CPU cores; 22 GB of free disk; and an unmetered connection for the one-time download. It lists no Indian language.' },
@@ -29,8 +29,8 @@ const faq = [
 const schema = [
   {
     '@type': 'VideoGame',
-    '@id': 'https://ainpm.in/work/compliance-detective/#game',
-    name: 'Compliance Detective',
+    '@id': 'https://ainpm.in/work/compliance-jasoos/#game',
+    name: 'Compliance Jasoos',
     description: 'Noir investigation game for aspiring AI product managers: AI features breaking real Indian rules, witnesses voiced by Chrome’s on-device Gemini Nano.',
     url: play,
     gamePlatform: ['Web browser', 'Google Chrome'],
@@ -42,20 +42,20 @@ const schema = [
   },
   {
     '@type': 'TechArticle',
-    headline: 'Compliance Detective: an on-device AI learning game case study',
-    url: 'https://ainpm.in/work/compliance-detective/',
+    headline: 'Compliance Jasoos: an on-device AI learning game case study',
+    url: 'https://ainpm.in/work/compliance-jasoos/',
     datePublished: published.toISOString(),
     dateModified: updated.toISOString(),
     author: { '@id': 'https://ainpm.in/about/#ian-pinto' },
-    about: { '@id': 'https://ainpm.in/work/compliance-detective/#game' },
+    about: { '@id': 'https://ainpm.in/work/compliance-jasoos/#game' },
     isPartOf: { '@id': 'https://ainpm.in/#website' },
     inLanguage: 'en-IN',
   },
-  breadcrumb([{ name: 'Home', path: '/' }, { name: 'Work', path: '/work/' }, { name: 'Compliance Detective', path: '/work/compliance-detective/' }]),
+  breadcrumb([{ name: 'Home', path: '/' }, { name: 'Work', path: '/work/' }, { name: 'Compliance Jasoos', path: '/work/compliance-jasoos/' }]),
   faqSchema(faq),
 ];
 const sources = [
-  { href: repo, label: 'Compliance Detective repository and README' },
+  { href: repo, label: 'Compliance Jasoos repository and README' },
   { href: results, label: 'Witness eval results (evals/RESULTS.md)' },
   { href: 'https://developer.chrome.com/docs/ai/prompt-api', label: 'Chrome Prompt API documentation' },
   { href: repo + '/blob/main/rules/rules.json', label: 'Rule book with official sources' },
@@ -66,23 +66,23 @@ const sources = [
 ];
 ---
 <Base
-  title="Compliance Detective: On-Device AI Game Case Study | AINPM.in"
-  description="Case study of Compliance Detective, a game where AI features break Indian rules and on-device Gemini Nano voices witnesses: research, learning design and limits."
+  title="Compliance Jasoos: On-Device AI Game Case Study | AINPM.in"
+  description="Case study of Compliance Jasoos, a game where AI features break Indian rules and on-device Gemini Nano voices witnesses: research, learning design and limits."
   ogType="article"
-  ogImage="/work/compliance-detective-og.png"
+  ogImage="/work/compliance-jasoos-og.png"
   schema={schema}
   updated={updated}
   published={published}
   sources={sources}
   footnote="For learning, not legal advice. Firms and people in the game are fictional; the rules are real and linked to their sources."
 >
-  <div class="wrap crumb"><a href="/">AINPM.in</a> / <a href="/work/">Work</a> / Compliance Detective</div>
+  <div class="wrap crumb"><a href="/">AINPM.in</a> / <a href="/work/">Work</a> / Compliance Jasoos</div>
 
   <div class="wrap phero" style="padding-top:28px">
     <div>
       <span class="pill-live">Case study · On-device AI · Learning game</span>
-      <h1><span class="kicker">AI product management, played</span>Compliance Detective: <em>name the rule</em></h1>
-      <p class="lede"><strong>Compliance Detective is a free investigation game in which AI features at fictional Indian financial firms break real rules, and the player names who is accountable, which rule they broke and the proof.</strong> Witnesses are voiced by Gemini Nano running on the player's own computer inside Chrome; hand-written case files decide every outcome.</p>
+      <h1><span class="kicker">AI product management, played</span>Compliance Jasoos: <em>name the rule</em></h1>
+      <p class="lede"><strong>Compliance Jasoos is a free investigation game in which AI features at fictional Indian financial firms break real rules, and the player names who is accountable, which rule they broke and the proof.</strong> Witnesses are voiced by Gemini Nano running on the player's own computer inside Chrome; hand-written case files decide every outcome.</p>
       <div class="cta">
         <a class="btn primary" href={play} target="_blank" rel="noopener">Play the game ↗</a>
         <a class="btn ghost" href={repo} target="_blank" rel="noopener">View on GitHub ↗</a>
@@ -92,13 +92,13 @@ const sources = [
       </ul>
     </div>
     <figure class="shot">
-      <img src="/work/compliance-detective-board.webp" alt="Compliance Detective case board: evidence cards on different paper styles pinned with saffron string, a rule book on the left, and a witness interview with a noir portrait on the right" width="1280" height="800" fetchpriority="high" decoding="async">
+      <img src="/work/compliance-jasoos-board.webp" alt="Compliance Jasoos case board: evidence cards on different paper styles pinned with saffron string, a rule book on the left, and a witness interview with a noir portrait on the right" width="1280" height="800" fetchpriority="high" decoding="async">
       <figcaption>Case 1: pinning the evidence while questioning the compliance officer.</figcaption>
     </figure>
   </div>
 
   <div class="wrap case-score">
-    <Scorecard slug="compliance-detective" />
+    <Scorecard slug="compliance-jasoos" />
   </div>
 
   <section id="problem">
@@ -355,7 +355,7 @@ const sources = [
     </div>
   </section>
 
-  <ProofBox slug="compliance-detective" />
+  <ProofBox slug="compliance-jasoos" />
 
   <section id="faq">
     <div class="wrap">
@@ -363,14 +363,14 @@ const sources = [
       <div class="faq">
         {faq.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
       </div>
-      <BookCTA id="compliance-detective" heading="Building an AI feature in a regulated industry?" text="Book a consultation on trust by design, evaluation and on-device AI." />
+      <BookCTA id="compliance-jasoos" heading="Building an AI feature in a regulated industry?" text="Book a consultation on trust by design, evaluation and on-device AI." />
     </div>
   </section>
 
   <section>
     <div class="wrap">
       <div class="section-head"><span class="eyebrow">More work</span><h2>Other case studies</h2></div>
-      <ProjectCards exclude="compliance-detective" />
+      <ProjectCards exclude="compliance-jasoos" />
     </div>
   </section>
 </Base>

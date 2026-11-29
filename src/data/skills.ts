@@ -106,7 +106,7 @@ const BASE_SKILLS: Skill[] = [
     onet: ['Evaluating Information to Determine Compliance with Standards', 'Analyzing Data or Information'],
     nace: 'Critical Thinking',
     evidence: [
-      { label: 'Compliance Detective witness eval: 84 of 86 turns, two runs disclosed', href: 'https://github.com/opnsrcntrbtr/compliance-detective/blob/main/evals/RESULTS.md', kind: 'Eval results' },
+      { label: 'Compliance Jasoos witness eval: 84 of 86 turns, two runs disclosed', href: 'https://github.com/opnsrcntrbtr/compliance-jasoos/blob/main/evals/RESULTS.md', kind: 'Eval results' },
       { label: 'SEBI RAG evaluation log', href: `${GH}/sebi-circular-rag/blob/main/docs/status.md`, kind: 'Eval results' },
       { label: 'Evals are the new PRD', href: '/articles/evals-are-the-new-prd/', kind: 'Publication' },
       { label: 'Lecture Lens local eval harness', href: '/work/lecture-lens/', kind: 'Case study' },
@@ -142,7 +142,7 @@ const BASE_SKILLS: Skill[] = [
     onet: ['Evaluating Information to Determine Compliance with Standards', 'Monitoring Processes, Materials, or Surroundings'],
     nace: 'Professionalism',
     evidence: [
-      { label: 'Compliance Detective: a game teaching real SEBI, RBI, CERT-In and DPDP rules', href: '/work/compliance-detective/', kind: 'Case study' },
+      { label: 'Compliance Jasoos: a game teaching real SEBI, RBI, CERT-In and DPDP rules', href: '/work/compliance-jasoos/', kind: 'Case study' },
       { label: 'India AI regulation for PMs', href: '/articles/india-ai-regulation-for-product-managers/', kind: 'Publication' },
       { label: 'Regulation radar', href: '/guide/#radar', kind: 'Publication' },
       { label: 'SEBI RAG trust principles', href: '/sebi-rag/', kind: 'Case study' },
@@ -174,7 +174,7 @@ const BASE_SKILLS: Skill[] = [
     onet: ['Working with Computers', 'Updating and Using Relevant Knowledge'],
     nace: 'Technology',
     evidence: [
-      { label: 'Compliance Detective: witnesses voiced by on-device Gemini Nano (play it)', href: 'https://play.ainpm.in/', kind: 'Live demo' },
+      { label: 'Compliance Jasoos: witnesses voiced by on-device Gemini Nano (play it)', href: 'https://play.ainpm.in/', kind: 'Live demo' },
       { label: 'Lecture Lens docs', href: 'https://opnsrcntrbtr.github.io/lecture-lens/', kind: 'Open code' },
       { label: 'Lecture Lens case study', href: '/work/lecture-lens/', kind: 'Case study' },
       { label: 'Lecture Lens repository', href: 'https://github.com/opnsrcntrbtr/lecture-lens', kind: 'Open code' },
