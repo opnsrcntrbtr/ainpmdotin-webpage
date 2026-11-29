@@ -1,9 +1,10 @@
 ---
+import { pageUpdated } from '../../data/updated.mjs';
 import Base from '../../layouts/Base.astro';
 import BookCTA from '../../components/BookCTA.astro';
 import { breadcrumb, faqSchema } from '../../data/site';
 
-const updated = new Date('2026-11-23');
+const updated = pageUpdated('/guide/')!;
 const faq = [
   { q: 'What changes for a product manager in AI-native products?', a: 'Six things: evaluation sets replace static PRDs, workflows and agents replace screens, every task has an inference cost, roadmaps become short learning loops, trust controls move to the first sprint, and design becomes voice-, vernacular- and low-bandwidth-first in India.' },
   { q: 'Which AI rules must product teams in India track?', a: 'India has no single AI Act. Teams track MeitY\'s India AI Governance Guidelines, the DPDP Act and Rules (consent manager rules in force since 13 November 2026, full compliance by 13 May 2027), IT Rules on labelling AI-generated content, RBI\'s FREE-AI framework and SEBI\'s forthcoming AI/ML guidelines.' },

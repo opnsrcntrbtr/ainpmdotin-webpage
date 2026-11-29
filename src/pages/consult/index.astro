@@ -1,8 +1,9 @@
 ---
+import { pageUpdated } from '../../data/updated.mjs';
 import Base from '../../layouts/Base.astro';
 import { SITE, AUTHOR, breadcrumb, faqSchema } from '../../data/site';
 
-const updated = new Date('2026-10-28');
+const updated = pageUpdated('/consult/')!;
 const bookingEmbed = SITE.booking + '?gv=true';
 
 const services = [
@@ -135,7 +136,7 @@ const schema = [
     <div class="card">
       <span class="eyebrow">Why work with me</span>
       <ul class="md" style="padding-left:1.1em;margin:0">
-        <li>Built and evaluated <a href="/sebi-rag/">SEBI Circular RAG</a>: 1,490 circulars, recall@10 0.943, abstention accuracy 0.981.</li>
+        <li>Built and evaluated <a href="/sebi-rag/">SEBI Circular RAG</a>, which now indexes 1,490 circulars. Its full evaluation on 15 Aug 2026 (260 adjudicated questions, 728-circular corpus) scored recall@10 0.943 and abstention accuracy 0.981; <a href="/sebi-rag/#evals">see the evaluation</a>.</li>
         <li>Technical Product / Program Manager on mutual fund AMC products and platforms.</li>
         <li>Runs RAG and evaluation pipelines locally on Apple Silicon with MLX.</li>
         <li>MBA, BE (IT), PMP, CSM; AI product management at IIT Kharagpur (upGrad); product management at ISB.</li>

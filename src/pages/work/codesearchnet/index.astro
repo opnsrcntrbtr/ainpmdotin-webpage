@@ -1,4 +1,5 @@
 ---
+import { pageUpdated } from '../../../data/updated.mjs';
 import ProofBox from '../../../components/ProofBox.astro';
 import Base from '../../../layouts/Base.astro';
 import Scorecard from '../../../components/Scorecard.astro';
@@ -6,7 +7,7 @@ import BookCTA from '../../../components/BookCTA.astro';
 import ProjectCards from '../../../components/ProjectCards.astro';
 import { breadcrumb, faqSchema } from '../../../data/site';
 
-const updated = new Date('2026-11-05');
+const updated = pageUpdated('/work/codesearchnet/')!;
 const repo = 'https://github.com/opnsrcntrbtr/codesearchnet-find-and-explain';
 const report = repo + '/blob/main/REPORT.md';
 const space = 'https://huggingface.co/spaces/opnsrcntrbtrian/csne-find-and-explain';

@@ -4,10 +4,12 @@
 // auto-advances every 8 s only with JS and without prefers-reduced-motion; a visible
 // Pause/Play button; pauses while hovered, focused or the tab is hidden; arrows, named
 // dots, keyboard arrows and touch swipe. Without JS the slides are a scrollable strip.
-interface Slide { key: string; name: string; img: string; alt: string; caption: string; href: string; w: number; h: number }
+// Slides stay a native list (no role override); each names itself with visually hidden text.
+// The first slide is a local, responsive still (the LCP element); the rest load lazily.
+interface Slide { key: string; name: string; img: string; srcset?: string; alt: string; caption: string; href: string; w: number; h: number }
 const slides: Slide[] = [
-  { key: 'sebi-rag', name: 'SEBI Circular RAG', img: 'https://raw.githubusercontent.com/opnsrcntrbtr/sebi-circular-rag/main/docs/assets/demo.webp', w: 1512, h: 806,
-    alt: 'SEBI Circular RAG interface showing numbered citations, in-force and superseded status for each circular, and the regulations each circular relies on',
+  { key: 'sebi-rag', name: 'SEBI Circular RAG', img: '/work/sebi-rag-answer.webp', srcset: '/work/sebi-rag-answer-760.webp 760w, /work/sebi-rag-answer.webp 1512w', w: 1512, h: 806,
+    alt: 'SEBI Circular RAG demo answering a question about nomination norms for demat accounts, with numbered points citing the governing circulars',
     caption: 'Cited answers over 1,490 SEBI circulars, with superseded circulars flagged.', href: '/sebi-rag/' },
   { key: 'compliance-jasoos', name: 'Compliance Jasoos', img: '/work/compliance-jasoos-board.webp', w: 1280, h: 800,
     alt: 'Compliance Jasoos case board: evidence cards on different paper styles pinned with saffron string, a rule book on the left, and a witness interview with a noir portrait on the right',
@@ -28,10 +30,11 @@ const DELAY = 8000;
   <div class="hc-viewport" aria-live="off">
     <ul class="hc-track">
       {slides.map((s, i) => (
-        <li class="hc-slide" id={`hc-${s.key}`} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}: ${s.name}`}>
+        <li class="hc-slide" id={`hc-${s.key}`}>
+          <span class="sr-only">Slide {i + 1} of {slides.length}: {s.name}</span>
           <figure class="shot">
             <div class="bar"><i></i><i></i><i></i><span>Featured · {s.name}</span></div>
-            <img src={s.img} alt={s.alt} width={s.w} height={s.h} decoding="async" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} />
+            <img src={s.img} srcset={s.srcset} sizes={s.srcset ? '(min-width: 980px) 460px, calc(100vw - 32px)' : undefined} alt={s.alt} width={s.w} height={s.h} decoding={i === 0 ? 'sync' : 'async'} loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : undefined} />
             <figcaption>{s.caption}</figcaption>
           </figure>
           <a class="more-link" href={s.href} tabindex={i === 0 ? undefined : '-1'} data-goatcounter-click={`cta-home-carousel-${s.key}`}>Learn more about {s.name}</a>

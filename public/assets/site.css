@@ -233,7 +233,7 @@ a.card h3{color:var(--ink)}
 .md th,.md td{padding:10px 14px}
 @media(max-width:560px){.md th,.md td{padding:8px 10px;font-size:.86rem}}
 .nav ul a{padding:11px 0}
-@media(max-width:819px){.nav nav{-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}}
+/* (scrolling-strip fade removed: the mobile menu replaced the strip) */
 .article .crumb{padding-top:0}
 
 /* ---- v4: consultancy booking ---- */
@@ -590,3 +590,33 @@ a.verify.self{color:var(--ink-2);text-decoration:underline dotted}
 @keyframes hc-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .hc-btn:focus-visible,.hc-dot:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){.hc.js .hc-track{transition:none}.hc-dot[aria-current=true] span::after{animation:none!important}}
+
+/* mobile menu (below 820px): a labelled Menu button replaces the scrolling link strip */
+.mnav{position:static;flex:none}
+.nav .wrap{position:relative}
+.mnav-btn{list-style:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:600 .88rem var(--sans);cursor:pointer}
+.mnav-btn::-webkit-details-marker{display:none}
+.mnav-btn:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.mnav[open] .mnav-btn{border-color:var(--teal);color:var(--teal)}
+.mnav nav{position:absolute;right:16px;top:calc(100% + 6px);width:min(300px,calc(100vw - 32px));background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.14);padding:8px;z-index:20}
+.mnav ul{display:flex;flex-direction:column;list-style:none;margin:0;padding:0;gap:2px;overflow:visible;white-space:normal}
+.mnav a{display:block;padding:11px 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:500}
+.mnav a:hover,.mnav a:focus-visible{background:var(--surface-2)}
+.mnav a[aria-current="page"]{color:var(--teal);font-weight:600}
+.mnav a.mnav-cta{margin-top:6px;background:var(--teal);color:var(--on-teal);text-align:center;font-weight:600}
+@media(max-width:819.98px){.nav nav[aria-label="Primary"]{display:none}.nav .wrap{gap:10px}.nav .brand{margin-right:auto}}
+@media(max-width:479.98px){.nav a.nav-cta{display:none}}
+@media(min-width:820px){.mnav{display:none}}
+
+/* hero start-here links */
+.start-here{margin:18px 0 0;font-size:.95rem;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:6px 8px;align-items:baseline}
+.start-here span:first-child{font:500 .72rem var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--saffron)}
+.start-here a{font-weight:600}
+
+/* 320px reflow: long release-status labels wrap instead of widening the page */
+.pcard-top{flex-wrap:wrap;row-gap:8px}
+.status{white-space:normal;max-width:100%;overflow-wrap:anywhere}
+.tbl-wrap[tabindex]:focus-visible,.md table[tabindex]:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.demo-status{margin:0;padding:10px 14px;font-size:.88rem;color:var(--ink-2);border-top:1px solid var(--line);background:var(--surface-2)}
+.demo-example{margin-top:18px}
+.demo-example img+img{border-top:1px solid #30363d}

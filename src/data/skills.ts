@@ -48,7 +48,7 @@ const MAP: Record<string, Pick<Skill, 'esco' | 'sfia'>> = {
   'trust-compliance': {
     esco: [E('comply with legal regulations', '3d3ee5c3-4286-457f-9f76-1704011f7e11'), E('data protection', 'a4346013-a967-4a58-a533-6b32ad1364c5')],
     sfia: [
-      { code: 'INAS', name: 'Information assurance', level: 4, why: 'Built abstention, citation and certainty controls into a regulatory assistant (SEBI RAG ADR-002, abstention accuracy 0.981).' },
+      { code: 'INAS', name: 'Information assurance', level: 4, why: 'Built abstention, citation and certainty controls into a regulatory assistant (SEBI RAG ADR-002; abstention accuracy 0.981 on 260 questions, 15 Aug 2026).' },
     ],
   },
   'privacy-security': {
@@ -102,7 +102,7 @@ const BASE_SKILLS: Skill[] = [
     id: 'ai-evaluation',
     name: 'AI evaluation design',
     claim: 'Turn a product requirement into a graded test set with metric floors that block a release.',
-    proof: '260-query adjudicated golden set; abstention accuracy 0.981 and recall@10 0.943 on SEBI Circular RAG.',
+    proof: '260-query adjudicated golden set; abstention accuracy 0.981 and recall@10 0.943 on SEBI Circular RAG (15 Aug 2026, 728-circular corpus).',
     onet: ['Evaluating Information to Determine Compliance with Standards', 'Analyzing Data or Information'],
     nace: 'Critical Thinking',
     evidence: [
@@ -147,7 +147,7 @@ const BASE_SKILLS: Skill[] = [
       { label: 'Regulation radar', href: '/guide/#radar', kind: 'Publication' },
       { label: 'SEBI RAG trust principles', href: '/sebi-rag/', kind: 'Case study' },
       { label: 'SEBI RAG live demo with supersession-aware citations', href: 'https://huggingface.co/spaces/opnsrcntrbtrian/sebi-circular-rag-demo', kind: 'Live demo' },
-      { label: 'SEBI RAG evaluation gate (abstention accuracy 0.981)', href: 'https://github.com/opnsrcntrbtr/sebi-circular-rag/blob/main/docs/status.md', kind: 'Eval results' },
+      { label: 'SEBI RAG evaluation gate (abstention accuracy 0.981, 15 Aug 2026)', href: 'https://github.com/opnsrcntrbtr/sebi-circular-rag/blob/main/docs/status.md', kind: 'Eval results' },
       { label: 'Respecting protected video while capturing lectures', href: '/articles/respecting-protected-video-while-capturing-lectures/', kind: 'Publication' },
     ],
   },

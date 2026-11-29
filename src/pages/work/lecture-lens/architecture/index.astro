@@ -1,10 +1,11 @@
 ---
+import { pageUpdated } from '../../../../data/updated.mjs';
 import Base from '../../../../layouts/Base.astro';
 import BookCTA from '../../../../components/BookCTA.astro';
 import LectureLensPipeline from '../../../../components/LectureLensPipeline.astro';
 import { breadcrumb, faqSchema } from '../../../../data/site';
 
-const updated = new Date('2026-11-12');
+const updated = pageUpdated('/work/lecture-lens/architecture/')!;
 const repo = 'https://github.com/opnsrcntrbtr/lecture-lens';
 const docs = 'https://opnsrcntrbtr.github.io/lecture-lens/';
 const decisions = [

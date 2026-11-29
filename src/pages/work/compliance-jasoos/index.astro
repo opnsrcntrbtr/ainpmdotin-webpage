@@ -1,4 +1,5 @@
 ---
+import { pageUpdated } from '../../../data/updated.mjs';
 import ProofBox from '../../../components/ProofBox.astro';
 import Base from '../../../layouts/Base.astro';
 import Scorecard from '../../../components/Scorecard.astro';
@@ -7,7 +8,7 @@ import ProjectCards from '../../../components/ProjectCards.astro';
 import { breadcrumb, faqSchema } from '../../../data/site';
 
 const published = new Date('2026-11-28');
-const updated = new Date('2026-11-29');
+const updated = pageUpdated('/work/compliance-jasoos/')!;
 const repo = 'https://github.com/opnsrcntrbtr/compliance-jasoos';
 const play = 'https://play.ainpm.in/';
 const results = repo + '/blob/main/evals/RESULTS.md';

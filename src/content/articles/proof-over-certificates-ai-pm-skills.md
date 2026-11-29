@@ -114,4 +114,4 @@ I rebuilt my portfolio on this site against the same research, and every number 
 
 ## What should recruiters and hiring managers take from this?
 
-**Ask candidates for evidence per skill, not a list of courses.** A good AI PM interview question is "show me an evaluation set you owned and a release it blocked". Certificates tell you a candidate invested in learning; artefacts tell you what they can do with it. The [Where should you begin?](/#who) section on the home page has a short checklist for recruiters.
+**Ask candidates for evidence per skill, not a list of courses.** A good AI PM interview question is "show me an evaluation set you owned and a release it blocked". Certificates tell you a candidate invested in learning; artefacts tell you what they can do with it. The [Where should you begin?](/guide/#who) section of the field guide has a short checklist for recruiters under its Recruiters tab.

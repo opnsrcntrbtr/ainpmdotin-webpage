@@ -1,10 +1,11 @@
 ---
+import { pageUpdated } from '../../../data/updated.mjs';
 import Base from '../../../layouts/Base.astro';
 import { ARTIFACTS } from '../../../data/artifacts';
 import { PROJECTS } from '../../../data/projects';
 import { breadcrumb, faqSchema } from '../../../data/site';
 
-const updated = new Date('2026-11-08');
+const updated = pageUpdated('/work/artifacts/')!;
 const rows = PROJECTS.map((p) => ({ p, a: ARTIFACTS[p.slug] }));
 const done = rows.filter((r) => r.a).length;
 const decisions = Object.values(ARTIFACTS).reduce((n, a) => n + a.decisions.length, 0);

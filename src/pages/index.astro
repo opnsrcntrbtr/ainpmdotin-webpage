@@ -1,4 +1,5 @@
 ---
+import { pageUpdated } from '../data/updated.mjs';
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import { faqSchema } from '../data/site';
@@ -15,7 +16,7 @@ import { PROJECTS } from '../data/projects';
 const articles = (await getCollection('articles')).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
-const updated = new Date('2026-11-16');
+const updated = pageUpdated('/')!;
 const evidence = SKILLS.reduce((n, s) => n + s.evidence.length, 0);
 const latest = articles.slice(0, 3);
 
@@ -69,15 +70,16 @@ const schema = [
       <p class="lede">I'm a Technical Product / Program Manager who designs, ships and evaluates AI-native products: retrieval assistants, privacy-first apps and local AI. I help product teams in India do the same.</p>
       <div class="cta">
         <a class="btn primary" href="/work/" data-goatcounter-click="cta-home-hero-work">See my work</a>
-        <a class="btn ghost" href="/consult/" data-goatcounter-click="cta-home-hero-book">Book a consultation</a>
+        <a class="btn ghost" href="/articles/" data-goatcounter-click="cta-home-hero-writing">Read my writing</a>
       </div>
+      <p class="start-here"><span>Start here:</span> <a href="/sebi-rag/" data-goatcounter-click="cta-home-start-sebi">SEBI Circular RAG case study</a> <span aria-hidden="true">·</span> <a href="/articles/is-your-llm-judge-good-enough/" data-goatcounter-click="cta-home-start-judge">Is your LLM judge good enough?</a></p>
     </div>
     <HeroCarousel />
   </div>
   <div class="wrap">
     <div class="proofbar" aria-label="Proof points">
       <div><b>{PROJECTS.length}</b><span>open-source AI products</span></div>
-      <div><b>0.981</b><span>abstention accuracy, SEBI RAG</span></div>
+      <div><b>0.981</b><span><a href="/sebi-rag/#evals">abstention accuracy, SEBI RAG</a> (260 questions, 15 Aug 2026)</span></div>
       <div><b>1</b><span>DOI-registered research preprint</span></div>
       <div><b>{verified}</b><span><a href="/skills/#credentials">credentials verifiable on Credly and Accredible</a></span></div>
       <div><b>{mergedPRs}</b><span><a href="/work/#open-source">merged pull requests to other open-source projects</a></span></div>

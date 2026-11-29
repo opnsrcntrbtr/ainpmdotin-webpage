@@ -19,16 +19,15 @@ const paths = LINKS.map((l) => {
 const counts = Object.fromEntries(TARGETS.map((t) => [t.id, LINKS.filter((l) => l.target === t.id).length]));
 ---
 <figure class="spm" id={id}>
-  <figcaption class="sc-head"><strong>Which projects prove which skills?</strong><span>{LINKS.length} connections · hover or focus a skill or project to trace it</span></figcaption>
+  <figcaption class="sc-head"><strong>Which projects prove which skills?</strong><span>{LINKS.length} connections · hover a node, or focus an item in the list below, to trace it</span></figcaption>
   <div class="spm-scroll">
-    <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={`${id}-t`} xmlns="http://www.w3.org/2000/svg">
-      <title id={`${id}-t`}>Map of eight skills on the left connected to the projects, writing and credentials that provide evidence for them, on the right. The same information is listed below the chart.</title>
+    <svg viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
       <g class="spm-links">
         {paths.map((p) => <path d={p.d} data-s={p.skill} data-t={p.target} />)}
       </g>
       <g class="spm-left">
         {SKILLS.map((s, i) => (
-          <g class="spm-node" tabindex="0" data-s={s.id} role="link" aria-label={`${s.name}: ${LINKS.filter((l) => l.skill === s.id).length} connections`}>
+          <g class="spm-node" data-s={s.id}>
             <circle cx={lx + 6} cy={ly(i)} r="6" />
             <text x={lx - 8} y={ly(i) + 5} text-anchor="end">{s.name}</text>
           </g>
@@ -36,7 +35,7 @@ const counts = Object.fromEntries(TARGETS.map((t) => [t.id, LINKS.filter((l) => 
       </g>
       <g class="spm-right">
         {TARGETS.map((t, i) => (
-          <g class={`spm-node ${t.group}`} tabindex="0" data-t={t.id} role="link" aria-label={`${t.label}: evidence for ${counts[t.id]} ${counts[t.id] === 1 ? "skill" : "skills"}`}>
+          <g class={`spm-node ${t.group}`} data-t={t.id}>
             <circle cx={rx - 6} cy={ry(i)} r="7" />
             <text x={rx + 8} y={ry(i) + 5}>{t.label}</text>
             <text x={rx + 8} y={ry(i) + 22} class="spm-sub">{counts[t.id]} {counts[t.id] === 1 ? "skill" : "skills"}</text>
@@ -45,11 +44,11 @@ const counts = Object.fromEntries(TARGETS.map((t) => [t.id, LINKS.filter((l) => 
       </g>
     </svg>
   </div>
-  <details class="spm-list">
-    <summary>Show as a list</summary>
+  <details class="spm-list" open>
+    <summary>Skills each project proves (accessible list)</summary>
     <ul>
       {TARGETS.map((t) => (
-        <li><a href={t.href}>{t.label}</a>: {LINKS.filter((l) => l.target === t.id).map((l) => SKILLS.find((s) => s.id === l.skill)!.name).join(', ')}</li>
+        <li><a href={t.href} data-t={t.id}>{t.label}</a>: {LINKS.filter((l) => l.target === t.id).map((l) => SKILLS.find((s) => s.id === l.skill)!.name).join(', ')}</li>
       ))}
     </ul>
   </details>
@@ -79,7 +78,12 @@ const counts = Object.fromEntries(TARGETS.map((t) => [t.id, LINKS.filter((l) => 
       if (n.dataset.s) { var el = document.getElementById(n.dataset.s); if (el) { location.hash = n.dataset.s; return; } location.href = '/skills/#' + n.dataset.s; }
       else { var a = Array.from(fig.querySelectorAll('.spm-list a')).find(function (x) { return x.textContent === n.querySelector('text').textContent; }); if (a) location.href = a.getAttribute('href'); }
     });
-    n.addEventListener('keydown', function (e) { if (e.key === 'Enter') n.dispatchEvent(new Event('click')); });
+  });
+  // The HTML list is the accessible interface: focusing an item traces it on the chart.
+  fig.querySelectorAll('.spm-list a[data-t]').forEach(function (a) {
+    a.addEventListener('focus', function () { set(null, a.dataset.t); });
+    a.addEventListener('mouseenter', function () { set(null, a.dataset.t); });
+    a.addEventListener('blur', function () { set(); }); a.addEventListener('mouseleave', function () { set(); });
   });
 })();
 </script>

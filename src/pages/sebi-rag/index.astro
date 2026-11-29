@@ -1,4 +1,5 @@
 ---
+import { pageUpdated } from '../../data/updated.mjs';
 import ProofBox from '../../components/ProofBox.astro';
 import Base from '../../layouts/Base.astro';
 import Scorecard from '../../components/Scorecard.astro';
@@ -6,7 +7,7 @@ import { breadcrumb, faqSchema } from '../../data/site';
 import ProjectCards from '../../components/ProjectCards.astro';
 
 const published = new Date('2026-09-24');
-const updated = new Date('2026-11-26');
+const updated = pageUpdated('/sebi-rag/')!;
 
 const faq = [
   { q: 'What is SEBI Circular RAG?', a: 'SEBI Circular RAG is an open-source retrieval-augmented generation system built by Ian Pinto that answers questions over 1,490 SEBI circulars. It combines FAISS and BM25 hybrid retrieval, cross-encoder reranking, supersession-aware citations, an abstention gate and a faithfulness check.' },
@@ -231,10 +232,17 @@ const schema = [
       <div class="embed">
         <div class="embed-head"><span>Hugging Face Space on shared ZeroGPU hardware. The first question can take a few minutes while models load.</span><a href="https://huggingface.co/spaces/opnsrcntrbtrian/sebi-circular-rag-demo" target="_blank" rel="noopener">Open full screen ↗</a></div>
         <div id="embedSlot" class="embed-load">
-          <p class="muted" style="margin:0;max-width:52ch">The demo loads on request to keep this page fast.</p>
+          <p class="muted" style="margin:0;max-width:52ch">The demo loads on request to keep this page fast. If the Space is asleep it wakes first; the first answer can take 30 seconds to a few minutes.</p>
           <button class="btn primary" id="loadDemo" type="button">Load the live demo</button>
         </div>
+        <p id="demoStatus" class="demo-status" role="status" aria-live="polite" hidden></p>
       </div>
+      <figure class="shot demo-example">
+        <div class="bar"><i></i><i></i><i></i><span>Worked example · recorded from the demo</span></div>
+        <img src="/work/sebi-rag-answer.webp" srcset="/work/sebi-rag-answer-760.webp 760w, /work/sebi-rag-answer.webp 1512w" sizes="(min-width: 1120px) 1056px, calc(100vw - 32px)" alt="Recorded demo answer to a question on nomination norms for demat accounts: numbered points, each citing the SEBI circular it comes from" width="1512" height="806" loading="lazy" decoding="async">
+        <img src="/work/sebi-rag-citations.webp" alt="The same answer's citations table: each cited circular with its in-force or superseded status and the regulations it relies on" width="1512" height="806" loading="lazy" decoding="async">
+        <figcaption>No time to wait for the Space to wake? This is a recorded run: the question "Nomination norms in demat accounts", the cited answer, then the citations table with each circular's status.</figcaption>
+      </figure>
       <p class="note">Modes: <strong>rag</strong> (full answer with citations), <strong>retrieval_only</strong> (no LLM, still shows citations and lineage), and an optional <strong>as-of date</strong>. Answers are informational, not legal advice. Always verify on sebi.gov.in.</p>
     </div>
   </section>
@@ -310,9 +318,11 @@ const schema = [
 <script is:inline>
 document.getElementById('loadDemo').addEventListener('click',function(){
   window.ainpmTrack && window.ainpmTrack('demo_loaded', { product: 'sebi-rag' });
-  var slot=document.getElementById('embedSlot'), f=document.createElement('iframe');
+  var slot=document.getElementById('embedSlot'), f=document.createElement('iframe'), st=document.getElementById('demoStatus');
   f.src='https://opnsrcntrbtrian-sebi-circular-rag-demo.hf.space/?__theme=light';
-  f.title='SEBI Circular RAG live demo'; f.loading='lazy'; f.allow='clipboard-write';
+  f.title='SEBI Circular RAG live demo'; f.allow='clipboard-write';
+  st.hidden=false; st.textContent='Loading the demo. If the Space was asleep it is waking up now, which can take a minute or two.';
+  f.addEventListener('load',function(){ st.textContent='Demo loaded. The first answer can still take 30 seconds or more while models warm up; long answers may be cut off, so check the cited circulars.'; });
   slot.replaceWith(f);
 });
 </script>

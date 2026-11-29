@@ -1,8 +1,9 @@
 ---
+import { pageUpdated } from '../../data/updated.mjs';
 import Base from '../../layouts/Base.astro';
 import { SITE, AUTHOR, breadcrumb, faqSchema } from '../../data/site';
 
-const updated = new Date('2026-11-02');
+const updated = pageUpdated('/privacy/')!;
 const faq = [
   { q: 'Does AINPM.in use cookies?', a: 'No. Neither analytics tool on AINPM.in sets cookies or stores identifiers in your browser. The only thing saved in your browser is your light or dark theme choice, and an opt-out flag if you choose to opt out.' },
   { q: 'Does AINPM.in record my session?', a: 'Some page views are recorded as masked replays to find confusing layouts. All text and every input are masked, embedded content such as the booking calendar is blocked, and each replay covers one page view because nothing links visits together.' },

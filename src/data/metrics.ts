@@ -17,7 +17,7 @@ export interface Scorecard {
 export const SCORECARDS: Record<string, Scorecard> = {
   'sebi-rag': {
     title: 'Quality on 260 adjudicated questions',
-    asOf: 'Full evaluation 15 Aug 2026 · gate floors derived 2 Sep 2026',
+    asOf: 'Full evaluation 15 Aug 2026 on the 728-circular corpus · gate floors derived 2 Sep 2026 · index now 1,490 circulars',
     note: 'Tick = release floor. Every metric clears its floor; citation precision is the known weak spot.',
     source: { label: 'Evaluation log', href: 'https://github.com/opnsrcntrbtr/sebi-circular-rag/blob/main/docs/status.md' },
     metrics: [

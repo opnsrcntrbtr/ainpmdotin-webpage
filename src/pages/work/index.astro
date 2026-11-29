@@ -1,4 +1,5 @@
 ---
+import { pageUpdated } from '../../data/updated.mjs';
 import Base from '../../layouts/Base.astro';
 import ProjectCards from '../../components/ProjectCards.astro';
 import SkillProjectMap from '../../components/SkillProjectMap.astro';
@@ -6,6 +7,9 @@ import Scorecard from '../../components/Scorecard.astro';
 import BookCTA from '../../components/BookCTA.astro';
 import EvidenceStats from '../../components/EvidenceStats.astro';
 import { PROJECTS, LABS } from '../../data/projects';
+const WORDS = ['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve'];
+// The intro's count comes from the same data as the cards, so they always agree.
+const countWord = WORDS[PROJECTS.length] ?? String(PROJECTS.length);
 import { SKILLS } from '../../data/skills';
 import { LINKS } from '../../data/graph';
 import { breadcrumb } from '../../data/site';
@@ -14,7 +18,7 @@ const prs = CONTRIBUTIONS.filter((c) => c.kind === 'merged-pr');
 const pkgs = CONTRIBUTIONS.filter((c) => c.kind === 'package');
 const fmtD = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
-const updated = new Date('2026-11-16');
+const updated = pageUpdated('/work/')!;
 const evidence = SKILLS.reduce((n, s) => n + s.evidence.length, 0);
 const schema = [
   {
@@ -41,9 +45,9 @@ const schema = [
 >
   <div class="wrap crumb"><a href="/">AINPM.in</a> / Work</div>
   <div class="wrap page-head">
-    <span class="eyebrow">Portfolio · Updated 16 Nov 2026</span>
+    <span class="eyebrow">Portfolio · Updated {updated.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}</span>
     <h1>Products I've built and shipped</h1>
-    <p class="answer"><strong>Five open-source products by Ian Pinto: an AI assistant for SEBI regulation, a zero-knowledge password manager, a passkey cryptography library with a research preprint, a local-AI study app for macOS, and fine-tuned code search.</strong> Each card shows dated numbers. Open a case study to see the trust design and trade-offs.</p>
+    <p class="answer"><strong>{countWord} open-source products by Ian Pinto, including {PROJECTS.slice(0, -1).map((p) => p.name).join(', ')} and {PROJECTS.at(-1)!.name}.</strong> Each card shows dated numbers. Open a case study to see the trust design and trade-offs.</p>
   </div>
   <div class="wrap">
     <div class="glance">

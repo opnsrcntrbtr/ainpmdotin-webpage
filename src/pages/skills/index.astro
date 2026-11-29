@@ -1,4 +1,5 @@
 ---
+import { pageUpdated } from '../../data/updated.mjs';
 import Base from '../../layouts/Base.astro';
 import BookCTA from '../../components/BookCTA.astro';
 import EvidenceHeatmap from '../../components/EvidenceHeatmap.astro';
@@ -7,7 +8,7 @@ import { breadcrumb, faqSchema } from '../../data/site';
 import { SKILLS, CREDENTIALS } from '../../data/skills';
 import { fmtDate } from '../../data/site';
 
-const updated = new Date('2026-11-05');
+const updated = pageUpdated('/skills/')!;
 const isExternal = (h: string) => h.startsWith('http');
 const evidenceCount = SKILLS.reduce((n, s) => n + s.evidence.length, 0);
 

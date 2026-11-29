@@ -1,10 +1,11 @@
 ---
+import { pageUpdated } from '../../../data/updated.mjs';
 import Base from '../../../layouts/Base.astro';
 import BookCTA from '../../../components/BookCTA.astro';
 import { TIMELINE, type Kind } from '../../../data/timeline';
 import { breadcrumb, faqSchema } from '../../../data/site';
 
-const updated = new Date('2026-11-11');
+const updated = pageUpdated('/work/timeline/')!;
 const years = [...new Set(TIMELINE.map((m) => m.date.slice(0, 4)))];
 const fmt = (d: string) => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
 const count = (k: Kind) => TIMELINE.filter((m) => m.kind === k).length;

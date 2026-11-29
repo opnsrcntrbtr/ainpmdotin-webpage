@@ -1,10 +1,11 @@
 ---
+import { pageUpdated } from '../../../data/updated.mjs';
 import Base from '../../../layouts/Base.astro';
 import BookCTA from '../../../components/BookCTA.astro';
 import { SKILLS, SFIA_LEVELS } from '../../../data/skills';
 import { breadcrumb, faqSchema } from '../../../data/site';
 
-const updated = new Date('2026-11-08');
+const updated = pageUpdated('/skills/passport/')!;
 const sfiaCount = SKILLS.reduce((n, s) => n + (s.sfia?.length ?? 0), 0);
 const escoCount = SKILLS.reduce((n, s) => n + (s.esco?.length ?? 0), 0);
 const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');

@@ -1,9 +1,10 @@
 ---
+import { pageUpdated } from '../../../../data/updated.mjs';
 import Base from '../../../../layouts/Base.astro';
 import BookCTA from '../../../../components/BookCTA.astro';
 import { breadcrumb, faqSchema } from '../../../../data/site';
 
-const updated = new Date('2026-11-11');
+const updated = pageUpdated('/work/lecture-lens/origin/')!;
 const repo = 'https://github.com/opnsrcntrbtr/lecture-lens';
 const docs = 'https://opnsrcntrbtr.github.io/lecture-lens/';
 const timeline = [

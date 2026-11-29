@@ -1,4 +1,5 @@
 ---
+import { pageUpdated } from '../../../data/updated.mjs';
 import ProofBox from '../../../components/ProofBox.astro';
 import Base from '../../../layouts/Base.astro';
 import Scorecard from '../../../components/Scorecard.astro';
@@ -6,7 +7,7 @@ import BookCTA from '../../../components/BookCTA.astro';
 import ProjectCards from '../../../components/ProjectCards.astro';
 import { breadcrumb, faqSchema } from '../../../data/site';
 
-const updated = new Date('2026-11-24');
+const updated = pageUpdated('/work/ainpm-in/')!;
 const published = new Date('2026-09-23');
 const repo = 'https://github.com/opnsrcntrbtr/ainpmdotin-webpage';
 const adr1 = repo + '/blob/main/docs/adr/0001-astro-static-site-and-goatcounter.md';

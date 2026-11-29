@@ -93,12 +93,28 @@ const activeNav = NAV.filter((n) => !n.cta && !n.href.includes('#') && n.href !=
     {NAV.filter((n) => n.cta).map((n) => (
       <a href={n.href} class="nav-cta" data-goatcounter-click="cta-nav-book" aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>
     ))}
+    <details class="mnav">
+      <summary class="mnav-btn" aria-label="Menu: all pages"><svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Menu</span></summary>
+      <nav aria-label="Mobile">
+        <ul>
+          {NAV.map((n) => (
+            <li><a href={n.href} class={n.cta ? 'mnav-cta' : undefined} aria-current={(n.cta ? path.startsWith(n.href) : n.href === activeNav) ? 'page' : undefined}>{n.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </details>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch to dark theme">
       <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
       <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
     </button>
   </div>
 </header>
+
+<script is:inline>
+(function(){var d=document.querySelector('details.mnav');if(!d)return;
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){d.open=false;d.querySelector('summary').focus();}});
+document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target))d.open=false;});})();
+</script>
 
 <main id="main">
   <slot />
@@ -185,5 +201,13 @@ const activeNav = NAV.filter((n) => !n.cta && !n.href.includes('#') && n.href !=
     <script is:inline data-goatcounter={SITE.goatcounter + '/count'} async src="https://gc.zgo.at/count.js"></script>
   </Fragment>
 )}
+<script is:inline>
+// Tables that scroll sideways become labelled, keyboard-focusable regions (WCAG 2.1.1, axe scrollable-region-focusable).
+(function(){function lab(w){var c=w.querySelector('caption');if(c)return c.textContent.trim();if(w.classList.contains('spm-scroll'))return 'Skills-to-projects chart';var s=w.closest('section');var h=s&&s.querySelector('h2,h3');return h?h.textContent.trim():'Table';}
+function fix(){document.querySelectorAll('.tbl-wrap, .md table, .spm-scroll').forEach(function(w){var over=w.scrollWidth>w.clientWidth+1;
+if(over){if(!w.hasAttribute('tabindex')){w.setAttribute('tabindex','0');if(w.tagName!=='TABLE')w.setAttribute('role','region');var L=lab(w),n=1,used=fix.used||(fix.used={});while(used[L+(n>1?' '+n:'')])n++;L=L+(n>1?' '+n:'');used[L]=1;w.setAttribute('aria-label',L+' (scrolls sideways)');w.dataset.scrollfix='1';}}
+else if(w.dataset.scrollfix){w.removeAttribute('tabindex');w.removeAttribute('role');w.removeAttribute('aria-label');delete w.dataset.scrollfix;}});}
+fix();addEventListener('resize',function(){clearTimeout(fix.t);fix.t=setTimeout(fix,150);});})();
+</script>
 </body>
 </html>

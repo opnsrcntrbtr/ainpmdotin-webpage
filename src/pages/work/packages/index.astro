@@ -1,9 +1,10 @@
 ---
+import { pageUpdated } from '../../../data/updated.mjs';
 import Base from '../../../layouts/Base.astro';
 import BookCTA from '../../../components/BookCTA.astro';
 import { breadcrumb, faqSchema } from '../../../data/site';
 
-const updated = new Date('2026-11-26');
+const updated = pageUpdated('/work/packages/')!;
 const GH = 'https://github.com/opnsrcntrbtr/';
 const window = '27 Oct to 25 Nov 2026';
 // Registry data checked 26 Nov 2026 (npm registry and npm downloads API; pypistats.org for PyPI).

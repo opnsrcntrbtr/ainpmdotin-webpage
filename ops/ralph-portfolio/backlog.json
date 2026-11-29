@@ -580,5 +580,13 @@
     "accredible": "Make the playable product one click away",
     "commit": "bf7704f",
     "doneOn": "2026-11-29"
+  },
+  {
+    "id": "P60",
+    "priority": 7,
+    "status": "open",
+    "owner": "claude",
+    "title": "Independent audit (30 Nov 2026) fixes 1-7: mobile menu + writing in hero, dated SEBI claims, LCP image, 320px reflow, a11y, demo cold start, metadata drift",
+    "accredible": "Peers can find the work and writing on any screen, and every headline number names its evaluation"
   }
 ]

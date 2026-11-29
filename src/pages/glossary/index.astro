@@ -1,9 +1,10 @@
 ---
+import { pageUpdated } from '../../data/updated.mjs';
 import Base from '../../layouts/Base.astro';
 import { GLOSSARY } from '../../data/glossary';
 import { breadcrumb } from '../../data/site';
 
-const updated = new Date('2026-10-29');
+const updated = pageUpdated('/glossary/')!;
 const schema = [
   {
     '@type': 'DefinedTermSet',

@@ -1,10 +1,11 @@
 ---
+import { pageUpdated } from '../../data/updated.mjs';
 import Base from '../../layouts/Base.astro';
 import { AUTHOR, breadcrumb } from '../../data/site';
 import { CREDENTIALS } from '../../data/skills';
 import EvidenceStats from '../../components/EvidenceStats.astro';
 
-const updated = new Date('2026-11-16');
+const updated = pageUpdated('/about/')!;
 const schema = [
   {
     '@type': 'ProfilePage',
