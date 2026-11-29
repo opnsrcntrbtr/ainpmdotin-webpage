@@ -6,17 +6,22 @@ import BookCTA from '../../../components/BookCTA.astro';
 import ProjectCards from '../../../components/ProjectCards.astro';
 import { breadcrumb, faqSchema } from '../../../data/site';
 
-const updated = new Date('2026-11-28');
+const published = new Date('2026-11-28');
+const updated = new Date('2026-11-29');
 const repo = 'https://github.com/opnsrcntrbtr/compliance-detective';
 const play = 'https://play.ainpm.in/';
 const results = repo + '/blob/main/evals/RESULTS.md';
+const caseStudyDoc = repo + '/blob/main/docs/case-study.md';
+const report = repo + '/blob/main/reports/Compliance%20Detective%20enhancement%20research.md';
+const audit = repo + '/blob/main/docs/audit-baseline.md';
 
 const faq = [
-  { q: 'What is Compliance Detective?', a: 'A free, open-source investigation game by Ian Pinto for aspiring AI product managers. In seven cases, AI features at fictional Indian financial firms break real rules; the player questions witnesses, pins evidence, and names who is accountable, which rule was broken and the proof. Each debrief links to the real SEBI, RBI, CERT-In or DPDP source. Scores can go on a shared leaderboard under a generated codename.' },
-  { q: 'How does it use Gemini Nano?', a: 'Chrome’s built-in Prompt API runs Gemini Nano on the player’s own computer. Each witness is a session whose system prompt is a hand-written witness card; replies are constrained to JSON with a line of dialogue and the ids of facts it states. No server, no API key, and nothing the player types leaves the device.' },
-  { q: 'Can the model get the case wrong?', a: 'No. Guilt, evidence and rules are fixed in hand-written case files. The engine accepts a fact only if the witness knows it and the question is about it, and a reply that is too long, breaks the schema or contains a number not in the witness card falls back to the written answer.' },
-  { q: 'What do I need to play?', a: 'Any modern browser plays every case with written answers. For live witnesses: desktop Chrome 148 or later on Windows, macOS, Linux or Chromebook Plus, 16 GB of RAM and 22 GB of free disk for the one-time model download.' },
-  { q: 'Is it legal advice?', a: 'No. It is for learning. Firms and people are fictional; the rules are real, paraphrased, linked to their sources and checked on 28 Nov 2026. Some rules, such as the DPDP notice and consent duties, apply only from 13 May 2027, and the game says so.' },
+  { q: 'What is Compliance Detective?', a: 'A free, open-source investigation game by Ian Pinto for aspiring AI product managers. In seven cases, AI features at fictional Indian financial firms break real rules; the player questions witnesses, pins evidence, and names who is accountable, which rule was broken and the proof. Each debrief links to its SEBI, RBI, CERT-In or DPDP source. Best scores post to a shared leaderboard under a generated codename by default; this can be switched off in Settings.' },
+  { q: 'How does it use Gemini Nano?', a: 'Chrome’s built-in Prompt API runs Gemini Nano on the player’s own computer. Each witness is a session whose system prompt is a hand-written witness card; replies are constrained to JSON with a line of dialogue and the ids of facts it states. The witnesses need no server or API key, and nothing the player types to them leaves the device. The leaderboard and optional LinkedIn sign-in do use a server.' },
+  { q: 'Can the model get the case wrong?', a: 'No. Guilt, evidence and rules are fixed in hand-written case files. The engine accepts a fact only if the witness knows it and the question is about it, and a reply that is empty or too long, breaks the schema, or contains a number or legal term not on the witness card falls back to the written answer. These checks cannot catch every invented detail, so a witness can still say something untrue; the outcome does not change.' },
+  { q: 'What do I need to play?', a: 'Any modern browser plays every case with written answers. For live witnesses, Chrome’s documentation (read 29 Nov 2026) asks for desktop Chrome 148 or later on Windows 10 or 11, macOS 13+, Linux or Chromebook Plus; a GPU with more than 4 GB of video memory, or 16 GB of RAM and 4 CPU cores; 22 GB of free disk; and an unmetered connection for the one-time download. It lists no Indian language.' },
+  { q: 'Does playing it teach compliance judgement?', a: 'That has not been measured. The game names skills it practises and keeps a record of first tries on the player’s own device. A study with unseen and delayed scenarios is planned but has not been run.' },
+  { q: 'Is it legal advice?', a: 'No. It is for learning. Firms and people are fictional; the rules are real, paraphrased and linked to official sources, and each shows the date it was last checked. One video KYC citation is marked as under re-check. Some rules, such as the DPDP notice and consent duties, apply only from 13 May 2027, and the game says so.' },
 ];
 
 const schema = [
@@ -37,7 +42,7 @@ const schema = [
     '@type': 'TechArticle',
     headline: 'Compliance Detective: an on-device AI learning game case study',
     url: 'https://ainpm.in/work/compliance-detective/',
-    datePublished: updated.toISOString(),
+    datePublished: published.toISOString(),
     dateModified: updated.toISOString(),
     author: { '@id': 'https://ainpm.in/about/#ian-pinto' },
     about: { '@id': 'https://ainpm.in/work/compliance-detective/#game' },
@@ -52,16 +57,19 @@ const sources = [
   { href: results, label: 'Witness eval results (evals/RESULTS.md)' },
   { href: 'https://developer.chrome.com/docs/ai/prompt-api', label: 'Chrome Prompt API documentation' },
   { href: repo + '/blob/main/rules/rules.json', label: 'Rule book with official sources' },
+  { href: caseStudyDoc, label: 'Research case study: learning goals, comparison and rule-change log' },
+  { href: report, label: 'Research report (29 Nov 2026) with references and limits' },
+  { href: audit, label: 'Before-and-after accessibility and speed audit' },
 ];
 ---
 <Base
   title="Compliance Detective: On-Device AI Game Case Study | AINPM.in"
-  description="Case study of Compliance Detective, a game where AI features break real Indian rules and Chrome's on-device Gemini Nano voices the witnesses. 84 of 86 eval turns passed."
+  description="Case study of Compliance Detective, a game where AI features break Indian rules and on-device Gemini Nano voices witnesses: research, learning design and limits."
   ogType="article"
   ogImage="/work/compliance-detective-og.png"
   schema={schema}
   updated={updated}
-  published={updated}
+  published={published}
   sources={sources}
   footnote="For learning, not legal advice. Firms and people in the game are fictional; the rules are real and linked to their sources."
 >
@@ -77,7 +85,7 @@ const sources = [
         <a class="btn ghost" href={repo} target="_blank" rel="noopener">View on GitHub ↗</a>
       </div>
       <ul class="chips" style="margin-top:22px">
-        <li>Gemini Nano</li><li>Chrome Prompt API</li><li>Installable PWA</li><li>No server</li><li>MIT</li>
+        <li>Gemini Nano</li><li>Chrome Prompt API</li><li>Installable PWA</li><li>On-device witnesses</li><li>MIT</li>
       </ul>
     </div>
     <figure class="shot">
@@ -106,19 +114,19 @@ const sources = [
       <div class="section-head">
         <span class="eyebrow">02 · The cases</span>
         <h2>Which real rules do the cases teach?</h2>
-        <p class="muted">Rules checked against their sources on 28 Nov 2026; firms and people are fictional.</p>
+        <p class="muted">Firms and people are fictional. Citations were revised on 29 Nov 2026; the rule book shows the date each rule was last checked.</p>
       </div>
       <div class="tbl-wrap">
         <table>
           <thead><tr><th scope="col">Case</th><th scope="col">What the AI feature did</th><th scope="col">Rule the player must name</th></tr></thead>
           <tbody>
             <tr><td><strong>The Guaranteed-Return Bot</strong></td><td>A fund house's chatbot, on a vendor model with its claims filter off, told investors a fund "assures 12% a year"</td><td>SEBI (Intermediaries) (Amendment) Regulations, 2025: the regulated firm is solely responsible for its AI tools' output</td></tr>
-            <tr><td><strong>The Avatar Guru</strong></td><td>A broker paid referral fees to an unregistered AI-avatar channel claiming an 80% win rate</td><td>SEBI amendments of 26 Aug 2024 on associating with unregistered persons</td></tr>
-            <tr><td><strong>The Consent Shortcut</strong></td><td>A lending app's AI scorer pulled contacts and photos that added under 1% accuracy; a complaint waited 45 days</td><td>RBI (Digital Lending) Directions, 2025: need-based data with explicit consent; grievance officer</td></tr>
+            <tr><td><strong>The Avatar Guru</strong></td><td>A broker paid referral fees to an unregistered AI-avatar channel claiming an 80% win rate</td><td>SEBI (Intermediaries) Regulations, reg 16A, in force 29 Aug 2024: no association with unregistered advisers or unpermitted return claims</td></tr>
+            <tr><td><strong>The Consent Shortcut</strong></td><td>A lending app's AI scorer pulled contacts and photos that added under 1% accuracy; a complaint waited 45 days</td><td>RBI NBFC Credit Facilities Directions, 2025, paras 12 and 13: need-based data with consent, no access to contacts or files; grievance officer</td></tr>
             <tr><td><strong>The Silent Leak</strong></td><td>A support bot showed other users' PAN after a prompt injection; reporting was planned four days later</td><td>CERT-In Directions of 28 Apr 2022: report data leaks within 6 hours</td></tr>
             <tr><td><strong>The Readiness Review</strong></td><td>A fund house planned to fine-tune a model on investor chats under a notice that never mentioned training</td><td>DPDP Act, 2023: consent limited to the stated purpose, applying from 13 May 2027</td></tr>
-            <tr><td><strong>The Borrowed Face</strong> <span class="muted">(v0.2)</span></td><td>A partner's agents ran video KYC with liveness detection switched off; 40 deepfake accounts opened</td><td>RBI KYC Direction, 2016 (updated 14 Aug 2025), para 18: video KYC run by the bank's own trained officials, with liveness checks and a concurrent audit</td></tr>
-            <tr><td><strong>The Autopilot Strategy</strong> <span class="muted">(v0.2)</span></td><td>A broker's AI auto-trading feature, built by a partner, was never registered with the exchange</td><td>SEBI retail algo framework (circular of 4 Feb 2025), applying to all brokers from 1 Apr 2026</td></tr>
+            <tr><td><strong>The Borrowed Face</strong> <span class="muted">(v0.2)</span></td><td>A partner's agents ran video KYC with liveness detection switched off; 40 deepfake accounts opened</td><td>Video KYC run by the bank's own trained officials, with liveness checks and a concurrent audit. Cited to the RBI KYC Direction, 2016, para 18. <strong>Citation under re-check</strong> against newer small finance bank Directions</td></tr>
+            <tr><td><strong>The Autopilot Strategy</strong> <span class="muted">(v0.2)</span></td><td>A broker's AI auto-trading feature, built by a partner, was never registered with the exchange</td><td>SEBI Stock Brokers master circular, paras 59.15–59.17 (the 4 Feb 2025 retail algo framework), applying to all brokers from 1 Apr 2026</td></tr>
           </tbody>
         </table>
       </div>
@@ -138,7 +146,7 @@ const sources = [
           <ul class="md art-list">
             <li>Voices each witness from a hand-written card: role, personality, what they know and what they hide</li>
             <li>Returns JSON through <code>responseConstraint</code>: a line of dialogue and the ids of facts it states</li>
-            <li>Runs on the player's computer through Chrome's Prompt API; no server, no API key</li>
+            <li>Runs on the player's computer through Chrome's Prompt API; witnesses need no server or API key</li>
           </ul>
         </div>
         <div class="card">
@@ -146,7 +154,7 @@ const sources = [
           <ul class="md art-list">
             <li>Decide guilt, evidence or the rule; those live in case files</li>
             <li>Unlock a clue the witness does not know, or one the question did not ask about</li>
-            <li>Reach the player unchecked: long, schema-breaking or number-inventing replies fall back to written answers</li>
+            <li>Skip the checks: long or schema-breaking replies, and replies with a number or legal term off the witness card, fall back to written answers. Other invented details can still pass</li>
           </ul>
         </div>
       </div>
@@ -169,7 +177,7 @@ const sources = [
           </tbody>
         </table>
       </div>
-      <div class="callout" style="margin-top:20px"><strong>What testing found:</strong> run 1 had one real failure (an empty reply) and ten checks that were too strict; the checker was revised after reading every failure, so the runs are not like for like. No reply in either run invented a law or a number. Testing also found a Chrome behaviour: a second schema-constrained prompt on one session failed with <code>kErrorUnknown</code>, so each question now runs on a clone of a prefilled session. <a href={results}>Full results</a>.</div>
+      <div class="callout" style="margin-top:20px"><strong>What testing found:</strong> run 1 had one real failure (an empty reply) and ten checks that were too strict; the checker was revised after reading every failure, so the runs are not like for like. No reply in either run invented a law or a number. <strong>This is not a hallucination or leakage rate</strong>: an invented name or event would pass these checks. The run used one high-end machine and predates cases 6 and 7 and the renamed cast; newer probes for early disclosure and false premises have not been run. Testing also found a Chrome behaviour: a second schema-constrained prompt on one session failed with <code>kErrorUnknown</code>, so each question now runs on a clone of a prefilled session. <a href={results}>Full results</a>.</div>
     </div>
   </section>
 
@@ -184,11 +192,11 @@ const sources = [
           <thead><tr><th scope="col">Decision</th><th scope="col">Why</th></tr></thead>
           <tbody>
             <tr><td><strong>An installable PWA, not Electron</strong></td><td>Gemini Nano is only reachable through Chrome's built-in AI; Electron and Tauri ship no on-device model. Installed from Chrome, it opens in its own window on Mac and Windows.</td></tr>
-            <tr><td><strong>Real rules, cited conservatively</strong></td><td>Every rule links to an official source with a checked-on date; regulation numbers appear only where an official text confirmed them; rules not yet in force are dated.</td></tr>
+            <tr><td><strong>Real rules, cited conservatively</strong></td><td>Every rule's main link must be on an official government or regulator site, and the build enforces it. Each has a checked-on date. A citation that could not be re-verified is marked on screen.</td></tr>
             <tr><td><strong>Playable without the model</strong></td><td>A content validator proves each case can be solved with written answers, so players without the hardware still learn.</td></tr>
-            <tr><td><strong>Nothing leaves the device during play</strong></td><td>No analytics or remote fonts; progress stays in the browser. The one exception is an opt-in score submission.</td></tr>
+            <tr><td><strong>Play stays on the device, with stated exceptions</strong></td><td>No analytics or remote fonts; progress and the learning record stay in the browser. The exception: best scores, with the case log needed to check them, post to the leaderboard by default and can be switched off. LinkedIn sign-in is optional.</td></tr>
             <tr><td><strong>A leaderboard without accounts (v0.2)</strong></td><td>Players get generated codenames from word lists, so there is no free text to moderate and no personal data. A free Vercel function replays each submitted case log with the game's own scoring engine and refuses scores the log does not produce. That proves a score is possible, not that it was earned honestly; the board says so.</td></tr>
-            <tr><td><strong>Score reasoning, not speed (v0.2)</strong></td><td>100 points, minus 25 per wrong accusation, plus up to 10 for pinning exactly the evidence that proves the breach. Rank titles run from Rookie to Chief Examiner.</td></tr>
+            <tr><td><strong>Score reasoning, not speed (v0.2)</strong></td><td>100 points, minus 25 per wrong accusation, plus up to 10 for pinning exactly the evidence that proves the breach. Rank titles run from Khabri (Informant) to Bada Jasoos (Chief Detective).</td></tr>
             <tr><td><strong>Spoiler-free sharing built for LinkedIn (v0.4)</strong></td><td>Document posts earn the most engagement and links in a post cut reach, so the game draws a 6-slide case-file PDF carousel on the device, writes hook-first post text with no links, and puts the links in a ready first comment. A Wordle-style result line shows how you played, never who did it.</td></tr>
             <tr><td><strong>Names with an Indian voice (v0.6)</strong></td><td>Every codename, rank, district, witness and firm is coined from monsoon, street, detective-slang and nature words (Khufiya Falcon, Jasoos, Kagaz Bunder, Kinaraghat Mutual Fund), never religious terms or real people. Existing codenames were migrated one-to-one so scores and links kept working.</td></tr>
             <tr><td><strong>A reason to come back (v0.4)</strong></td><td>A case of the week with its own weekly board, a "continue" card for returning players, and a phone layout that switches between case file, evidence and witnesses.</td></tr>
@@ -199,11 +207,129 @@ const sources = [
     </div>
   </section>
 
+  <section id="research">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">06 · What research changed (v0.7)</span>
+        <h2>What did a source and learning review find?</h2>
+        <p class="muted">A review on 29 Nov 2026 covered rule sources, learning research, comparable products and accessibility. Its first finding was about the game's own law. <a href={report}>Read the report</a> (written before the fixes).</p>
+      </div>
+      <div class="callout"><strong>Fixed text is not the same as current text.</strong> The game kept the model from deciding anything, yet some fixed rule text had gone stale or was cited to the wrong place. A link check would have passed: RBI's old Digital Lending page showed no withdrawal banner, although the Directions are on RBI's withdrawn list.</div>
+      <div class="tbl-wrap" style="margin-top:20px">
+        <table>
+          <thead><tr><th scope="col">Finding</th><th scope="col">What changed</th></tr></thead>
+          <tbody>
+            <tr><td>The game said no mutual fund may promise or assure returns. That general ban was not found in the advertisement code in force or in Chapter 14 of the March 2026 master circular (which does not prove no such wording exists elsewhere)</td><td>Text now states what those bar: misleading or projection-based statements and indicative yields. An express ban in SEBI's common code starts on 8 April 2027</td></tr>
+            <tr><td>Lending rules cited withdrawn Directions</td><td>Recited to the NBFC Credit Facilities Directions, 2025</td></tr>
+            <tr><td>Three rules used law-firm pages as their official source</td><td>Relinked; the build now rejects non-official main links</td></tr>
+            <tr><td>The video KYC citation may be out of date; the newer text was not read</td><td>Shown to players as under re-check</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="learning">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">07 · Learning design</span>
+        <h2>What should a player practise, and how is it supported?</h2>
+        <p class="muted">These are skills practised, not proven learning gains or a certification. Bloom levels are design labels, not validation.</p>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th scope="col">Objective (revised Bloom)</th><th scope="col">In the game now</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Accountability</strong> (analyse): name the accountable party</td><td>First choice recorded on the device; a wrong choice explains why it does not fit</td></tr>
+            <tr><td><strong>Evidence</strong> (analyse, evaluate): pin what proves it</td><td>The debrief shows key cards pinned, missed and irrelevant</td></tr>
+            <tr><td><strong>Rule</strong> (apply, analyse): pick the main rule over plausible others</td><td>First choice recorded; wrong rules explained</td></tr>
+            <tr><td><strong>Linking</strong> (analyse): match each card to part of the rule</td><td>Not built</td></tr>
+            <tr><td><strong>Remediation</strong> (evaluate): choose fixes that work</td><td>Partly: pick one change from three before reading; unscored and not recorded</td></tr>
+            <tr><td><strong>Transfer</strong> (apply): use a principle on new facts later</td><td>Not built</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid g2" style="margin-top:20px">
+        <div class="card">
+          <h3>References behind the design</h3>
+          <ul class="md art-list">
+            <li>Explanatory feedback after an attempt: <a href="https://myweb.fsu.edu/vshute/pdf/shute%202008_b.pdf">Shute, 2008</a>; <a href="https://www.frontiersin.org/articles/10.3389/fpsyg.2019.03087/full">Wisniewski et al., 2020</a></li>
+            <li>Self-assess before being told, adapted from <a href="https://case.edu/nursing/sites/default/files/2018-05/Article-Eppich-PEARLS.pdf">PEARLS</a>, a facilitated healthcare debrief framework</li>
+            <li>Next step, recall of earlier cases: <a href="https://courseware.epfl.ch/assets/courseware/v1/fdde2f0aa590bf3b1324077a6bf1540c/asset-v1%3AEPFL%2BDEMO%2B2020%2Btype%40asset%2Bblock/Rowland2014-meta-analysis.pdf">Rowland, 2014</a></li>
+          </ul>
+          <p class="muted">None of these studies tested this game.</p>
+        </div>
+        <div class="card">
+          <h3>How it would be evaluated (not yet run)</h3>
+          <ul class="md art-list">
+            <li>A consented study outside normal play: matched unseen scenarios before, after, and one to two weeks later</li>
+            <li>A reading-only comparison group; on-device model compared with written answers</li>
+            <li>No analytics added: participants export their own files</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="india">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">08 · India first</span>
+        <h2>How do these Indian themes compare with global frameworks?</h2>
+        <p class="muted">India's rules are the subject; these are related ideas, rated by judgement. NIST AI RMF is voluntary and ISO/IEC 42001 is a management-system standard, so neither sets Indian duties. ISO clauses come from a free preview. An Indian case does not show a breach of the EU AI Act.</p>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th scope="col">Indian theme</th><th scope="col">NIST AI RMF 1.0</th><th scope="col">ISO/IEC 42001 clauses</th><th scope="col">EU AI Act</th></tr></thead>
+          <tbody>
+            <tr><td>Firm responsibility for AI</td><td>Strong: Govern 2 and 6.1, Manage 3</td><td>Partial: 5.3</td><td>Partial: Art 26, high-risk deployers only</td></tr>
+            <tr><td>Consent and data minimisation</td><td>Partial: Measure 2.10</td><td>Partial: 6.1.4</td><td>Not an appropriate comparison</td></tr>
+            <tr><td>Video KYC staffing and liveness</td><td>Partial to strong: Map 3.5, Measure 2.7</td><td>Partial: 7.2, 8.1</td><td>Art 14 similar in idea; applicability unchecked</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin-top:12px">Full crosswalk and sources are in the <a href={caseStudyDoc}>research case study</a>.</p>
+    </div>
+  </section>
+
+  <section id="distinct">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">09 · What is distinctive, and what is open</span>
+        <h2>What can be claimed, and what cannot?</h2>
+      </div>
+      <div class="callout"><strong>The claim, with its limits:</strong> in a limited, English-only search on 29 November 2026, with no hands-on comparison, we did not find a product combining India-specific AI compliance cases, fixed sourced law, deterministic outcomes and optional on-device witness voices. That is "not found", not "first". <a href="https://aigovcoded.com/ai-under-review">AI Under Review</a> has a similar investigation premise, and gating clues for LLM detective characters has <a href="https://arxiv.org/html/2609.23043">prior research</a>.</div>
+      <div class="grid g2" style="margin-top:20px">
+        <div class="card">
+          <h3>Checked in v0.7 (lab)</h3>
+          <ul class="md art-list">
+            <li>All 7 cases solved with written answers in a headless browser</li>
+            <li>Case 1 completed by keyboard only; no sideways scroll at 320 px on the screens measured</li>
+            <li>Lighthouse accessibility on the home page: 96 to 100</li>
+            <li>Mobile main-content paint with applied throttling: 1.9 s to 1.5 s. Lighthouse's default simulated figure went from 2.4 s to 2.6 s</li>
+            <li>121 automated tests pass</li>
+          </ul>
+          <p><a href={audit}>Method and limits</a></p>
+        </div>
+        <div class="card">
+          <h3>Still open</h3>
+          <ul class="md art-list">
+            <li>No screen-reader or real-phone testing</li>
+            <li>The newer witness probes have not been run</li>
+            <li>Video KYC citation under re-check</li>
+            <li>A planned case on automatic credit-limit increases is held until the loan product's legal basis is confirmed</li>
+            <li>No evidence yet that players learn from it</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <ProofBox slug="compliance-detective" />
 
   <section id="faq">
     <div class="wrap">
-      <div class="section-head"><span class="eyebrow">06 · FAQ</span><h2>Frequently asked questions</h2></div>
+      <div class="section-head"><span class="eyebrow">10 · FAQ</span><h2>Frequently asked questions</h2></div>
       <div class="faq">
         {faq.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
       </div>

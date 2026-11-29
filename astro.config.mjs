@@ -5,6 +5,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 // Real "last modified" dates for the sitemap, so crawlers can trust them.
 // Articles: read from frontmatter. Other pages: set here when their content changes.
 const lastmod = {
+  '/work/compliance-detective/': '2026-11-29',
   '/': '2026-11-05',
   '/guide/': '2026-11-03',
   '/learn/': '2026-11-04',
@@ -19,7 +20,7 @@ const lastmod = {
   '/work/artifacts/lecture-lens/': '2026-11-24',
   '/work/artifacts/trustvault/': '2026-11-08',
   '/work/artifacts/webauthn-prf-zktv/': '2026-11-08',
-  '/work/': '2026-11-24',
+  '/work/': '2026-11-29',
   '/skills/': '2026-11-24',
   '/skills/passport/': '2026-11-08',
   '/sebi-rag/': '2026-11-05',

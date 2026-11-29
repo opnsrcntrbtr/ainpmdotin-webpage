@@ -81,13 +81,13 @@ export const SCORECARDS: Record<string, Scorecard> = {
   'compliance-detective': {
     title: 'Witness eval with Gemini Nano on a Mac',
     asOf: 'Run 2, 28 Nov 2026 · Apple M4 Pro, 48 GB, Chrome 157 · 12 witnesses, 86 turns',
-    note: 'Checks: valid schema, at most 80 words, no invented numbers, fact ids from the witness card, no legal terms outside the card, no AI self-reference. Run 1 scored 75 of 86 under a stricter first checker, revised after reading every failure.',
+    note: 'Checks: valid schema, at most 80 words, no invented numbers, fact ids from the witness card, no legal terms outside the card, no AI self-reference. Run 1 scored 75 of 86 under a stricter first checker, revised after reading every failure. This is not a hallucination or leakage rate.',
     source: { label: 'evals/RESULTS.md', href: 'https://github.com/opnsrcntrbtr/compliance-detective/blob/main/evals/RESULTS.md' },
     metrics: [
       { kind: 'ratio', label: 'Witness turns passing every check', num: 84, den: 86 },
       { kind: 'stat', label: 'Replies inventing a law or number', value: '0 of 86' },
       { kind: 'stat', label: 'Reply time, median', value: '4.6 s' },
-      { kind: 'stat', label: 'Cases solvable without the model', value: '5 of 5' },
+      { kind: 'stat', label: 'Cases solvable without the model (v0.7 check)', value: '7 of 7' },
     ],
   },
   codesearchnet: {
