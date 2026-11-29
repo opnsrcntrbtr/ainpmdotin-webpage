@@ -28,6 +28,7 @@ const MANUAL: Milestone[] = [
   { date: '2026-11-05', kind: 'Release', title: 'Lecture Lens Studio: the model runs inside Chrome', href: '/work/lecture-lens/#studio' },
   { date: '2026-11-19', kind: 'Release', title: 'Lecture Lens: Notes v2, FSRS-6 weekly budget, Scene classes CT-5, Citation linter, and Capstone panel defence simulator (PRs #35-#49)', href: '/work/lecture-lens/' },
   { date: '2026-11-25', kind: 'Release', title: 'OpenFOC AI Router v0.1: one local endpoint with fallback across free AI tiers; v0.2 gateway in review', href: '/work/openfocairouter/' },
+  { date: '2026-11-29', kind: 'Release', title: 'Compliance Detective v0.8: optional read aloud with one natural voice, and opt-in Google voices that receive only the game\u2019s own text', href: '/work/compliance-detective/' },
   { date: '2026-11-29', kind: 'Release', title: 'Compliance Detective v0.7: out-of-date rule citations corrected, staged debrief, on-device learning record and accessibility fixes', href: '/work/compliance-detective/' },
   { date: '2026-11-28', kind: 'Release', title: 'Compliance Detective v0.1: a game where on-device Gemini Nano voices witnesses in cases on real Indian rules', href: '/work/compliance-detective/' },
   { date: '2026-11-25', kind: 'Release', title: 'Lecture Lens: mastery check with relearning and a guided tutor that never holds the answer', href: '/work/lecture-lens/#next' },
