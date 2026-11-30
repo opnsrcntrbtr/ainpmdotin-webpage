@@ -28,6 +28,7 @@ const MANUAL: Milestone[] = [
   { date: '2026-11-05', kind: 'Release', title: 'Lecture Lens Studio: the model runs inside Chrome', href: '/work/lecture-lens/#studio' },
   { date: '2026-11-19', kind: 'Release', title: 'Lecture Lens: Notes v2, FSRS-6 weekly budget, Scene classes CT-5, Citation linter, and Capstone panel defence simulator (PRs #35-#49)', href: '/work/lecture-lens/' },
   { date: '2026-11-25', kind: 'Release', title: 'OpenFOC AI Router v0.1: one local endpoint with fallback across free AI tiers; v0.2 gateway in review', href: '/work/openfocairouter/' },
+  { date: '2026-11-30', kind: 'Release', title: 'Compliance Jasoos v0.10: interface polish with a clearer case board, a compact phone layout and fixes found by measuring each change', href: '/work/compliance-jasoos/#interface' },
   { date: '2026-11-29', kind: 'Release', title: 'Compliance Jasoos v0.9: the game\u2019s new name (jasoos: detective)', href: '/work/compliance-jasoos/' },
   { date: '2026-11-29', kind: 'Release', title: 'Compliance Jasoos v0.8: optional read aloud with one natural voice, and opt-in Google voices that receive only the game\u2019s own text', href: '/work/compliance-jasoos/' },
   { date: '2026-11-29', kind: 'Release', title: 'Compliance Jasoos v0.7: out-of-date rule citations corrected, staged debrief, on-device learning record and accessibility fixes', href: '/work/compliance-jasoos/' },

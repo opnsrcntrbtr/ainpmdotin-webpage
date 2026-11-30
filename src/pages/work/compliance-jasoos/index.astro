@@ -16,6 +16,8 @@ const caseStudyDoc = repo + '/blob/main/docs/case-study.md';
 const report = repo + '/blob/main/reports/Compliance%20Jasoos%20enhancement%20research.md';
 const audit = repo + '/blob/main/docs/audit-baseline.md';
 const voicesReport = repo + '/blob/main/reports/Chrome%20network%20voices%20for%20game%20narration.md';
+const uiLog = repo + '/blob/main/docs/ui-loop/LOG.md';
+const design = repo + '/blob/main/DESIGN.md';
 
 const faq = [
   { q: 'What is Compliance Jasoos?', a: 'A free, open-source investigation game by Ian Pinto for aspiring AI product managers. In seven cases, AI features at fictional Indian financial firms break real rules; the player questions witnesses, pins evidence, and names who is accountable, which rule was broken and the proof. Each debrief links to its SEBI, RBI, CERT-In or DPDP source. Best scores post to a shared leaderboard under a generated codename by default; this can be switched off in Settings.' },
@@ -64,6 +66,8 @@ const sources = [
   { href: report, label: 'Research report (29 Nov 2026) with references and limits' },
   { href: audit, label: 'Before-and-after accessibility and speed audit' },
   { href: voicesReport, label: 'Read-aloud research: Chrome network voices, privacy and limits' },
+  { href: design, label: 'Design system: the noir desk' },
+  { href: uiLog, label: 'Interface polish log: every pass, its measurements and what was not checked (30 Nov 2026)' },
 ];
 ---
 <Base
@@ -93,7 +97,7 @@ const sources = [
       </ul>
     </div>
     <figure class="shot">
-      <img src="/work/compliance-jasoos-board.webp" alt="Compliance Jasoos case board: evidence cards on different paper styles pinned with saffron string, a rule book on the left, and a witness interview with a noir portrait on the right" width="1280" height="800" fetchpriority="high" decoding="async">
+      <img src="/work/compliance-jasoos-board.webp" alt="Compliance Jasoos case board: a case file folder on the left, evidence cards on a lamp-lit desk with three stamped Pinned and tied by string to a proof tray, and a witness interview on the right" width="1280" height="800" fetchpriority="high" decoding="async">
       <figcaption>Case 1: pinning the evidence while questioning the compliance officer.</figcaption>
     </figure>
   </div>
@@ -320,22 +324,47 @@ const sources = [
     </div>
   </section>
 
+  <section id="interface">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">10 · Interface polish (v0.10)</span>
+        <h2>What changes when the interface is measured, not just restyled?</h2>
+        <p class="muted">20 small passes by an AI coding agent on 30 Nov 2026, each with tests, a build, screenshots and Lighthouse, against a written <a href={design}>design system</a>. The look stayed a detective's desk. Figures are from headless Chrome in a lab, not from players. <a href={uiLog}>Pass-by-pass log</a>.</p>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th scope="col">Problem found</th><th scope="col">What changed</th></tr></thead>
+          <tbody>
+            <tr><td><strong>The case header filled almost half a small phone</strong></td><td>At 320 px wide it went from 341 px to 167 px tall, with the same information on screen</td></tr>
+            <tr><td><strong>A case could stay on "Loading"</strong></td><td>In headless Chrome the on-device AI availability check had not answered after 15 seconds. Screens now wait about 2 seconds, then use written answers; a late answer counts on the next screen. Not yet tried with a real model</td></tr>
+            <tr><td><strong>The interview was squeezed</strong></td><td>At 1280 × 800 the busiest case's transcript went from 39% of its panel to 50%. With Read aloud on, the lowest case is 44%, just under the 45% target</td></tr>
+            <tr><td><strong>Evidence strings drifted when the board scrolled</strong></td><td>Strings now stay attached, and the proof tray stays in view with a count of pinned cards</td></tr>
+            <tr><td><strong>The tour card covered what it pointed at</strong></td><td>It now sits beside the panel on desktop. On a phone it still covers part of one full-screen panel</td></tr>
+            <tr><td><strong>The case list sat far down the home page</strong></td><td>At 320 px wide, the "Case files" heading moved from 1,708 px to 1,281 px from the top. Rank, sign-in and the city map moved lower to make room</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout" style="margin-top:20px"><strong>What this taught:</strong> a perfect automated accessibility score did not cover the new paper textures. Lighthouse does not judge the contrast of text over a background image, and a second review found orange text at 4.41:1, under the 4.5:1 minimum. After the fix, a separate check of 117 pieces of text on paper found none below 5.37:1.</div>
+      <p class="muted" style="margin-top:12px">One change affects play: the board now shows how many pieces of evidence have been found out of the total. It never says which count as proof, but a player can tell when nothing is left to find. Whether the new interface is easier or more enjoyable to use has not been tested with players.</p>
+    </div>
+  </section>
+
   <section id="distinct">
     <div class="wrap">
       <div class="section-head">
-        <span class="eyebrow">10 · What is distinctive, and what is open</span>
+        <span class="eyebrow">11 · What is distinctive, and what is open</span>
         <h2>What can be claimed, and what cannot?</h2>
       </div>
       <div class="callout"><strong>The claim, with its limits:</strong> in a limited, English-only search on 29 November 2026, with no hands-on comparison, we did not find a product combining India-specific AI compliance cases, fixed sourced law, deterministic outcomes and optional on-device witness voices. That is "not found", not "first". <a href="https://aigovcoded.com/ai-under-review">AI Under Review</a> has a similar investigation premise, and gating clues for LLM detective characters has <a href="https://arxiv.org/html/2609.23043">prior research</a>.</div>
       <div class="grid g2" style="margin-top:20px">
         <div class="card">
-          <h3>Checked in v0.7 and v0.8 (lab)</h3>
+          <h3>Checked in v0.7 to v0.10 (lab)</h3>
           <ul class="md art-list">
             <li>All 7 cases solved with written answers in a headless browser</li>
             <li>Case 1 completed by keyboard only; no sideways scroll at 320 px on the screens measured</li>
-            <li>Lighthouse accessibility on the home page: 96 to 100</li>
-            <li>Mobile main-content paint with applied throttling: 1.9 s before v0.7, 1.5 s now. Lighthouse's default simulated figure went from 2.4 s to 2.7 s</li>
-            <li>187 automated tests pass</li>
+            <li>Lighthouse accessibility: home page 96 to 100 in v0.7; in v0.10 the case, settings, profile and leaderboard pages also score 100 in their opening state</li>
+            <li>Mobile main-content paint with applied throttling: 1.9 s before v0.7, 1.5 s after; not re-measured since. Lighthouse's default simulated figure went from 2.4 s to 2.7 s and was unchanged by v0.10, still above the 2.5 s "good" line</li>
+            <li>210 automated tests pass (v0.10)</li>
             <li>With a fake speech engine, no typed or AI-written text reached an online voice</li>
           </ul>
           <p><a href={audit}>Method and limits</a></p>
@@ -344,6 +373,7 @@ const sources = [
           <h3>Still open</h3>
           <ul class="md art-list">
             <li>No screen-reader or real-phone testing</li>
+            <li>The v0.10 interface has not been tried with players, or with a real on-device model</li>
             <li>The real request to Google has not been captured, and the voice notice has had no legal review</li>
             <li>Read aloud is largely untested on real devices beyond one Mac</li>
             <li>The newer witness probes have not been run</li>
@@ -360,7 +390,7 @@ const sources = [
 
   <section id="faq">
     <div class="wrap">
-      <div class="section-head"><span class="eyebrow">11 · FAQ</span><h2>Frequently asked questions</h2></div>
+      <div class="section-head"><span class="eyebrow">12 · FAQ</span><h2>Frequently asked questions</h2></div>
       <div class="faq">
         {faq.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
       </div>

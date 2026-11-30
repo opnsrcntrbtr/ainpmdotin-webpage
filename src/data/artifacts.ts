@@ -448,7 +448,7 @@ export const ARTIFACTS: Record<string, ArtifactSet> = {
     slug: 'compliance-jasoos',
     name: 'Compliance Jasoos',
     caseStudy: '/work/compliance-jasoos/',
-    updated: '2026-11-29',
+    updated: '2026-11-30',
     brief: {
       problem: 'People moving into AI product management in India rarely practise spotting how AI features break regulation; real rules arrive as long documents, not decisions.',
       users: 'Aspiring AI PMs following the free ainpm.in learning path, preparing for interviews or their first AI feature.',
@@ -473,7 +473,7 @@ export const ARTIFACTS: Record<string, ArtifactSet> = {
         { name: 'Witness turns passing (run 1, checker v1)', value: '75 of 86 (87.2%)', note: 'Checker revised after reading every failure' },
         { name: 'Replies inventing a law or a number', value: '0 of 86' },
         { name: 'Reply time, median / 95th percentile', value: '4.6 s / 9.6 s', note: 'M4 Pro, Chrome 157' },
-        { name: 'Automated tests (v0.8, 29 Nov 2026)', value: '187 of 187 pass' },
+        { name: 'Automated tests (v0.10, 30 Nov 2026)', value: '210 of 210 pass' },
       ],
       rule: 'The model never decides: guilt, evidence and rules live in hand-written case files; a model reply that fails a check falls back to the written answer.',
       source: { label: 'evals/RESULTS.md', href: `${CD}/blob/main/evals/RESULTS.md` },
@@ -499,7 +499,7 @@ export const ARTIFACTS: Record<string, ArtifactSet> = {
       { id: 'D4', date: '2026-11-28', title: 'Cite only what an official text confirmed', decision: 'Rules carry an official link and checked-on date; regulation numbers appear only where seen in the source; DPDP duties are dated to 13 May 2027.', why: 'A confident wrong statement about the law is the biggest risk for a learning game.', status: 'Adopted', source: { label: 'rules/rules.json', href: `${CD}/blob/main/rules/rules.json` } },
     ],
     launch: {
-      status: 'v0.8 live at play.ainpm.in (29 Nov 2026): 7 cases with corrected rule citations, a staged debrief, on-device learning record and optional read aloud',
+      status: 'v0.10 live at play.ainpm.in (30 Nov 2026): 7 cases with corrected rule citations, a staged debrief, on-device learning record, optional read aloud and a polished noir-desk interface',
       shipped: ['Seven cases on SEBI, RBI, CERT-In and DPDP rules', 'Gemini Nano witnesses with a written-answer fallback', 'Installable and offline after first load'],
       limits: ['Live witnesses need desktop Chrome 148+, a GPU with over 4 GB VRAM or 16 GB RAM, and 22 GB free disk', 'English only', 'Rules can change; one video KYC citation is under re-check', 'Read aloud is off on Android and largely untested on real devices', 'Learning gains have not been measured'],
       next: ['More cases, including RBI FREE-AI good practice', 'Classroom pack for the learning path', 'Hindi once Gemini Nano supports it'],
