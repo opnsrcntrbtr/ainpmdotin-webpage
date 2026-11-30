@@ -105,5 +105,40 @@
     "title": "Re-run Ripplix (or equivalent) monthly and paste headline numbers into ops/ralph/external.jsonl",
     "ripplixGap": "Ground-truth measurement",
     "topics": []
+  },
+  {
+    "id": "R9",
+    "priority": 6,
+    "estPts": 2,
+    "status": "open",
+    "owner": "claude",
+    "title": "/about/ paragraph-to-Q&A: question-style H2s (1/6 today), bold direct answer, FAQPage schema (who is Ian, what ainpm.in is and is not), dateModified",
+    "ripplixGap": "Paragraph-to-Q&A (+1); limited brand recognition; domain hard to verify",
+    "topics": [
+      "PM Mentorship",
+      "Learning Resources"
+    ]
+  },
+  {
+    "id": "R10",
+    "priority": 5,
+    "estPts": 2,
+    "status": "open",
+    "owner": "claude",
+    "title": "Question-style H2s on long-form articles below 50%: free-tier-ai-fallback-routing (3/12) and is-your-llm-judge-good-enough (3/10), plus one dated sourced statistic each",
+    "ripplixGap": "Paragraph-to-Q&A (+1); GEO statistics/citations lever",
+    "topics": [
+      "Learning Resources"
+    ]
+  },
+  {
+    "id": "R11",
+    "priority": 4,
+    "estPts": 2,
+    "status": "open",
+    "owner": "claude",
+    "title": "Mobile Core Web Vitals pass: Lighthouse mobile on /, /learn/, /mentorship/, /guide/, top article; record LCP/CLS/INP in the trace and fix the worst offender",
+    "ripplixGap": "Mobile Core Web Vitals (+2)",
+    "topics": []
   }
 ]
