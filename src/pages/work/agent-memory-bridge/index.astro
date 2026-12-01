@@ -1,0 +1,238 @@
+---
+import { pageUpdated } from '../../../data/updated.mjs';
+import Base from '../../../layouts/Base.astro';
+import Scorecard from '../../../components/Scorecard.astro';
+import LayerDiagram from '../../../components/LayerDiagram.astro';
+import BookCTA from '../../../components/BookCTA.astro';
+import ProjectCards from '../../../components/ProjectCards.astro';
+import { breadcrumb, faqSchema } from '../../../data/site';
+
+const updated = pageUpdated('/work/agent-memory-bridge/')!;
+const published = new Date('2026-12-01');
+const repo = 'https://github.com/opnsrcntrbtr/agent-memory-bridge';
+
+const faq = [
+  {
+    q: 'What is AgentMemoryBridge?',
+    a: 'AgentMemoryBridge (CLI binary amb) is an open-source macOS desktop app, CLI, and TypeScript library by Ian Pinto that extracts, normalizes, and safely migrates AI assistant memories, instructions, skills, subagents, and MCP server configs from Claude into Google Antigravity, OpenAI Codex, Cursor, and Windsurf.',
+  },
+  {
+    q: 'Does it overwrite existing AGENTS.md, GEMINI.md, or MCP configs?',
+    a: 'No. Global Antigravity imports write into a single reversible plugin bundle (~/.gemini/config/plugins/imported-claude/) that can be toggled off or deleted cleanly. Workspace imports use namespaced .agents/ files (imported-claude-*). Pre-existing files are backed up before mutation and protected by 3-way hash conflict detection.',
+  },
+  {
+    q: 'How does rollback protect post-migration edits?',
+    a: 'Every applied run records a manifest in ~/.agent-memory-bridge/manifests/<run-id>.json with before/after SHA-256 hashes. Rollback replays operations in LIFO order and refuses to delete or restore any file whose current hash no longer matches the post-migration hash unless --force is passed.',
+  },
+  {
+    q: 'How are secrets and API keys handled?',
+    a: 'A two-layer detector (provider-key regexes plus context-gated Shannon entropy) hard-redacts secrets before writing to VCS-tracked .agents/ files or sending prompts to remote LLMs during optional --distill. Local plugin MCP configs keep secrets on disk with chmod 0600 while masking them in UI diffs and logs, and BYOK keys are stored in the macOS Keychain.',
+  },
+  {
+    q: 'Does it require an LLM to migrate local Claude Code or Desktop setups?',
+    a: 'No. All local Claude Code, Claude Desktop/Cowork, Cursor, Windsurf, and Codex migrations run deterministically offline with zero LLM calls. Optional --distill is only for condensing noisy Claude Web ZIP exports and defaults to local Ollama ($0) with a hard --max-cost cap and batch checkpoints for cloud BYOK.',
+  },
+];
+
+const schema = [
+  {
+    '@type': 'SoftwareApplication',
+    '@id': 'https://ainpm.in/work/agent-memory-bridge/#software',
+    name: 'AgentMemoryBridge',
+    description: 'Open-source macOS desktop app (Tauri v2), CLI (amb), and TypeScript IR v1.0.0 library that migrates AI assistant memories, rules, skills, subagents, and MCP configs from Claude into Google Antigravity, OpenAI Codex, Cursor, and Windsurf.',
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'macOS, Linux, Windows (CLI/Core); macOS (Tauri v2 Desktop)',
+    url: 'https://ainpm.in/work/agent-memory-bridge/',
+    codeRepository: repo,
+    isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+    author: { '@id': 'https://ainpm.in/about/#ian-pinto' },
+  },
+  {
+    '@type': 'TechArticle',
+    headline: 'AgentMemoryBridge: safe cross-agent memory and config migration',
+    url: 'https://ainpm.in/work/agent-memory-bridge/',
+    datePublished: published.toISOString(),
+    dateModified: updated.toISOString(),
+    author: { '@id': 'https://ainpm.in/about/#ian-pinto' },
+    about: { '@id': 'https://ainpm.in/work/agent-memory-bridge/#software' },
+    isPartOf: { '@id': 'https://ainpm.in/#website' },
+    inLanguage: 'en-IN',
+  },
+  breadcrumb([
+    { name: 'Home', path: '/' },
+    { name: 'Work', path: '/work/' },
+    { name: 'AgentMemoryBridge', path: '/work/agent-memory-bridge/' },
+  ]),
+  faqSchema(faq),
+];
+
+const sources = [
+  { href: repo, label: 'agent-memory-bridge repository and README' },
+  { href: `${repo}/blob/main/AGENTS.md`, label: 'Project canon and architecture constraints' },
+  { href: `${repo}/tree/main/packages/ir`, label: 'Intermediate Representation (IR v1.0.0) Zod schemas' },
+  { href: `${repo}/tree/main/packages/core/test`, label: 'Vitest test suite (safety, streaming ZIP, distill, multi-agent)' },
+];
+---
+<Base
+  title="AgentMemoryBridge: Safe Cross-Agent Memory Migration | AINPM.in"
+  description="Case study of AgentMemoryBridge: macOS app, CLI, and IR library migrating Claude memories, skills, and MCP configs into Antigravity and Codex."
+  ogType="article"
+  schema={schema}
+  updated={updated}
+  published={published}
+  sources={sources}
+  footnote="Independent open-source project, unaffiliated with Anthropic, Google, OpenAI, Cursor, or Windsurf. Views are my own."
+>
+  <div class="wrap crumb"><a href="/">AINPM.in</a> / <a href="/work/">Work</a> / AgentMemoryBridge</div>
+
+  <div class="wrap phero" style="padding-top:28px">
+    <div>
+      <span class="pill-live">Case study · Local AI · macOS</span>
+      <h1><span class="kicker">Cross-agent context &amp; memory migration</span>AgentMemoryBridge: move your AI setup <em>without breaking it</em></h1>
+      <p class="lede"><strong>AgentMemoryBridge (<code>amb</code>) is an open-source macOS desktop app, CLI, and TypeScript library that extracts, normalizes, and safely migrates AI assistant memories, rules, skills, subagents, and MCP servers from Claude into Google Antigravity, OpenAI Codex, Cursor, and Windsurf.</strong> Everything is reversible via LIFO manifests, secrets are redacted before any repo write or remote LLM call, and large Claude Web ZIPs stream in bounded memory.</p>
+      <div class="cta">
+        <a class="btn primary" href={repo} target="_blank" rel="noopener">View on GitHub ↗</a>
+        <a class="btn ghost" href="#walkthrough">Watch the 48s walkthrough</a>
+      </div>
+      <ul class="chips" style="margin-top:22px">
+        <li>TypeScript ESM</li><li>Zod IR v1.0.0</li><li>Tauri v2 + React 19</li><li>MCP + Memory Bank</li><li>macOS Keychain</li>
+      </ul>
+    </div>
+    <figure class="shot" id="walkthrough">
+      <div class="bar"><i></i><i></i><i></i><span>AgentMemoryBridge · macOS Desktop App (Antigravity + Codex)</span></div>
+      <video
+        src="/work/agent-memory-bridge-demo.mp4"
+        poster="/work/agent-memory-bridge-diff.webp"
+        controls
+        playsinline
+        muted
+        width="1280"
+        height="828"
+        style="display:block;width:100%;height:auto"
+      ></video>
+      <figcaption>48-second walkthrough on an isolated demo HOME: Ollie's Guided Tour → Scan → Secret-Masked Diffs (Google Antigravity + OpenAI Codex) → Atomic Apply → Safe LIFO Rollback.</figcaption>
+    </figure>
+  </div>
+
+  <div class="wrap case-score">
+    <Scorecard slug="agent-memory-bridge" />
+  </div>
+
+  <section id="problem">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">01 · The problem</span>
+        <h2>Why does switching AI coding agents feel like starting from zero?</h2>
+        <p class="muted">Developer context is fragmented across incompatible local files, cloud ZIP exports, and tool-specific conventions.</p>
+      </div>
+      <div class="callout"><strong>Job to be done:</strong> when I adopt Google Antigravity or OpenAI Codex alongside Claude, I want my accumulated instructions, reusable skills, subagents, MCP servers, and project memories migrated cleanly — with a preview diff and one-click undo if anything looks off.</div>
+      <div class="tbl-wrap" style="margin-top:20px">
+        <table>
+          <thead><tr><th>Source</th><th>What lives there</th><th>Migration trap</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Claude Code</strong></td><td><code>~/.claude/CLAUDE.md</code> (<code>@path</code> imports), <code>rules/</code>, <code>skills/</code>, <code>commands/</code>, <code>agents/</code>, <code>.mcp.json</code>, auto-memory</td><td>Lossy project-path encoding; missing skill frontmatter; <code>$ARGUMENTS</code> placeholders; tool-specific hooks/permissions</td></tr>
+            <tr><td><strong>Claude Desktop &amp; Cowork</strong></td><td><code>claude_desktop_config.json</code>, unpacked <code>.mcpb</code>/<code>.dxt</code> extensions, local session dirs</td><td>macOS TCC gates <code>~/Library/Application Support/Claude</code>; sensitive extension configs live in OS Keychain</td></tr>
+            <tr><td><strong>Claude Web ZIP Export</strong></td><td><code>conversations.json</code> (100 MB–2 GB+), <code>projects.json</code>, <code>memories.json</code></td><td>Full-file <code>JSON.parse</code> OOMs; flat <code>msg.text</code> injects unsupported-block placeholders instead of <code>content[]</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="architecture">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">02 · Architecture</span>
+        <h2>One Intermediate Representation across desktop, CLI, and library</h2>
+      </div>
+      <LayerDiagram
+        title="AgentMemoryBridge architecture"
+        desc="Three layers. The Tauri v2 desktop app provides macOS TCC checks, NSOpenPanel pickers, Keychain BYOK storage, and Ollie the in-app tutor, communicating over NDJSON-RPC with the amb CLI sidecar. The Node 22+ core engine runs parsers, streaming ZIP readers, secret scrubbing, and adapters around a browser-safe Zod IR v1.0.0."
+        caption="Zero schema drift: @agent-memory-bridge/ir has zero node:* imports so both the React UI and Node core share the exact same types."
+        layers={[
+          { title: 'macOS Desktop App (Tauri v2 + React 19)', items: 'TCC readiness · NSOpenPanel · macOS Keychain · Diff Viewer · Ollie Mascot Tutor + Demo Sandbox' },
+          { title: 'Core Engine & CLI (amb · Node 22+ ESM)', items: '6 Source Adapters · 5 Target Adapters · Streaming ZIP/JSON · --distill · 2-Layer Scrubber · LIFO Rollback' },
+          { title: 'IR v1.0.0 (@agent-memory-bridge/ir)', items: 'GlobalPreference · ProjectContext · SkillOrWorkflow · SubagentDefinition · McpServerConfig · EpisodicFact', trust: true },
+        ]}
+      />
+    </div>
+  </section>
+
+  <section id="decisions">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">03 · Design &amp; safety trade-offs</span>
+        <h2>What rules govern every write, redaction, and target translation?</h2>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th scope="col">Decision</th><th scope="col">Mechanism</th><th scope="col">Why it matters</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Scope-split Antigravity output</strong></td><td>Global → reversible plugin (<code>~/.gemini/config/plugins/imported-claude/</code>); Repo → namespaced <code>.agents/rules/imported-claude-*.md</code></td><td>One toggle/delete reverts global imports without touching hand-written <code>AGENTS.md</code> or <code>GEMINI.md</code></td></tr>
+            <tr><td><strong>22 KB safe rule splitting</strong></td><td>Splits oversized rules on H2/H3 heading boundaries before emitting</td><td>Prevents silent line truncation at Antigravity's 24,000-byte per-file rule cap</td></tr>
+            <tr><td><strong>2-layer Secret &amp; PII Scrubber</strong></td><td>Provider regexes + context-gated Shannon entropy (&gt;4.5 bits/char) with UUID/SHA allowlist</td><td>Hard-redacts VCS-tracked <code>.agents/</code> files and remote <code>--distill</code> prompts; keeps local MCP secrets at <code>chmod 0600</code></td></tr>
+            <tr><td><strong>3-way hash idempotency &amp; LIFO rollback</strong></td><td>Atomic temp-file + <code>fsync</code> + <code>rename</code>, backups, and <code>state.json</code> + run manifests</td><td>Re-runs skip unchanged files; rollback refuses to overwrite post-migration user edits without <code>--force</code></td></tr>
+            <tr><td><strong>Zero-dep streaming Web ZIP</strong></td><td>Central Directory reader + <code>createInflateRaw</code> + chunked JSON array state machine</td><td>Streams <code>conversations.json</code> one conversation at a time in constant memory instead of loading multi-hundred-MB exports</td></tr>
+            <tr><td><strong>Hybrid in-app tutor (Ollie)</strong></td><td>9-step spotlight tour, deterministic state-reactive tips, Demo Sandbox, and optional <code>tutorAsk</code></td><td>New users can practice Scan → Diff → Apply → Rollback in memory; optional LLM Q&amp;A sees only sanitized counts and warning codes</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="verification">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">04 · Verification &amp; known limits</span>
+        <h2>What is verified today, and what is still ahead?</h2>
+      </div>
+      <div class="grid g2">
+        <div class="card">
+          <h3>Verified in CI &amp; local gates (1 Dec 2026)</h3>
+          <ul class="md art-list">
+            <li><strong>17 of 17 Vitest tests</strong> passing across 8 suites: IR schema validation, secret scanner (0 false positives on UUIDs/SHAs), 3-way idempotency &amp; user-edit-safe rollback, Claude Code fixtures, Antigravity E2E, 1,500-chat deflated ZIP streaming, mock-LLM <code>--max-cost</code> checkpoint/resume, and Cursor/Windsurf/Codex round-trips.</li>
+            <li><strong>Biome lint</strong> (82 files, 0 errors), strict TypeScript <code>tsc --noEmit</code> across all 3 packages, Vite production bundle, and <code>cargo check</code> on the Tauri v2 shell.</li>
+            <li><strong>Live macOS window walkthrough</strong> recorded at 1280×828 (624 KB MP4) executing real Tauri IPC against an isolated demo <code>$HOME</code>.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Honest limits &amp; next milestones</h3>
+          <ul class="md art-list">
+            <li><strong>Unsigned dev build:</strong> Developer ID signing and Apple notarization are wired in GitHub Actions (<code>release-macos.yml</code>), pending tagged release secrets.</li>
+            <li><strong>Synthetic fixtures:</strong> Automated tests use anonymized synthetic fixtures rather than third-party user exports; real-world Anthropic export schema drift remains an ongoing hardening target.</li>
+            <li><strong>No independent security audit:</strong> Secret scrubbing and Keychain storage are tested internally only.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">FAQ</span>
+        <h2>Frequently asked questions</h2>
+      </div>
+      <div class="faq">
+        {faq.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="more-work">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">More work</span>
+        <h2>Other open-source products</h2>
+      </div>
+      <ProjectCards exclude="agent-memory-bridge" heading="h3" />
+      <BookCTA id="agent-memory-bridge" heading="Building developer tools or local-first AI?" text="Book a 30-minute consultation on AI product architecture, evaluation gates, privacy-by-design or local AI workflows." />
+    </div>
+  </section>
+</Base>

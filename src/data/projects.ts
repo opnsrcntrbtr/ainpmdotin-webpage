@@ -14,9 +14,24 @@ export interface Project {
   lastActivity?: string;
 }
 
-export const activityCheckedOn = '2026-11-28';
+export const activityCheckedOn = '2026-12-01';
 
 export const PROJECTS: Project[] = [
+  {
+    slug: 'agent-memory-bridge',
+    href: '/work/agent-memory-bridge/',
+    name: 'AgentMemoryBridge',
+    tagline: 'Extract, normalize, and safely migrate Claude memories, rules, skills, and MCP configs into Google Antigravity and OpenAI Codex.',
+    summary: 'Open-source macOS desktop app (Tauri v2 + Ollie in-app tutor), CLI (amb), and TypeScript IR v1.0.0 library that migrates Claude Code, Desktop/Cowork, and Web ZIP exports into Google Antigravity, Codex, Cursor, and Windsurf with 2-layer secret scrubbing and LIFO rollback.',
+    kind: 'Local AI · macOS',
+    status: 'v0.1 open source',
+    tags: ['TypeScript', 'Tauri v2', 'MCP', 'IR'],
+    skills: ['local-ai', 'privacy-security', 'product-strategy', 'program-delivery'],
+    lastActivity: '2026-12-01',
+    links: [
+      { label: 'GitHub', href: 'https://github.com/opnsrcntrbtr/agent-memory-bridge' },
+    ],
+  },
   {
     slug: 'sebi-rag',
     href: '/sebi-rag/',

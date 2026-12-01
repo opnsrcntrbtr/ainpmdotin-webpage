@@ -15,6 +15,18 @@ export interface Scorecard {
 }
 
 export const SCORECARDS: Record<string, Scorecard> = {
+  'agent-memory-bridge': {
+    title: 'Verification, adapters, and safety gates',
+    asOf: '1 Dec 2026 · automated Vitest suite, Biome lint, TypeScript strict check, and Cargo check',
+    note: 'All 17 tests run against anonymized synthetic fixtures in temp directories; no independent security audit yet.',
+    source: { label: 'GitHub repository', href: 'https://github.com/opnsrcntrbtr/agent-memory-bridge' },
+    metrics: [
+      { kind: 'ratio', label: 'Automated tests passing', num: 17, den: 17 },
+      { kind: 'stat', label: 'Adapters implemented', value: '6 sources · 5 targets' },
+      { kind: 'stat', label: 'Web ZIP streaming benchmark', value: '1,500 chats' },
+      { kind: 'stat', label: 'Secrets leaked in diff/egress tests', value: '0' },
+    ],
+  },
   'sebi-rag': {
     title: 'Quality on 260 adjudicated questions',
     asOf: 'Full evaluation 15 Aug 2026 on the 728-circular corpus · gate floors derived 2 Sep 2026 · index now 1,490 circulars',

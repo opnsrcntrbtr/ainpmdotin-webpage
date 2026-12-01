@@ -3,7 +3,7 @@
 // cannot drift. Articles are dated in their own frontmatter (updatedDate). Bump an entry when a
 // page's content changes meaningfully, not for typo fixes.
 export const PAGE_UPDATED = {
-  '/': '2026-11-30',
+  '/': '2026-12-01',
   '/about/': '2026-11-16',
   '/articles/': '2026-10-02',
   '/consult/': '2026-11-30',
@@ -15,7 +15,8 @@ export const PAGE_UPDATED = {
   '/sebi-rag/': '2026-11-30',
   '/skills/': '2026-11-30',
   '/skills/passport/': '2026-11-08',
-  '/work/': '2026-11-30',
+  '/work/': '2026-12-01',
+  '/work/agent-memory-bridge/': '2026-12-01',
   '/work/ainpm-in/': '2026-11-24',
   '/work/artifacts/': '2026-11-24',
   '/work/artifacts/ainpm-in/': '2026-11-24',
