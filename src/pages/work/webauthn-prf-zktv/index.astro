@@ -243,11 +243,184 @@ const sources = [
     </div>
   </section>
 
+  <section id="resilience" aria-labelledby="resilience-title">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">07 · Resilience</span>
+        <h2 id="resilience-title">How does it hold up against 2026 AI and post-quantum threats?</h2>
+      </div>
+
+      <div class="callout" role="note">
+        <p><strong>Verdict: Not broken—and unaffected by 2026 AI lattice headlines.</strong><br />
+        <code>webauthn-prf-zktv</code> and <code>TrustVault-PWA</code> use zero asymmetric cryptography for key wrapping or vault encryption. Their symmetric and hash chain (<code>HMAC-SHA-256</code> PRF, <code>HKDF-SHA256</code>, <code>scrypt</code>, <code>AES-256-GCM</code>) retains <strong>128-bit post-quantum security</strong> against Grover's algorithm and carries no local Harvest Now, Decrypt Later (HNDL) exposure. Where AI genuinely shifts the risk calculus is not mathematical cryptanalysis, but <strong>browser/PWA runtime exploits</strong> (XSS, Service Workers, extensions) and <strong>cloud-synced passkey escrow</strong> (<code>BE=1</code>/<code>BS=1</code>).</p>
+      </div>
+
+      <p><strong>Symmetric core and 128-bit Grover margin.</strong> Vault confidentiality relies exclusively on CTAP2 <code>hmac-secret</code> (<code>HMAC-SHA-256</code>), <code>HKDF-SHA256</code>, <code>scrypt</code> (<em>N</em>=2<sup>17</sup>, <em>r</em>=8, <em>p</em>=1), and <code>AES-256-GCM</code>. Per NIST IR 8547 and CryptanalysisBench (<code>arXiv:2607.18538</code>), full-round AES-256 and SHA-256 have zero AI-assisted breaks and retain 128-bit security under Grover's quadratic search speedup.</p>
+
+      <p><strong>Anthropic <code>formal-math</code>, CIRG Statement #1, and PQC advisories.</strong> Anthropic's November 2026 lattice papers (<code>anthropics/formal-math</code>) target algebraic Module-LWE, SIS, and NTRU over power-of-two cyclotomic rings, require a fault-tolerant quantum computer, and exceed 2<sup>1000</sup> quantum operations—a galactic barrier verified by the 21-member Cryptography Incident Review Group (CIRG Statement #1) as posing no practical break to deployed cryptography and zero relevance to symmetric or hash primitives. Anthropic's October 2026 <code>lrand48</code> discovery for the NSA P-256 curve seed likewise disproved backdoor theories rather than weakening ECDLP, while December 2026 NSA/CISA/ONCD advisories accelerate PQC migration for asymmetric systems rather than signaling any symmetric collapse.</p>
+
+      <p><strong>Why Shor breaking <code>ES256</code> still cannot unwrap <em>K<sub>v</sub></em>.</strong> Although WebAuthn <code>create()</code> requests <code>ES256</code> (<code>-7</code>) or <code>RS256</code> (<code>-257</code>) for assertions, <code>verifyAssertionResponse()</code> (<code>verify.ts:50-74</code>) gates vault access on the 256-bit <code>AES-256-GCM</code> key derived from <code>HMAC-SHA-256(CredRandom, prfSalt)</code>. Even a future quantum computer forging <code>ES256</code> signatures cannot recover <code>CredRandom</code> or unwrap the master vault key <em>K<sub>v</sub></em>. Local-first IndexedDB ciphertexts also avoid server-side HNDL harvesting.</p>
+
+      <h3 class="resilience-subhead">Trust Boundaries: Authenticator PRF vs. Platform Sync vs. Browser Runtime</h3>
+
+      <figure class="diagram" aria-labelledby="trust-boundary-caption">
+        <svg viewBox="0 0 820 420" width="100%" role="img" aria-label="Trust boundary diagram showing Authenticator PRF, Optional Platform Sync, and Browser PWA Origin" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <marker id="tb-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--teal)" />
+            </marker>
+            <marker id="tb-arrow-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--saffron)" />
+            </marker>
+          </defs>
+
+          <!-- Authenticator Boundary -->
+          <rect x="18" y="18" width="370" height="118" rx="12" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.5" />
+          <text x="32" y="40" font-family='"Inter Variable", system-ui, sans-serif' font-size="11" font-weight="700" fill="var(--teal)" letter-spacing="0.04em">AUTHENTICATOR BOUNDARY (FIDO2 / PASSKEY)</text>
+          <rect x="32" y="54" width="142" height="62" rx="8" fill="var(--surface)" stroke="var(--line)" />
+          <text x="103" y="80" text-anchor="middle" font-family='"Inter Variable", system-ui, sans-serif' font-size="12" font-weight="600" fill="var(--ink)">CredRandom</text>
+          <text x="103" y="98" text-anchor="middle" font-family='ui-monospace, "SF Mono", Menlo, monospace' font-size="10.5" fill="var(--ink-2)">32B hardware secret</text>
+
+          <rect x="202" y="54" width="170" height="62" rx="8" fill="var(--surface)" stroke="var(--line)" />
+          <text x="287" y="80" text-anchor="middle" font-family='ui-monospace, "SF Mono", Menlo, monospace' font-size="11" font-weight="600" fill="var(--ink)">HMAC-SHA-256</text>
+          <text x="287" y="98" text-anchor="middle" font-family='ui-monospace, "SF Mono", Menlo, monospace' font-size="10.5" fill="var(--ink-2)">(CredRandom, prfSalt)</text>
+          <line x1="174" y1="85" x2="200" y2="85" stroke="var(--teal)" stroke-width="1.5" marker-end="url(#tb-arrow)" />
+
+          <!-- Optional Platform Sync Boundary -->
+          <rect x="424" y="18" width="378" height="118" rx="12" fill="var(--accent-soft)" stroke="var(--saffron)" stroke-width="1.5" stroke-dasharray="5 4" />
+          <text x="438" y="40" font-family='"Inter Variable", system-ui, sans-serif' font-size="11" font-weight="700" fill="var(--saffron)" letter-spacing="0.04em">OPTIONAL PLATFORM SYNC (IF BE=1 / BS=1)</text>
+          <rect x="444" y="54" width="338" height="62" rx="8" fill="var(--surface)" stroke="var(--line)" />
+          <text x="613" y="80" text-anchor="middle" font-family='"Inter Variable", system-ui, sans-serif' font-size="12" font-weight="600" fill="var(--ink)">iCloud Keychain HSM Escrow / Google SDS</text>
+          <text x="613" y="98" text-anchor="middle" font-family='"Inter Variable", system-ui, sans-serif' font-size="11" fill="var(--ink-2)">Escrows CredRandom when synced; BE=0 avoids cloud</text>
+
+          <path d="M 103 116 L 103 130 Q 103 144 120 144 L 430 144 Q 444 144 444 128 L 444 118" fill="none" stroke="var(--saffron)" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#tb-arrow-muted)" />
+
+          <!-- Browser / PWA Origin Boundary -->
+          <rect x="18" y="158" width="784" height="244" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5" />
+          <text x="32" y="180" font-family='"Inter Variable", system-ui, sans-serif' font-size="11" font-weight="700" fill="var(--ink-2)" letter-spacing="0.04em">BROWSER / PWA ORIGIN BOUNDARY (INDEXEDDB + WEBCRYPTO)</text>
+
+          <!-- PRF Branch -->
+          <rect x="34" y="198" width="160" height="56" rx="8" fill="var(--surface-2)" stroke="var(--line)" />
+          <text x="114" y="222" text-anchor="middle" font-family='ui-monospace, "SF Mono", Menlo, monospace' font-size="11" font-weight="600" fill="var(--ink)">prfOutput (32B)</text>
+          <text x="114" y="240" text-anchor="middle" font-family='"Inter Variable", system-ui, sans-serif' font-size="10.5" fill="var(--ink-2)">32B CSPRNG prfSalt</text>
+
+          <rect x="218" y="198" width="176" height="56" rx="8" fill="var(--surface-2)" stroke="var(--line)" />
+          <text x="306" y="222" text-anchor="middle" font-family='ui-monospace, "SF Mono", Menlo, monospace' font-size="11" font-weight="600" fill="var(--ink)">HKDF-SHA256</text>
+          <text x="306" y="240" text-anchor="middle" font-family='"Inter Variable", system-ui, sans-serif' font-size="10.5" fill="var(--ink-2)">PRF Wrap Key (non-extractable)</text>
+
+          <rect x="418" y="198" width="166" height="56" rx="8" fill="var(--surface-2)" stroke="var(--line)" />
+          <text x="501" y="222" text-anchor="middle" font-family='ui-monospace, "SF Mono", Menlo, monospace' font-size="11" font-weight="600" fill="var(--ink)">IndexedDB: prf-v1</text>
+          <text x="501" y="240" text-anchor="middle" font-family='"Inter Variable", system-ui, sans-serif' font-size="10.5" fill="var(--saffron)">No AAD in wrap.ts</text>
+
+          <!-- Password Branch -->
+          <rect x="34" y="294" width="160" height="56" rx="8" fill="var(--surface-2)" stroke="var(--line)" />
+          <text x="114" y="318" text-anchor="middle" font-family='"Inter Variable", system-ui, sans-serif' font-size="12" font-weight="600" fill="var(--ink)">Master Password</text>
+          <text x="114" y="336" text-anchor="middle" font-family='"Inter Variable", system-ui, sans-serif' font-size="10.5" fill="var(--ink-2)">Fallback / dual-wrap</text>
+
+          <rect x="218" y="294" width="176" height="56" rx="8" fill="var(--surface-2)" stroke="var(--line)" />
+          <text x="306" y="318" text-anchor="middle" font-family='ui-monospace, "SF Mono", Menlo, monospace' font-size="11" font-weight="600" fill="var(--ink)">scrypt (N=2^17)</text>
+          <text x="306" y="336" text-anchor="middle" font-family='"Inter Variable", system-ui, sans-serif' font-size="10.5" fill="var(--ink-2)">PW Wrap Key (AES-GCM)</text>
+
+          <rect x="418" y="294" width="166" height="56" rx="8" fill="var(--surface-2)" stroke="var(--line)" />
+          <text x="501" y="318" text-anchor="middle" font-family='ui-monospace, "SF Mono", Menlo, monospace' font-size="11" font-weight="600" fill="var(--ink)">IndexedDB: pw-v1</text>
+          <text x="501" y="336" text-anchor="middle" font-family='"Inter Variable", system-ui, sans-serif' font-size="10.5" fill="var(--teal)">tv-aad v2 in TrustVault</text>
+
+          <!-- Master Vault Key & Records -->
+          <rect x="618" y="232" width="168" height="84" rx="10" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.5" />
+          <text x="702" y="258" text-anchor="middle" font-family='"Inter Variable", system-ui, sans-serif' font-size="12" font-weight="700" fill="var(--ink)">Master Key Kv</text>
+          <text x="702" y="276" text-anchor="middle" font-family='ui-monospace, "SF Mono", Menlo, monospace' font-size="10.5" fill="var(--teal)">extractable: false</text>
+          <text x="702" y="296" text-anchor="middle" font-family='"Inter Variable", system-ui, sans-serif' font-size="10.5" fill="var(--ink-2)">Vault &amp; .tvault (AES-GCM)</text>
+
+          <!-- Connectors -->
+          <path d="M 287 116 L 287 148 L 114 148 L 114 196" fill="none" stroke="var(--teal)" stroke-width="1.5" marker-end="url(#tb-arrow)" />
+          <line x1="194" y1="226" x2="216" y2="226" stroke="var(--teal)" stroke-width="1.5" marker-end="url(#tb-arrow)" />
+          <line x1="394" y1="226" x2="416" y2="226" stroke="var(--teal)" stroke-width="1.5" marker-end="url(#tb-arrow)" />
+          <line x1="194" y1="322" x2="216" y2="322" stroke="var(--teal)" stroke-width="1.5" marker-end="url(#tb-arrow)" />
+          <line x1="394" y1="322" x2="416" y2="322" stroke="var(--teal)" stroke-width="1.5" marker-end="url(#tb-arrow)" />
+          <path d="M 584 226 L 601 226 L 601 260 L 616 260" fill="none" stroke="var(--teal)" stroke-width="1.5" marker-end="url(#tb-arrow)" />
+          <path d="M 584 322 L 601 322 L 601 288 L 616 288" fill="none" stroke="var(--teal)" stroke-width="1.5" marker-end="url(#tb-arrow)" />
+          <text x="601" y="374" text-anchor="middle" font-family='"Inter Variable", system-ui, sans-serif' font-size="10.5" fill="var(--ink-2)">Current unwrap: OR logic (prf-v1 or pw-v1) · Planned: hybrid-v1 (AND)</text>
+        </svg>
+        <figcaption id="trust-boundary-caption">Cryptographic trust boundaries across authenticator hardware, optional cloud passkey sync, and the browser WebCrypto origin.</figcaption>
+      </figure>
+
+      <p><strong>Threat Summary.</strong> Splitting cryptanalytic myth from real AI-accelerated engineering risks clarifies where defense effort belongs:</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Threat Vector</th>
+              <th>Real Risk?</th>
+              <th>Impact on <code>webauthn-prf-zktv</code></th>
+              <th>Current Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>AI Lattice / PQC Break</strong> (<code>formal-math</code>, &gt;2<sup>1000</sup> q-ops)</td>
+              <td>Theoretical only</td>
+              <td><strong>Negligible</strong> (no lattice or asymmetric vault crypto)</td>
+              <td>Not exposed</td>
+            </tr>
+            <tr>
+              <td><strong>Quantum Shor / Local HNDL</strong></td>
+              <td>Future CRQC only</td>
+              <td><strong>Negligible</strong> (<code>AES-256</code> &amp; <code>HKDF-SHA256</code> keep 128-bit PQ margin; local IndexedDB)</td>
+              <td>Strong</td>
+            </tr>
+            <tr>
+              <td><strong>Cloud-Synced Passkey Escrow (<code>BE</code>/<code>BS</code>)</strong></td>
+              <td>Real boundary</td>
+              <td><strong>Low–Medium</strong> (Apple/Google escrow <code>CredRandom</code>; governs sync trust)</td>
+              <td><code>verify.ts</code> decodes <code>BE</code>/<code>BS</code>; UI warning pending</td>
+            </tr>
+            <tr>
+              <td><strong>AI-Assisted PWA / XSS / Extension / SW Exploits</strong></td>
+              <td><strong>High / Immediate</strong></td>
+              <td><strong>High</strong> (LLM bundle audits; active XSS can read plaintext or abuse unlocked <code>CryptoKey</code> oracle)</td>
+              <td><code>extractable: false</code> + zeroization; origin trust holds</td>
+            </tr>
+            <tr>
+              <td><strong>Single-Factor <code>pw-v1</code> &amp; Missing <code>wrap.ts</code> AAD</strong></td>
+              <td>Real ("OR" logic / bug)</td>
+              <td><strong>Medium</strong> (weak password <code>scrypt</code> brute-force; <code>wrap.ts</code> omits AAD)</td>
+              <td><code>TrustVault-PWA</code> uses <code>aad.ts</code> v2; library fix queued</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Hardening Roadmap</h3>
+        <p>Four targeted improvements close the remaining implementation and runtime gaps:</p>
+        <ul>
+          <li><strong>Canonical AAD in <code>wrap.ts</code>:</strong> Port <code>TrustVault-PWA</code>'s length-prefixed <code>buildAad()</code> (<code>aad.ts</code>) into <code>webauthn-prf-zktv/src/core/wrap.ts</code> to bind <code>credentialId</code>, wrap scheme, and version.</li>
+          <li><strong><code>hybrid-v1</code> ("AND") wrap:</strong> Implement <code>HKDF-SHA256(PRF || scrypt)</code> so neither a weak password nor cloud passkey escrow can unwrap <em>K<sub>v</sub></em> alone.</li>
+          <li><strong><code>BE</code>/<code>BS</code> UI indicator:</strong> Surface <code>verify.ts</code> flags so high-assurance users distinguish hardware-bound FIDO2 keys (<code>BE=0</code>) from cloud-synced passkeys (<code>BS=1</code>).</li>
+          <li><strong>PWA runtime hygiene and cleanup:</strong> Enforce strict CSP (no <code>unsafe-inline</code>), Service Worker cache integrity, and short auto-lock timers, and prune unused <code>extractable: true</code> legacy helpers in <code>TrustVault-PWA/src/core/crypto/encryption.ts</code>.</li>
+        </ul>
+      </div>
+
+      <p class="resilience-refs">
+        <strong>Primary References:</strong>
+        <a href={repo} target="_blank" rel="noopener">webauthn-prf-zktv</a> ·
+        <a href="https://github.com/opnsrcntrbtr/TrustVault-PWA" target="_blank" rel="noopener">TrustVault-PWA</a> ·
+        <a href={doi} target="_blank" rel="noopener">Preprint DOI</a> ·
+        <a href="https://github.com/anthropics/formal-math" target="_blank" rel="noopener">Anthropic formal-math</a> ·
+        <a href="https://cirg.org/statements/1/" target="_blank" rel="noopener">CIRG Statement #1</a> ·
+        <a href="https://arxiv.org/abs/2607.18538" target="_blank" rel="noopener">CryptanalysisBench (arXiv:2607.18538)</a> ·
+        <a href="https://doi.org/10.6028/NIST.IR.8547" target="_blank" rel="noopener">NIST IR 8547</a> ·
+        <a href="https://media.defense.gov/2026/Dec/01/2004039413/-1/-1/0/CSA_Immediate_Actions_Push_Toward_PQC.PDF" target="_blank" rel="noopener">NSA Advisory PP-26-4956</a>
+      </p>
+    </div>
+  </section>
+
   <ProofBox slug="webauthn-prf-zktv" />
 
   <section id="faq">
     <div class="wrap">
-      <div class="section-head"><span class="eyebrow">07 · FAQ</span><h2>Frequently asked questions</h2></div>
+      <div class="section-head"><span class="eyebrow">08 · FAQ</span><h2>Frequently asked questions</h2></div>
       <div class="faq">
         {faq.map((f) => (<details><summary>{f.q}</summary><p>{f.a}</p></details>))}
       </div>
@@ -262,3 +435,55 @@ const sources = [
     </div>
   </section>
 </Base>
+
+<style>
+  #resilience .callout {
+    margin-bottom: 22px;
+  }
+  #resilience .callout p:last-child {
+    margin-bottom: 0;
+  }
+  #resilience .resilience-subhead {
+    margin: 26px 0 0;
+  }
+  #resilience .diagram {
+    padding: 16px;
+    margin: 16px 0 22px;
+  }
+  #resilience .diagram figcaption {
+    margin-top: 10px;
+    font-size: 0.875rem;
+    color: var(--ink-2);
+    text-align: center;
+  }
+  #resilience .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin: 22px 0;
+  }
+  #resilience .card h3 {
+    margin-top: 0;
+  }
+  #resilience .card p {
+    margin: 0 0 10px;
+  }
+  #resilience .card ul {
+    padding-left: 1.15em;
+    margin: 0;
+    display: grid;
+    gap: 8px;
+    color: var(--ink-2);
+    font-size: 0.95rem;
+  }
+  #resilience .resilience-refs {
+    font-size: 0.875rem;
+    color: var(--ink-2);
+    line-height: 1.6;
+    margin-bottom: 0;
+  }
+  #resilience .resilience-refs a {
+    color: var(--teal);
+  }
+</style>

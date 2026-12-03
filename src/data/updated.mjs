@@ -35,7 +35,7 @@ export const PAGE_UPDATED = {
   '/work/packages/': '2026-11-26',
   '/work/timeline/': '2026-11-30',
   '/work/trustvault/': '2026-11-05',
-  '/work/webauthn-prf-zktv/': '2026-11-05',
+  '/work/webauthn-prf-zktv/': '2026-12-03',
 };
 
 /** The last significant update for a route such as '/work/', or undefined. */
